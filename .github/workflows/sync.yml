@@ -93,6 +93,10 @@ jobs:
         env:
           NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
 
+      - name: Obscurify.ai
+        run: go run ./cmd/obscurify/main.go
+        if: ${{ !cancelled() }}
+
       - name: OpenCode Go
         run: go run ./cmd/opencode-go/main.go
         if: ${{ !cancelled() }}
