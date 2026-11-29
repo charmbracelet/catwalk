@@ -1,0 +1,45 @@
+{
+  "name": "HaryAI",
+  "id": "haryai",
+  "api_key": "$HARYAI_KEY",
+  "api_endpoint": "https://api.haryai.com/v1",
+  "type": "completions",
+  "default_large_model_id": "deepseek-v4-pro",
+  "default_small_model_id": "deepseek-flash",
+  "models": [
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "pricing": { "input": 0.135, "output": 0.54, "cache_hit": 0.003 },
+      "context_window": 1048576,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "pricing": { "input": 0.594, "output": 1.782, "cache_hit": 0.022 },
+      "context_window": 1048576,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    }
+  ]
+}
