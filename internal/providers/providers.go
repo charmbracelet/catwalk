@@ -100,6 +100,9 @@ var openCodeGoConfig []byte
 //go:embed configs/opencode-zen.json
 var openCodeZenConfig []byte
 
+//go:embed configs/openrelay.json
+var openRelayConfig []byte
+
 //go:embed configs/openrouter.json
 var openRouterConfig []byte
 
@@ -176,6 +179,7 @@ var providerRegistry = []ProviderFunc{
 	neuralwattProvider,
 	openCodeGoProvider,
 	openCodeZenProvider,
+	openRelayProvider,
 	openRouterProvider,
 	paretoProvider,
 	qiniuCloudProvider,
@@ -329,6 +333,10 @@ func openCodeGoProvider() catwalk.Provider {
 
 func openCodeZenProvider() catwalk.Provider {
 	return loadProviderFromConfig(openCodeZenConfig)
+}
+
+func openRelayProvider() catwalk.Provider {
+	return loadProviderFromConfig(openRelayConfig)
 }
 
 func openRouterProvider() catwalk.Provider {
