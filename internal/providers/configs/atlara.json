@@ -4,18 +4,9 @@
   "api_key": "$ATLARA_API_KEY",
   "api_endpoint": "https://api.atlara.ai/v1",
   "type": "completions",
-  "default_large_model_id": "GLM-5.3",
+  "default_large_model_id": "NVIDIA-Nemotron-3-Ultra-550B-A55B",
   "default_small_model_id": "DeepSeek-V4.1-Flash",
   "models": [
-    {
-      "id": "GLM-5.3",
-      "name": "GLM 5.3",
-      "pricing": { "input": 0.624, "output": 2.6 },
-      "context_window": 1000000,
-      "default_max_tokens": 32768,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": false, "audio": false }
-    },
     {
       "id": "DeepSeek-V4.1-Flash",
       "name": "DeepSeek V4.1 Flash",
@@ -26,20 +17,29 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "deepseek/deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro",
-      "pricing": { "input": 0.4576, "output": 0.9048 },
-      "context_window": 1048576,
-      "default_max_tokens": 32768,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "NVIDIA-Nemotron-3-Ultra-550B-A55B",
       "name": "Nemotron 3 Ultra 550B A55B",
       "pricing": { "input": 0.52, "output": 2.288 },
       "context_window": 256000,
       "default_max_tokens": 32000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "GLM-5.3",
+      "name": "GLM 5.3",
+      "pricing": { "input": 0.624, "output": 2.6 },
+      "context_window": 1000000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek/deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "pricing": { "input": 0.4576, "output": 0.9048 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
       "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": false, "audio": false }
     },
