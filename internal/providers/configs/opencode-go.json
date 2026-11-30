@@ -232,6 +232,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "hy4-flash",
+      "name": "Hy4 flash",
+      "pricing": { "input": 0.07, "output": 0.28 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "hy4-preview",
       "name": "Hy4 preview",
       "pricing": { "input": 0.83, "output": 2.5, "cache_hit": 0.04 },
@@ -568,6 +585,23 @@
       "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.03 },
       "context_window": 1048576,
       "default_max_tokens": 524288,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "step-5",
+      "name": "Step 5",
+      "pricing": { "input": 1, "output": 2.7, "cache_hit": 0.1 },
+      "context_window": 1000000,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
