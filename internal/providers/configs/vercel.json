@@ -5126,6 +5126,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "stepfun/step-5",
+      "name": "Step 5",
+      "pricing": { "input": 1, "output": 2.7, "cache_hit": 0.1 },
+      "context_window": 1000000,
+      "default_max_tokens": 64000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "stepfun/step-5-preview",
       "name": "Step 5 Preview",
       "pricing": { "input": 1, "output": 2.7, "cache_hit": 0.1 },
