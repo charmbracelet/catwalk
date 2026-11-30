@@ -1,3 +1,4 @@
+// Deprecated: use charm.land/catwalk/v3 instead.
 module charm.land/catwalk
 
 go 1.26.10

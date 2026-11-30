@@ -1,5 +1,14 @@
 # Catwalk
 
+> [!WARNING]
+>
+> This module path is deprecated and will not receive further updates. Use
+> [`charm.land/catwalk/v3`](https://pkg.go.dev/charm.land/catwalk/v3) instead:
+>
+> ```bash
+> go get charm.land/catwalk/v3@latest
+> ```
+
 <img width="297" height="250" alt="catwalk-header" src="https://github.com/user-attachments/assets/8fa4e312-97f1-43dc-899e-1dc0518be5dd" />
 
 A database for [_Crush_](https://github.com/charmbracelet/crush)-compatible models.
