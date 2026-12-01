@@ -2207,7 +2207,7 @@
     {
       "id": "gemini-4-argon",
       "name": "Gemini 4 Argon",
-      "pricing": { "input": 2.2, "output": 11, "cache_hit": 0.11 },
+      "pricing": { "input": 4.4, "output": 22, "cache_hit": 0.22 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": { "thinking": "never" },
@@ -2216,7 +2216,7 @@
     {
       "id": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
-      "pricing": { "input": 2.2, "output": 11, "cache_hit": 0.11 },
+      "pricing": { "input": 4.4, "output": 22, "cache_hit": 0.22 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": { "thinking": "never" },
@@ -2225,7 +2225,7 @@
     {
       "id": "gemini-4-hydrogen",
       "name": "Gemini 4 Hydrogen",
-      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.075 },
+      "pricing": { "input": 1.65, "output": 8.25, "cache_hit": 0.0825 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": { "thinking": "never" },
@@ -3725,7 +3725,12 @@
     {
       "id": "kimi-k3.1-pro-highspeed",
       "name": "Kimi K3.1 Pro Highspeed",
-      "pricing": { "input": 4, "output": 21, "cache_hit": 0.2 },
+      "pricing": {
+        "input": 4,
+        "output": 21,
+        "cache_create": 5,
+        "cache_hit": 0.4
+      },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": { "thinking": "never" },
@@ -4314,7 +4319,7 @@
     {
       "id": "qwen3-vl-plus",
       "name": "Qwen3 VL Plus",
-      "pricing": { "input": 0.137, "output": 1.37 },
+      "pricing": { "input": 0.137, "output": 1.37, "cache_hit": 0.0274 },
       "context_window": 262144,
       "default_max_tokens": 32768,
       "reasoning": { "thinking": "never" },

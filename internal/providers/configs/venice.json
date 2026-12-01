@@ -565,23 +565,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "zai-org-glm-5",
-      "name": "GLM 5",
-      "pricing": { "input": 1, "output": 3.2 },
-      "context_window": 198000,
-      "default_max_tokens": 32000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "z-ai-glm-5-turbo",
       "name": "GLM 5 Turbo",
       "pricing": { "input": 1.2, "output": 4 },
@@ -884,7 +867,7 @@
     {
       "id": "openai-gpt-56-sol",
       "name": "GPT-5.6 Sol",
-      "pricing": { "input": 4, "output": 20 },
+      "pricing": { "input": 5, "output": 30 },
       "context_window": 1000000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -901,7 +884,7 @@
     {
       "id": "openai-gpt-56-sol-pro",
       "name": "GPT-5.6 Sol Pro",
-      "pricing": { "input": 4, "output": 20 },
+      "pricing": { "input": 5, "output": 30 },
       "context_window": 1000000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -1258,7 +1241,7 @@
     {
       "id": "gemini-4-argon",
       "name": "Gemini 4 Argon",
-      "pricing": { "input": 2.5, "output": 12.5 },
+      "pricing": { "input": 5, "output": 25 },
       "context_window": 1000000,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -1275,7 +1258,7 @@
     {
       "id": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
-      "pricing": { "input": 2.5, "output": 12.5 },
+      "pricing": { "input": 5, "output": 25 },
       "context_window": 1000000,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -1321,15 +1304,6 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "gemma-4-uncensored",
-      "name": "Gemma 4 Uncensored",
-      "pricing": { "input": 0.1625, "output": 0.5 },
-      "context_window": 256000,
-      "default_max_tokens": 8192,
-      "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
     },
     {
@@ -1506,23 +1480,6 @@
     {
       "id": "kimi-k2-6",
       "name": "Kimi K2.6",
-      "pricing": { "input": 0.75, "output": 3.5 },
-      "context_window": 256000,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "kimi-k2-7-code",
-      "name": "Kimi K2.7 Code",
       "pricing": { "input": 0.75, "output": 3.5 },
       "context_window": 256000,
       "default_max_tokens": 65536,
