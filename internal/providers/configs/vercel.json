@@ -1127,7 +1127,7 @@
     {
       "id": "deepseek/deepseek-v4.1-flash-1017-ultrafast",
       "name": "DeepSeek V4.1 Flash 1017 Ultrafast",
-      "pricing": { "input": 2.4, "output": 9.6, "cache_hit": 0.048 },
+      "pricing": { "input": 1.2, "output": 4.8, "cache_hit": 0.024 },
       "context_window": 1048576,
       "default_max_tokens": 1048576,
       "reasoning": {
@@ -1191,6 +1191,28 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "amazon/ergo-1.0",
+      "name": "Ergo 1.0",
+      "pricing": {
+        "input": 1,
+        "output": 3,
+        "cache_create": 1.25,
+        "cache_hit": 0.03
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "recursive/flint-v1.0",
@@ -3265,7 +3287,7 @@
     {
       "id": "google/gemini-4-argon",
       "name": "Gemini 4 Argon",
-      "pricing": { "input": 2, "output": 10, "cache_hit": 0.1 },
+      "pricing": { "input": 4, "output": 20, "cache_hit": 0.2 },
       "context_window": 1000000,
       "default_max_tokens": 1000000,
       "reasoning": {
@@ -3282,7 +3304,7 @@
     {
       "id": "google/gemini-4-carbon",
       "name": "Gemini 4 Carbon",
-      "pricing": { "input": 2, "output": 10, "cache_hit": 0.1 },
+      "pricing": { "input": 4, "output": 20, "cache_hit": 0.2 },
       "context_window": 1000000,
       "default_max_tokens": 1000000,
       "reasoning": {
@@ -5182,6 +5204,15 @@
       "pricing": { "input": 0.3, "output": 0.72, "cache_hit": 0.036 },
       "context_window": 131000,
       "default_max_tokens": 4000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "scaledown/toolcall",
+      "name": "Toolcall",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
     },
