@@ -88,7 +88,7 @@
     {
       "id": "reflection/beam",
       "name": "Beam 1.0",
-      "pricing": { "input": 0, "output": 0 },
+      "pricing": { "input": 0.125, "output": 0.4, "cache_hit": 0.015 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -103,8 +103,8 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "reflection/beam-free",
-      "name": "Beam 1.0 (Free)",
+      "id": "reflection/beam-contributor",
+      "name": "Beam 1.0 Contributor",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
@@ -1559,6 +1559,23 @@
       "pricing": { "input": 0.37, "output": 1.25, "cache_hit": 0.075 },
       "context_window": 1000000,
       "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "zai/glm-5.4",
+      "name": "GLM 5.4",
+      "pricing": { "input": 1.4, "output": 4.4, "cache_hit": 0.14 },
+      "context_window": 1048576,
+      "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [

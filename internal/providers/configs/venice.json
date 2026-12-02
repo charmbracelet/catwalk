@@ -62,6 +62,23 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "amazon-ergo-1-0",
+      "name": "Amazon Ergo 1.0",
+      "pricing": { "input": 1, "output": 3 },
+      "context_window": 1048568,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "claude-fable-5",
       "name": "Claude Fable 5",
       "pricing": { "input": 10, "output": 50 },
@@ -1412,23 +1429,6 @@
     {
       "id": "hy4",
       "name": "Hy4",
-      "pricing": { "input": 1.0425, "output": 3.12625 },
-      "context_window": 1048576,
-      "default_max_tokens": 64000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "hy4-preview",
-      "name": "Hy4 Preview",
       "pricing": { "input": 1.0425, "output": 3.12625 },
       "context_window": 1048576,
       "default_max_tokens": 64000,
