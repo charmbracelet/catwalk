@@ -10,27 +10,15 @@
     {
       "id": "Auto",
       "name": "IteraCompute Auto",
-      "pricing": {
-        "input": 0.1,
-        "output": 0.5,
-        "cache_hit": 0.01
-      },
+      "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.01 },
       "context_window": 1000000,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
-        "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          }
-        ],
+        "effort_levels": [{ "value": "low", "display": "Low" }],
         "default_effort_level": "low"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "anthropic/claude-fable-5-1",
@@ -46,33 +34,15 @@
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "high"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "anthropic/claude-fable-5-2",
@@ -85,13 +55,8 @@
       },
       "context_window": 1000000,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "anthropic/claude-haiku-5-5",
@@ -107,33 +72,15 @@
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "anthropic/claude-opus-5-5",
@@ -149,33 +96,15 @@
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "anthropic/claude-sonnet-5-5",
@@ -191,321 +120,162 @@
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "high"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "deepseek/deepseek-v4-pro-0813",
       "name": "Deepseek V4 Pro 0813",
-      "pricing": {
-        "input": 0.6,
-        "output": 1.79,
-        "cache_hit": 0.044
-      },
+      "pricing": { "input": 0.6, "output": 1.79, "cache_hit": 0.044 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "high"
       },
-      "capabilities": {
-        "vision": false,
-        "audio": false
-      }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "deepseek/deepseek-v4.1-flash",
       "name": "Deepseek V4.1 Flash",
-      "pricing": {
-        "input": 0.14,
-        "output": 0.55,
-        "cache_hit": 0.006
-      },
+      "pricing": { "input": 0.14, "output": 0.55, "cache_hit": 0.006 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "high"
       },
-      "capabilities": {
-        "vision": false,
-        "audio": false
-      }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
       "name": "Deepseek V4.1 Flash 1017",
-      "pricing": {
-        "input": 0.14,
-        "output": 0.55,
-        "cache_hit": 0.006
-      },
+      "pricing": { "input": 0.14, "output": 0.55, "cache_hit": 0.006 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "high"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "gemini/gemini-3.8-flash",
       "name": "Gemini 3.8 Flash",
-      "pricing": {
-        "input": 0.75,
-        "output": 3.75,
-        "cache_hit": 0.075
-      },
+      "pricing": { "input": 0.75, "output": 3.75, "cache_hit": 0.075 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "gemini/gemini-4-argon",
       "name": "Gemini 4 Argon",
-      "pricing": {
-        "input": 4.0,
-        "output": 20.0,
-        "cache_hit": 0.2
-      },
+      "pricing": { "input": 4.0, "output": 20.0, "cache_hit": 0.2 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "gemini/gemini-4-hydrogen",
       "name": "Gemini 4 Hydrogen",
-      "pricing": {
-        "input": 1.5,
-        "output": 7.5,
-        "cache_hit": 0.075
-      },
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.075 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "minimax/minimax-m3",
       "name": "Minimax M3",
-      "pricing": {
-        "input": 0.3,
-        "output": 1.19,
-        "cache_hit": 0.05
-      },
+      "pricing": { "input": 0.3, "output": 1.19, "cache_hit": 0.05 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "moonshotai/kimi-k2.5",
       "name": "Kimi K2.5",
-      "pricing": {
-        "input": 0.54,
-        "output": 2.78,
-        "cache_hit": 0.06
-      },
+      "pricing": { "input": 0.54, "output": 2.78, "cache_hit": 0.06 },
       "context_window": 262144,
       "default_max_tokens": 16384,
-      "reasoning": {
-        "thinking": "toggleable"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "moonshotai/kimi-k2.6",
       "name": "Kimi K2.6",
-      "pricing": {
-        "input": 0.87,
-        "output": 3.51,
-        "cache_hit": 0.07
-      },
+      "pricing": { "input": 0.87, "output": 3.51, "cache_hit": 0.07 },
       "context_window": 262144,
       "default_max_tokens": 16384,
-      "reasoning": {
-        "thinking": "toggleable"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "moonshotai/kimi-k2.7-code",
       "name": "Kimi K2.7 Code",
-      "pricing": {
-        "input": 0.69,
-        "output": 3.29,
-        "cache_hit": 0.15
-      },
+      "pricing": { "input": 0.69, "output": 3.29, "cache_hit": 0.15 },
       "context_window": 262144,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": false,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "moonshotai/kimi-k3",
       "name": "Kimi K3",
-      "pricing": {
-        "input": 2.35,
-        "output": 11.76,
-        "cache_hit": 0.23
-      },
+      "pricing": { "input": 2.35, "output": 11.76, "cache_hit": 0.23 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "max"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "moonshotai/kimi-k3.1-pro",
@@ -518,13 +288,8 @@
       },
       "context_window": 917504,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "openai/gpt-6-astra",
@@ -540,33 +305,15 @@
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "openai/gpt-6-luna",
@@ -582,33 +329,15 @@
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "openai/gpt-6.1-sol",
@@ -624,33 +353,15 @@
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "openai/gpt-6.1-terra",
@@ -663,49 +374,26 @@
       },
       "context_window": 922000,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "openai/gpt-6.2-astra",
       "name": "Gpt 6.2 Astra",
-      "pricing": {
-        "input": 8.0,
-        "output": 40.0,
-        "cache_hit": 0.4
-      },
+      "pricing": { "input": 8.0, "output": 40.0, "cache_hit": 0.4 },
       "context_window": 922000,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "openai/gpt-6.2-sol",
       "name": "Gpt 6.2 Sol",
-      "pricing": {
-        "input": 2.0,
-        "output": 10.0,
-        "cache_hit": 0.1
-      },
+      "pricing": { "input": 2.0, "output": 10.0, "cache_hit": 0.1 },
       "context_window": 922000,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "qwen/qwen3.7-plus",
@@ -718,64 +406,34 @@
       },
       "context_window": 1000000,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "always"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "qwen/qwen3.8-flash",
       "name": "Qwen3.8 Flash",
-      "pricing": {
-        "input": 0.11,
-        "output": 0.38,
-        "cache_hit": 0.016
-      },
+      "pricing": { "input": 0.11, "output": 0.38, "cache_hit": 0.016 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable"
-      },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "qwen/qwen3.8-max",
       "name": "Qwen3.8 Max",
-      "pricing": {
-        "input": 1.95,
-        "output": 5.7,
-        "cache_hit": 0.25
-      },
+      "pricing": { "input": 1.95, "output": 5.7, "cache_hit": 0.25 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "medium",
-            "display": "Medium"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "xhigh", "display": "X-High" }
         ],
         "default_effort_level": "xhigh"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "qwen/qwen4-max",
@@ -791,91 +449,47 @@
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "xhigh",
-            "display": "X-High"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
         ],
         "default_effort_level": "high"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "z-ai/glm-5.3",
       "name": "Glm 5.3",
-      "pricing": {
-        "input": 0.82,
-        "output": 2.88,
-        "cache_hit": 0.2
-      },
+      "pricing": { "input": 0.82, "output": 2.88, "cache_hit": 0.2 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "max"
       },
-      "capabilities": {
-        "vision": false,
-        "audio": false
-      }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "z-ai/glm-5.3-flash",
       "name": "Glm 5.3 Flash",
-      "pricing": {
-        "input": 0.08,
-        "output": 0.28,
-        "cache_hit": 0.023
-      },
+      "pricing": { "input": 0.08, "output": 0.28, "cache_hit": 0.023 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "always",
         "effort_levels": [
-          {
-            "value": "low",
-            "display": "Low"
-          },
-          {
-            "value": "high",
-            "display": "High"
-          },
-          {
-            "value": "max",
-            "display": "Max"
-          }
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "max"
       },
-      "capabilities": {
-        "vision": true,
-        "audio": false
-      }
+      "capabilities": { "vision": true, "audio": false }
     }
   ]
 }
