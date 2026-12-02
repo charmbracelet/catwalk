@@ -155,12 +155,33 @@ func main() {
 			case strings.HasPrefix(model.ID, "anthropic/"):
 				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh"}
 				defaultReasoning = "medium"
+			case strings.HasPrefix(model.ID, "deepseek/deepseek-v4-flash-0731"),
+				strings.HasPrefix(model.ID, "deepseek/deepseek-v4-pro-0813"):
+				reasoningLevels = []string{"none", "low", "high", "max"}
+				defaultReasoning = "high"
 			case strings.HasPrefix(model.ID, "deepseek/deepseek-v4"):
 				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoning = "high"
 			case model.ID == "zai/glm-5.2":
 				reasoningLevels = []string{"high", "xhigh"}
 				defaultReasoning = "high"
+			case model.ID == "zai/glm-5.3", model.ID == "zai/glm-5.3-flash", model.ID == "zai/glm-5.4":
+				reasoningLevels = []string{"low", "high", "max"}
+				defaultReasoning = "high"
+			case strings.HasPrefix(model.ID, "moonshotai/kimi-k2.7-code"):
+				// Kimi K2.7 Code uses binary thinking (no reasoning levels).
+			case strings.HasPrefix(model.ID, "moonshotai/kimi-k3"):
+				reasoningLevels = []string{"low", "high", "max"}
+				defaultReasoning = "high"
+			case model.ID == "openai/gpt-oss-120b":
+				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh", "max"}
+				defaultReasoning = "medium"
+			case model.ID == "thinkingmachines/inkling":
+				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh"}
+				defaultReasoning = "medium"
+			case model.ID == "meta/muse-spark-open":
+				reasoningLevels = []string{"low", "medium", "high", "xhigh"}
+				defaultReasoning = "xhigh"
 			case strings.HasPrefix(model.ID, "mistral/"):
 				reasoningLevels = []string{"none", "high"}
 				defaultReasoning = "high"
