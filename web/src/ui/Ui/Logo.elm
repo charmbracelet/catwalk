@@ -141,6 +141,9 @@ view slug =
         "thinkingmachines" ->
             thinkingmachines
 
+        "uncensoredlabs" ->
+            uncensoredlabs
+
         "venice" ->
             venice
 
@@ -364,6 +367,11 @@ synthetic =
 thinkingmachines : Html msg
 thinkingmachines =
     svg [ class "logo", viewBox "0 0 24 24", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ rect [ width "24", height "24", rx "2.667", fill "#e6e7e8" ] [], rect [ x "4", y "4", width "16", height "16", rx "1.333", fill "#31373d" ] [] ]
+
+
+uncensoredlabs : Html msg
+uncensoredlabs =
+    svg [ class "logo", viewBox "0 0 32 32", fill "#080808", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ path [ d "M6 4.5L12 10.5V18.5A4 4 0 0 0 20 18.5V18L26 12V18.5A10 10 0 0 1 6 18.5Z" ] [], path [ d "M20 9.5L26 3.5V9.2L20 15.2Z" ] [] ]
 
 
 venice : Html msg
