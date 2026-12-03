@@ -1581,23 +1581,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "xiaomi-mimo-v2-5",
-      "name": "MiMo-V2.5",
-      "pricing": { "input": 0.4, "output": 2 },
-      "context_window": 1000000,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "xiaomi-mimo-v2-6-flash",
       "name": "MiMo-V2.6-Flash",
       "pricing": { "input": 0.14, "output": 0.28 },
@@ -1613,40 +1596,6 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "minimax-m25",
-      "name": "MiniMax M2.5",
-      "pricing": { "input": 0.27, "output": 0.95 },
-      "context_window": 198000,
-      "default_max_tokens": 32768,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "minimax-m27",
-      "name": "MiniMax M2.7",
-      "pricing": { "input": 0.375, "output": 1.5 },
-      "context_window": 198000,
-      "default_max_tokens": 32768,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "minimax-m3-preview",
@@ -1708,15 +1657,6 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "nvidia-nemotron-3-nano-30b-a3b",
-      "name": "NVIDIA Nemotron 3 Nano 30B",
-      "pricing": { "input": 0.075, "output": 0.3 },
-      "context_window": 128000,
-      "default_max_tokens": 16384,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "nvidia-nemotron-3-ultra-550b-a55b",
@@ -1785,23 +1725,6 @@
       "context_window": 128000,
       "default_max_tokens": 16384,
       "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3-235b-a22b-thinking-2507",
-      "name": "Qwen 3 235B A22B Thinking 2507",
-      "pricing": { "input": 0.45, "output": 3.5 },
-      "context_window": 128000,
-      "default_max_tokens": 16384,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
       "capabilities": { "vision": false, "audio": false }
     },
     {

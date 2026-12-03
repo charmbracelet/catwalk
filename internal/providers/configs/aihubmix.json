@@ -2167,7 +2167,7 @@
     {
       "id": "gemini-3.5-flash",
       "name": "Gemini 3.5 Flash",
-      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
+      "pricing": { "input": 1.5, "output": 9, "cache_hit": 0.15 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -4055,23 +4055,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "mercury-2.5-preview",
-      "name": "Mercury 2.5 Preview",
-      "pricing": { "input": 0.2, "output": 0.75, "cache_hit": 0.02 },
-      "context_window": 260000,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "mimo-v2-flash-free",
       "name": "MiMo V2 Flash (free)",
       "pricing": { "input": 0, "output": 0 },
@@ -4835,12 +4818,7 @@
     {
       "id": "qwen3.7-max",
       "name": "Qwen3.7 Max",
-      "pricing": {
-        "input": 1.69,
-        "output": 5.07,
-        "cache_create": 2.1125,
-        "cache_hit": 0.169
-      },
+      "pricing": { "input": 1.69, "output": 5.07, "cache_hit": 0.169 },
       "context_window": 1000000,
       "default_max_tokens": 131072,
       "reasoning": {
