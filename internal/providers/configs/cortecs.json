@@ -8,6 +8,23 @@
   "default_small_model_id": "glm-4.7-flash",
   "models": [
     {
+      "id": "glm-5.4",
+      "name": "glm-5.4",
+      "pricing": { "input": 1.445, "output": 4.542 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gemini-4-neon",
       "name": "gemini-4-neon",
       "pricing": { "input": 3.063, "output": 15.315 },
@@ -1616,6 +1633,23 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "glm-5:latest",
+      "name": "glm-5:latest",
+      "pricing": { "input": 1.445, "output": 4.542 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gemini-4-neon:latest",
       "name": "gemini-4-neon:latest",
       "pricing": { "input": 3.063, "output": 15.315 },
@@ -1959,23 +1993,6 @@
       "id": "deepseek-v4-pro:latest",
       "name": "deepseek-v4-pro:latest",
       "pricing": { "input": 1.795, "output": 3.59 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "glm-5:latest",
-      "name": "glm-5:latest",
-      "pricing": { "input": 0.459, "output": 1.836 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
