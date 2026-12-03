@@ -175,7 +175,7 @@ func main() {
 	provider := catwalk.Provider{
 		Name:                "0G Private Computer",
 		ID:                  catwalk.InferenceProvider0G,
-		APIKey:              "$OG_API_KEY",
+		APIKey:              "$ZG_API_KEY",
 		APIEndpoint:         "https://router-api.0g.ai/v1",
 		Type:                catwalk.TypeCompletions,
 		DefaultLargeModelID: "claude-sonnet-5.5",
