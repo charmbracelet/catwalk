@@ -8,6 +8,142 @@
   "default_small_model_id": "glm-4.7-flash",
   "models": [
     {
+      "id": "glm-5.4",
+      "name": "glm-5.4",
+      "pricing": { "input": 1.445, "output": 4.542 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "gemini-4-neon",
+      "pricing": { "input": 3.063, "output": 15.315 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "gpt-6.2-astra",
+      "pricing": { "input": 8.909, "output": 44.544 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "gpt-6.2-sol",
+      "pricing": { "input": 2.228, "output": 11.138 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nemotron-3.5-super-vl",
+      "name": "nemotron-3.5-super-vl",
+      "pricing": { "input": 0.183, "output": 0.458 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "inkling-2-small",
+      "name": "inkling-2-small",
+      "pricing": { "input": 0.275, "output": 0.918 },
+      "context_window": 1048000,
+      "default_max_tokens": 104800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "gemini-4-hydrogen",
+      "pricing": { "input": 1.515, "output": 7.574 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "gemini-4-carbon",
+      "pricing": { "input": 4.129, "output": 20.645 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "kimi-k3.1-pro",
       "name": "kimi-k3.1-pro",
       "pricing": { "input": 1.833, "output": 9.164 },
@@ -27,7 +163,7 @@
     {
       "id": "minimax-m3.1-flash",
       "name": "minimax-m3.1-flash",
-      "pricing": { "input": 0.273, "output": 1.094 },
+      "pricing": { "input": 0.137, "output": 0.55 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -61,7 +197,7 @@
     {
       "id": "gpt-6-astra",
       "name": "gpt-6-astra",
-      "pricing": { "input": 11.016, "output": 55.08 },
+      "pricing": { "input": 11.138, "output": 55.692 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -78,7 +214,7 @@
     {
       "id": "deepseek-v4.1-flash-1017",
       "name": "deepseek-v4.1-flash-1017",
-      "pricing": { "input": 0.182, "output": 0.547 },
+      "pricing": { "input": 0.092, "output": 0.55 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -95,7 +231,7 @@
     {
       "id": "gemini-4-argon",
       "name": "gemini-4-argon",
-      "pricing": { "input": 2.02, "output": 10.098 },
+      "pricing": { "input": 4.129, "output": 20.645 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -112,7 +248,7 @@
     {
       "id": "claude-haiku-5.5",
       "name": "claude-haiku-5.5",
-      "pricing": { "input": 0.101, "output": 0.505 },
+      "pricing": { "input": 0.102, "output": 0.511 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -146,7 +282,7 @@
     {
       "id": "claude-sonnet-5.5",
       "name": "claude-sonnet-5.5",
-      "pricing": { "input": 2.02, "output": 10.098 },
+      "pricing": { "input": 2.042, "output": 10.208 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -163,7 +299,7 @@
     {
       "id": "gpt-6.1-sol",
       "name": "gpt-6.1-sol",
-      "pricing": { "input": 2.154, "output": 10.771 },
+      "pricing": { "input": 2.228, "output": 11.138 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -180,7 +316,7 @@
     {
       "id": "gpt-6.1-terra",
       "name": "gpt-6.1-terra",
-      "pricing": { "input": 1.056, "output": 5.28 },
+      "pricing": { "input": 1.114, "output": 5.569 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -197,7 +333,7 @@
     {
       "id": "gpt-6-sol",
       "name": "gpt-6-sol",
-      "pricing": { "input": 2.154, "output": 10.771 },
+      "pricing": { "input": 2.228, "output": 11.138 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -214,7 +350,7 @@
     {
       "id": "gpt-6-luna",
       "name": "gpt-6-luna",
-      "pricing": { "input": 0.108, "output": 0.539 },
+      "pricing": { "input": 0.111, "output": 0.557 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -231,7 +367,7 @@
     {
       "id": "claude-opus-5.5",
       "name": "claude-opus-5.5",
-      "pricing": { "input": 3.949, "output": 19.747 },
+      "pricing": { "input": 4.083, "output": 20.416 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -436,8 +572,8 @@
       "id": "kimi-k3",
       "name": "kimi-k3",
       "pricing": { "input": 2.693, "output": 13.464 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
+      "context_window": 1024000,
+      "default_max_tokens": 102400,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -452,7 +588,7 @@
     {
       "id": "claude-opus-5",
       "name": "claude-opus-5",
-      "pricing": { "input": 4.937, "output": 24.684 },
+      "pricing": { "input": 5.105, "output": 25.526 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -469,7 +605,7 @@
     {
       "id": "gpt-5.6-sol",
       "name": "gpt-5.6-sol",
-      "pricing": { "input": 3.949, "output": 19.747 },
+      "pricing": { "input": 4.083, "output": 20.416 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -486,7 +622,7 @@
     {
       "id": "gpt-5.6-terra",
       "name": "gpt-5.6-terra",
-      "pricing": { "input": 1.975, "output": 11.848 },
+      "pricing": { "input": 2.042, "output": 12.244 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -503,7 +639,7 @@
     {
       "id": "gpt-5.6-luna",
       "name": "gpt-5.6-luna",
-      "pricing": { "input": 0.197, "output": 1.185 },
+      "pricing": { "input": 0.204, "output": 1.224 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -520,7 +656,7 @@
     {
       "id": "claude-sonnet-5",
       "name": "claude-sonnet-5",
-      "pricing": { "input": 1.975, "output": 9.874 },
+      "pricing": { "input": 2.042, "output": 10.208 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -554,7 +690,7 @@
     {
       "id": "glm-5.2",
       "name": "glm-5.2",
-      "pricing": { "input": 0.808, "output": 2.908 },
+      "pricing": { "input": 1.167, "output": 3.77 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -622,7 +758,7 @@
     {
       "id": "claude-opus4-8",
       "name": "claude-opus4-8",
-      "pricing": { "input": 4.881, "output": 24.404 },
+      "pricing": { "input": 5.105, "output": 25.526 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -673,7 +809,7 @@
     {
       "id": "qwen3.6-35b-a3b",
       "name": "qwen3.6-35b-a3b",
-      "pricing": { "input": 0.25, "output": 1.5 },
+      "pricing": { "input": 0.17, "output": 1.15 },
       "context_window": 262000,
       "default_max_tokens": 26200,
       "reasoning": {
@@ -690,7 +826,7 @@
     {
       "id": "gemma-4-26b-a4b-it",
       "name": "gemma-4-26b-a4b-it",
-      "pricing": { "input": 0.1, "output": 0.5 },
+      "pricing": { "input": 0.09, "output": 0.35 },
       "context_window": 262000,
       "default_max_tokens": 26200,
       "reasoning": {
@@ -741,7 +877,7 @@
     {
       "id": "gpt-5.4",
       "name": "gpt-5.4",
-      "pricing": { "input": 2.601, "output": 13.872 },
+      "pricing": { "input": 2.553, "output": 15.312 },
       "context_window": 1050000,
       "default_max_tokens": 105000,
       "reasoning": {
@@ -775,26 +911,9 @@
     {
       "id": "claude-opus4-7",
       "name": "claude-opus4-7",
-      "pricing": { "input": 4.881, "output": 24.404 },
+      "pricing": { "input": 5.105, "output": 25.526 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "glm-5.1",
-      "name": "glm-5.1",
-      "pricing": { "input": 1.242, "output": 3.903 },
-      "context_window": 202752,
-      "default_max_tokens": 20275,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -903,7 +1022,7 @@
     {
       "id": "claude-4-6-sonnet",
       "name": "claude-4-6-sonnet",
-      "pricing": { "input": 2.869, "output": 14.309 },
+      "pricing": { "input": 3.062, "output": 15.312 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -929,7 +1048,7 @@
     {
       "id": "claude-opus4-6",
       "name": "claude-opus4-6",
-      "pricing": { "input": 4.769, "output": 23.843 },
+      "pricing": { "input": 5.105, "output": 25.526 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": {
@@ -1014,7 +1133,7 @@
     {
       "id": "claude-opus4-5",
       "name": "claude-opus4-5",
-      "pricing": { "input": 4.769, "output": 23.849 },
+      "pricing": { "input": 5.105, "output": 25.526 },
       "context_window": 200000,
       "default_max_tokens": 20000,
       "reasoning": {
@@ -1072,15 +1191,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "mistral-large-2512",
-      "name": "mistral-large-2512",
-      "pricing": { "input": 0.55, "output": 1.65 },
-      "context_window": 256000,
-      "default_max_tokens": 25600,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "ministral-8b-2512",
       "name": "ministral-8b-2512",
       "pricing": { "input": 0.161, "output": 0.161 },
@@ -1110,7 +1220,7 @@
     {
       "id": "gpt-5.1",
       "name": "gpt-5.1",
-      "pricing": { "input": 1.234, "output": 9.838 },
+      "pricing": { "input": 1.281, "output": 10.208 },
       "context_window": 400000,
       "default_max_tokens": 40000,
       "reasoning": {
@@ -1144,7 +1254,7 @@
     {
       "id": "claude-haiku-4-5",
       "name": "claude-haiku-4-5",
-      "pricing": { "input": 0.894, "output": 4.472 },
+      "pricing": { "input": 1.021, "output": 5.105 },
       "context_window": 200000,
       "default_max_tokens": 20000,
       "reasoning": {
@@ -1161,7 +1271,7 @@
     {
       "id": "claude-4-5-sonnet",
       "name": "claude-4-5-sonnet",
-      "pricing": { "input": 2.683, "output": 13.416 },
+      "pricing": { "input": 3.062, "output": 15.312 },
       "context_window": 200000,
       "default_max_tokens": 20000,
       "reasoning": {
@@ -1178,7 +1288,7 @@
     {
       "id": "gpt-5",
       "name": "gpt-5",
-      "pricing": { "input": 1.234, "output": 9.838 },
+      "pricing": { "input": 1.281, "output": 10.208 },
       "context_window": 400000,
       "default_max_tokens": 40000,
       "reasoning": {
@@ -1253,6 +1363,15 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "mistral-small-3.2-24b-instruct-2506",
+      "name": "mistral-small-3.2-24b-instruct-2506",
+      "pricing": { "input": 0.09, "output": 0.28 },
+      "context_window": 131000,
+      "default_max_tokens": 13100,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "pixtral-large-2502",
       "name": "pixtral-large-2502",
       "pricing": { "input": 1.789, "output": 5.366 },
@@ -1262,11 +1381,11 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "mistral-small-3.2-24b-instruct-2506",
-      "name": "mistral-small-3.2-24b-instruct-2506",
-      "pricing": { "input": 0.09, "output": 0.28 },
-      "context_window": 131000,
-      "default_max_tokens": 13100,
+      "id": "qwen3-235b-a22b-instruct-2507",
+      "name": "qwen3-235b-a22b-instruct-2507",
+      "pricing": { "input": 0.75, "output": 2.25 },
+      "context_window": 250000,
+      "default_max_tokens": 25000,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
     },
@@ -1289,18 +1408,9 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "qwen3-235b-a22b-instruct-2507",
-      "name": "qwen3-235b-a22b-instruct-2507",
-      "pricing": { "input": 0.179, "output": 0.537 },
-      "context_window": 262000,
-      "default_max_tokens": 26200,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "gpt-4.1-mini",
-      "name": "gpt-4.1-mini",
-      "pricing": { "input": 0.39, "output": 1.53 },
+      "id": "gpt-4.1",
+      "name": "gpt-4.1",
+      "pricing": { "input": 2.042, "output": 8.166 },
       "context_window": 1047576,
       "default_max_tokens": 104757,
       "reasoning": {
@@ -1315,9 +1425,9 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "gpt-4.1",
-      "name": "gpt-4.1",
-      "pricing": { "input": 1.968, "output": 7.872 },
+      "id": "gpt-4.1-mini",
+      "name": "gpt-4.1-mini",
+      "pricing": { "input": 0.408, "output": 1.633 },
       "context_window": 1047576,
       "default_max_tokens": 104757,
       "reasoning": {
@@ -1334,7 +1444,7 @@
     {
       "id": "gpt-4.1-nano",
       "name": "gpt-4.1-nano",
-      "pricing": { "input": 0.1, "output": 0.39 },
+      "pricing": { "input": 0.102, "output": 0.408 },
       "context_window": 1047576,
       "default_max_tokens": 104757,
       "reasoning": {
@@ -1346,6 +1456,15 @@
         ],
         "default_effort_level": "medium"
       },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nova-lite-v1",
+      "name": "nova-lite-v1",
+      "pricing": { "input": 0.062, "output": 0.247 },
+      "context_window": 300000,
+      "default_max_tokens": 30000,
+      "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -1367,15 +1486,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "nova-lite-v1",
-      "name": "nova-lite-v1",
-      "pricing": { "input": 0.062, "output": 0.247 },
-      "context_window": 300000,
-      "default_max_tokens": 30000,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "mistral-small-2503",
       "name": "mistral-small-2503",
       "pricing": { "input": 0.1, "output": 0.3 },
@@ -1385,9 +1495,9 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "gemini-2.5-flash",
-      "name": "gemini-2.5-flash",
-      "pricing": { "input": 0.268, "output": 2.236 },
+      "id": "gemini-2.5-pro",
+      "name": "gemini-2.5-pro",
+      "pricing": { "input": 1.342, "output": 8.944 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -1402,9 +1512,9 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "gemini-2.5-pro",
-      "name": "gemini-2.5-pro",
-      "pricing": { "input": 1.342, "output": 8.944 },
+      "id": "gemini-2.5-flash",
+      "name": "gemini-2.5-flash",
+      "pricing": { "input": 0.268, "output": 2.236 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -1446,26 +1556,9 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "gpt-4o",
-      "name": "gpt-4o",
-      "pricing": { "input": 2.387, "output": 9.547 },
-      "context_window": 128000,
-      "default_max_tokens": 12800,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "gpt-5-nano",
       "name": "gpt-5-nano",
-      "pricing": { "input": 0.054, "output": 0.394 },
+      "pricing": { "input": 0.056, "output": 0.408 },
       "context_window": 400000,
       "default_max_tokens": 40000,
       "reasoning": {
@@ -1480,9 +1573,26 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "gpt-4o",
+      "name": "gpt-4o",
+      "pricing": { "input": 2.553, "output": 10.208 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gpt-5-mini",
       "name": "gpt-5-mini",
-      "pricing": { "input": 0.25, "output": 1.968 },
+      "pricing": { "input": 0.26, "output": 2.042 },
       "context_window": 400000,
       "default_max_tokens": 40000,
       "reasoning": {
@@ -1508,7 +1618,1189 @@
     {
       "id": "gpt-4o-mini",
       "name": "gpt-4o-mini",
-      "pricing": { "input": 0.143, "output": 0.573 },
+      "pricing": { "input": 0.153, "output": 0.613 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-5:latest",
+      "name": "glm-5:latest",
+      "pricing": { "input": 1.445, "output": 4.542 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-4-neon:latest",
+      "name": "gemini-4-neon:latest",
+      "pricing": { "input": 3.063, "output": 15.315 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-6-astra:latest",
+      "name": "gpt-6-astra:latest",
+      "pricing": { "input": 8.909, "output": 44.544 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-6-sol:latest",
+      "name": "gpt-6-sol:latest",
+      "pricing": { "input": 2.228, "output": 11.138 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nemotron-3-super-vl:latest",
+      "name": "nemotron-3-super-vl:latest",
+      "pricing": { "input": 0.183, "output": 0.458 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "inkling-2-small:latest",
+      "name": "inkling-2-small:latest",
+      "pricing": { "input": 0.275, "output": 0.918 },
+      "context_window": 1048000,
+      "default_max_tokens": 104800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-4-hydrogen:latest",
+      "name": "gemini-4-hydrogen:latest",
+      "pricing": { "input": 1.515, "output": 7.574 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-4-carbon:latest",
+      "name": "gemini-4-carbon:latest",
+      "pricing": { "input": 4.129, "output": 20.645 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "kimi-k3:latest",
+      "name": "kimi-k3:latest",
+      "pricing": { "input": 1.833, "output": 9.164 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "minimax-m3-flash:latest",
+      "name": "minimax-m3-flash:latest",
+      "pricing": { "input": 0.137, "output": 0.55 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "kolibri-1:latest",
+      "name": "kolibri-1:latest",
+      "pricing": { "input": 0.15, "output": 0.55 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-flash:latest",
+      "name": "deepseek-v4-flash:latest",
+      "pricing": { "input": 0.092, "output": 0.55 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-4-argon:latest",
+      "name": "gemini-4-argon:latest",
+      "pricing": { "input": 4.129, "output": 20.645 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "claude-haiku-5:latest",
+      "name": "claude-haiku-5:latest",
+      "pricing": { "input": 0.102, "output": 0.511 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "mistral-large:latest",
+      "name": "mistral-large:latest",
+      "pricing": { "input": 0.687, "output": 2.11 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "claude-sonnet-5:latest",
+      "name": "claude-sonnet-5:latest",
+      "pricing": { "input": 2.042, "output": 10.208 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-6-terra:latest",
+      "name": "gpt-6-terra:latest",
+      "pricing": { "input": 1.114, "output": 5.569 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-6:latest",
+      "name": "gpt-6:latest",
+      "pricing": { "input": 2.228, "output": 11.138 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-6-luna:latest",
+      "name": "gpt-6-luna:latest",
+      "pricing": { "input": 0.111, "output": 0.557 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "claude-opus-5:latest",
+      "name": "claude-opus-5:latest",
+      "pricing": { "input": 4.083, "output": 20.416 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-3-flash:latest",
+      "name": "gemini-3-flash:latest",
+      "pricing": { "input": 0.741, "output": 3.703 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-pro:latest",
+      "name": "deepseek-v4-pro:latest",
+      "pricing": { "input": 1.795, "output": 3.59 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-5-flash:latest",
+      "name": "glm-5-flash:latest",
+      "pricing": { "input": 0.09, "output": 0.314 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-27b:latest",
+      "name": "qwen-3-27b:latest",
+      "pricing": { "input": 0.09, "output": 0.359 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-2.4t:latest",
+      "name": "qwen-3-2.4t:latest",
+      "pricing": { "input": 2.244, "output": 5.386 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-3-flash-lite:latest",
+      "name": "gemini-3-flash-lite:latest",
+      "pricing": { "input": 0.296, "output": 2.468 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-5-sol:latest",
+      "name": "gpt-5-sol:latest",
+      "pricing": { "input": 4.083, "output": 20.416 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-5:latest",
+      "name": "gpt-5:latest",
+      "pricing": { "input": 4.083, "output": 20.416 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-5-terra:latest",
+      "name": "gpt-5-terra:latest",
+      "pricing": { "input": 2.042, "output": 12.244 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-5-luna:latest",
+      "name": "gpt-5-luna:latest",
+      "pricing": { "input": 0.204, "output": 1.224 },
+      "context_window": 1050000,
+      "default_max_tokens": 105000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemma-4-31b:latest",
+      "name": "gemma-4-31b:latest",
+      "pricing": { "input": 0.2, "output": 0.35 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "kimi-k2:latest",
+      "name": "kimi-k2:latest",
+      "pricing": { "input": 0.589, "output": 2.962 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "minimax-m3:latest",
+      "name": "minimax-m3:latest",
+      "pricing": { "input": 0.269, "output": 1.077 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "claude-opus-4:latest",
+      "name": "claude-opus-4:latest",
+      "pricing": { "input": 5.105, "output": 25.526 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-35b:latest",
+      "name": "qwen-3-35b:latest",
+      "pricing": { "input": 0.17, "output": 1.15 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemma-4-26b:latest",
+      "name": "gemma-4-26b:latest",
+      "pricing": { "input": 0.09, "output": 0.35 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "mistral-medium:latest",
+      "name": "mistral-medium:latest",
+      "pricing": { "input": 1.375, "output": 7.04 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-9b:latest",
+      "name": "qwen-3-9b:latest",
+      "pricing": { "input": 0.1, "output": 0.15 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-coder-next:latest",
+      "name": "qwen-3-coder-next:latest",
+      "pricing": { "input": 0.15, "output": 0.8 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-397b:latest",
+      "name": "qwen-3-397b:latest",
+      "pricing": { "input": 0.6, "output": 3.6 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v3:latest",
+      "name": "deepseek-v3:latest",
+      "pricing": { "input": 0.449, "output": 1.346 },
+      "context_window": 163840,
+      "default_max_tokens": 16384,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "mistral-small:latest",
+      "name": "mistral-small:latest",
+      "pricing": { "input": 0.14, "output": 0.561 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "minimax-m2:latest",
+      "name": "minimax-m2:latest",
+      "pricing": { "input": 0.312, "output": 1.248 },
+      "context_window": 196000,
+      "default_max_tokens": 19600,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "claude-sonnet-4:latest",
+      "name": "claude-sonnet-4:latest",
+      "pricing": { "input": 3.062, "output": 15.312 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-4-flash:latest",
+      "name": "glm-4-flash:latest",
+      "pricing": { "input": 0.072, "output": 0.429 },
+      "context_window": 203000,
+      "default_max_tokens": 20300,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-vl-235b:latest",
+      "name": "qwen-3-vl-235b:latest",
+      "pricing": { "input": 0.554, "output": 2.8 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nemotron-3-nano:latest",
+      "name": "nemotron-3-nano:latest",
+      "pricing": { "input": 0.054, "output": 0.215 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "devstral:latest",
+      "name": "devstral:latest",
+      "pricing": { "input": 0.429, "output": 2.147 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-oss-safeguard:latest",
+      "name": "gpt-oss-safeguard:latest",
+      "pricing": { "input": 0.161, "output": 0.626 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nova-2-lite:latest",
+      "name": "nova-2-lite:latest",
+      "pricing": { "input": 0.335, "output": 2.822 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "ministral-8b:latest",
+      "name": "ministral-8b:latest",
+      "pricing": { "input": 0.161, "output": 0.161 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "ministral-3b:latest",
+      "name": "ministral-3b:latest",
+      "pricing": { "input": 0.11, "output": 0.11 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "ministral-14b:latest",
+      "name": "ministral-14b:latest",
+      "pricing": { "input": 0.215, "output": 0.215 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nemotron-2-nano:latest",
+      "name": "nemotron-2-nano:latest",
+      "pricing": { "input": 0.215, "output": 0.635 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "claude-haiku-4:latest",
+      "name": "claude-haiku-4:latest",
+      "pricing": { "input": 1.021, "output": 5.105 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-oss-120b:latest",
+      "name": "gpt-oss-120b:latest",
+      "pricing": { "input": 0.08, "output": 0.4 },
+      "context_window": 131000,
+      "default_max_tokens": 13100,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-30b:latest",
+      "name": "qwen-3-30b:latest",
+      "pricing": { "input": 0.089, "output": 0.268 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-oss-20b:latest",
+      "name": "gpt-oss-20b:latest",
+      "pricing": { "input": 0.04, "output": 0.15 },
+      "context_window": 131000,
+      "default_max_tokens": 13100,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "pixtral-large:latest",
+      "name": "pixtral-large:latest",
+      "pricing": { "input": 1.789, "output": 5.366 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-235b:latest",
+      "name": "qwen-3-235b:latest",
+      "pricing": { "input": 0.75, "output": 2.25 },
+      "context_window": 250000,
+      "default_max_tokens": 25000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-32b:latest",
+      "name": "qwen-3-32b:latest",
+      "pricing": { "input": 0.161, "output": 0.626 },
+      "context_window": 16384,
+      "default_max_tokens": 1638,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-3-coder-30b:latest",
+      "name": "qwen-3-coder-30b:latest",
+      "pricing": { "input": 0.161, "output": 0.626 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-4:latest",
+      "name": "gpt-4:latest",
+      "pricing": { "input": 2.042, "output": 8.166 },
+      "context_window": 1047576,
+      "default_max_tokens": 104757,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-4-mini:latest",
+      "name": "gpt-4-mini:latest",
+      "pricing": { "input": 0.408, "output": 1.633 },
+      "context_window": 1047576,
+      "default_max_tokens": 104757,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-4-nano:latest",
+      "name": "gpt-4-nano:latest",
+      "pricing": { "input": 0.102, "output": 0.408 },
+      "context_window": 1047576,
+      "default_max_tokens": 104757,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nova-1-lite:latest",
+      "name": "nova-1-lite:latest",
+      "pricing": { "input": 0.062, "output": 0.247 },
+      "context_window": 300000,
+      "default_max_tokens": 30000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nova-1-micro:latest",
+      "name": "nova-1-micro:latest",
+      "pricing": { "input": 0.036, "output": 0.143 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nova-1-pro:latest",
+      "name": "nova-1-pro:latest",
+      "pricing": { "input": 0.824, "output": 3.295 },
+      "context_window": 300000,
+      "default_max_tokens": 30000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-2-pro:latest",
+      "name": "gemini-2-pro:latest",
+      "pricing": { "input": 1.342, "output": 8.944 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-2-flash:latest",
+      "name": "gemini-2-flash:latest",
+      "pricing": { "input": 0.268, "output": 2.236 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemma-3-27b:latest",
+      "name": "gemma-3-27b:latest",
+      "pricing": { "input": 0.089, "output": 0.268 },
+      "context_window": 131000,
+      "default_max_tokens": 13100,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "codestral:latest",
+      "name": "codestral:latest",
+      "pricing": { "input": 0.33, "output": 0.99 },
+      "context_window": 256000,
+      "default_max_tokens": 25600,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "llama-3-70b:latest",
+      "name": "llama-3-70b:latest",
+      "pricing": { "input": 0.65, "output": 0.65 },
+      "context_window": 131000,
+      "default_max_tokens": 13100,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-5-nano:latest",
+      "name": "gpt-5-nano:latest",
+      "pricing": { "input": 0.056, "output": 0.408 },
+      "context_window": 400000,
+      "default_max_tokens": 40000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-4o:latest",
+      "name": "gpt-4o:latest",
+      "pricing": { "input": 2.553, "output": 10.208 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-5-mini:latest",
+      "name": "gpt-5-mini:latest",
+      "pricing": { "input": 0.26, "output": 2.042 },
+      "context_window": 400000,
+      "default_max_tokens": 40000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "hermes-4-405b:latest",
+      "name": "hermes-4-405b:latest",
+      "pricing": { "input": 0.894, "output": 2.683 },
+      "context_window": 128000,
+      "default_max_tokens": 12800,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-4o-mini:latest",
+      "name": "gpt-4o-mini:latest",
+      "pricing": { "input": 0.153, "output": 0.613 },
       "context_window": 128000,
       "default_max_tokens": 12800,
       "reasoning": {

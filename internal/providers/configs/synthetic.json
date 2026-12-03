@@ -76,10 +76,10 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "hf:moonshotai/Kimi-K3",
-      "name": "Kimi K3",
-      "pricing": { "input": 3, "output": 15, "cache_hit": 0.45 },
-      "context_window": 524288,
+      "id": "hf:thinkingmachines/Inkling-2-Mini",
+      "name": "Inkling 2 Mini",
+      "pricing": { "input": 0.08, "output": 0.4, "cache_hit": 0.02 },
+      "context_window": 1024000,
       "default_max_tokens": 32768,
       "reasoning": {
         "thinking": "toggleable",
@@ -172,7 +172,7 @@
     {
       "id": "syn:large:vision",
       "name": "syn:large:vision",
-      "pricing": { "input": 3, "output": 15, "cache_hit": 0.45 },
+      "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
       "context_window": 524288,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -206,8 +206,8 @@
     {
       "id": "syn:small:vision",
       "name": "syn:small:vision",
-      "pricing": { "input": 0.6, "output": 1.2, "cache_hit": 0.03 },
-      "context_window": 524288,
+      "pricing": { "input": 0.08, "output": 0.4, "cache_hit": 0.02 },
+      "context_window": 1024000,
       "default_max_tokens": 32768,
       "reasoning": {
         "thinking": "toggleable",
