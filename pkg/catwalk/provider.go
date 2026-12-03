@@ -64,6 +64,7 @@ const (
 	InferenceProviderMiniMaxChina     InferenceProvider = "minimax-china"
 	InferenceProviderIoNet            InferenceProvider = "ionet"
 	InferenceProviderQiniuCloud       InferenceProvider = "qiniucloud"
+	InferenceProviderRespan           InferenceProvider = "respan"
 	InferenceProviderAvian            InferenceProvider = "avian"
 	InferenceProviderNebius           InferenceProvider = "nebius"
 	InferenceProviderNeuralwatt       InferenceProvider = "neuralwatt"
