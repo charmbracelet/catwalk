@@ -25,6 +25,40 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "orion-plus",
+      "name": "orion-plus",
+      "pricing": { "input": 0.093, "output": 0.55 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "orion-pro",
+      "name": "orion-pro",
+      "pricing": { "input": 0.132, "output": 1.375 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gemini-4-neon",
       "name": "gemini-4-neon",
       "pricing": { "input": 3.063, "output": 15.315 },
@@ -809,9 +843,9 @@
     {
       "id": "qwen3.6-35b-a3b",
       "name": "qwen3.6-35b-a3b",
-      "pricing": { "input": 0.17, "output": 1.15 },
-      "context_window": 262000,
-      "default_max_tokens": 26200,
+      "pricing": { "input": 0.093, "output": 0.55 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -1650,6 +1684,40 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "orion-plus:latest",
+      "name": "orion-plus:latest",
+      "pricing": { "input": 0.093, "output": 0.55 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "orion-pro:latest",
+      "name": "orion-pro:latest",
+      "pricing": { "input": 0.132, "output": 1.375 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gemini-4-neon:latest",
       "name": "gemini-4-neon:latest",
       "pricing": { "input": 3.063, "output": 15.315 },
@@ -2213,9 +2281,9 @@
     {
       "id": "qwen-3-35b:latest",
       "name": "qwen-3-35b:latest",
-      "pricing": { "input": 0.17, "output": 1.15 },
-      "context_window": 262000,
-      "default_max_tokens": 26200,
+      "pricing": { "input": 0.093, "output": 0.55 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
