@@ -157,12 +157,10 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
-	// save the json in internal/providers/config/groq.json
 	data, err := json.MarshalIndent(groqProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Groq provider:", err)
 	}
-	// write to file
 	if err := os.WriteFile("internal/providers/configs/groq.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Groq provider config:", err)
 	}
