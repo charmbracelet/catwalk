@@ -1,0 +1,45 @@
+{
+  "name": "superbot",
+  "id": "superbot",
+  "api_key": "$SUPERBOT_API_KEY",
+  "api_endpoint": "https://api.superbot.gg/v1",
+  "type": "completions",
+  "default_large_model_id": "superbot",
+  "default_small_model_id": "superbot-fast",
+  "models": [
+    {
+      "id": "superbot",
+      "name": "superbot",
+      "pricing": { "input": 1, "output": 5, "cache_create": 1.25, "cache_hit": 0.05 },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false }
+    },
+    {
+      "id": "superbot-fast",
+      "name": "superbot-fast",
+      "pricing": { "input": 1, "output": 5, "cache_create": 1.25, "cache_hit": 0.05 },
+      "context_window": 500000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false }
+    }
+  ]
+}
