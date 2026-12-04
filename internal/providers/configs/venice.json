@@ -5,7 +5,7 @@
   "api_endpoint": "https://api.venice.ai/api/v1",
   "type": "completions",
   "default_large_model_id": "claude-fable-5",
-  "default_small_model_id": "deepseek-v4-flash-0731",
+  "default_small_model_id": "qwen-4-35b-a3b",
   "models": [
     {
       "id": "abliteration-abliterated-model-large-flash",
@@ -1915,6 +1915,16 @@
       "default_max_tokens": 131072,
       "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen-4-35b-a3b",
+      "name": "Qwen 4 35B A3B",
+      "pricing": { "input": 0.04, "output": 0.3 },
+      "context_window": 500000,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false },
+      "options": { "temperature": 1, "top_p": 0.95 }
     },
     {
       "id": "qwen-4-max",
