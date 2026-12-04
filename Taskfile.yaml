@@ -113,6 +113,11 @@ tasks:
     cmds:
       - go run cmd/cortecs/main.go
 
+  gen:groq:
+    desc: Generate groq provider configurations
+    cmds:
+      - go run cmd/groq/main.go
+
   gen:huggingface:
     desc: Generate huggingface provider configurations
     cmds:

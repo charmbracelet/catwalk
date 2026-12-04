@@ -61,6 +61,12 @@ jobs:
         run: go run ./cmd/cortecs/main.go
         continue-on-error: true
 
+      - name: Groq
+        run: go run ./cmd/groq/main.go
+        continue-on-error: true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
       - name: HuggingFace
         run: go run ./cmd/huggingface/main.go
         continue-on-error: true
