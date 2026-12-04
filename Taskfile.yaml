@@ -59,6 +59,7 @@ tasks:
     desc: Generate all provider configurations
     aliases: [generate, gen]
     cmds:
+      - task: gen:hyper
       - task: gen:aihubmix
       - task: gen:atlascloud
       - task: gen:avian
@@ -77,6 +78,11 @@ tasks:
       - task: gen:venice
       - task: gen:vercel
       - task: gen:xai
+
+  gen:hyper:
+    desc: Generate Hyper provider configurations
+    cmds:
+      - go run cmd/hyper/main.go
 
   gen:aihubmix:
     desc: Generate aihubmix provider configurations
