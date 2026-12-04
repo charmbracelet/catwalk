@@ -1,3 +1,5 @@
+// Package main provides a command-line tool to fetch models from Groq
+// and generate a configuration file for the provider.
 package main
 
 import (
