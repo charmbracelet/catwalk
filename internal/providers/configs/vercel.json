@@ -4952,6 +4952,28 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "alibaba/qwen4-35b-a3b",
+      "name": "Qwen 4 35B A3B",
+      "pricing": {
+        "input": 0.06,
+        "output": 0.36,
+        "cache_create": 0.075,
+        "cache_hit": 0.003
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "alibaba/qwen4-max",
       "name": "Qwen 4 Max",
       "pricing": {
