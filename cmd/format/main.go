@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"charm.land/catwalk/v3/internal/jsonfmt"
+	"charm.land/catwalk/v3/pkg/jsonfmt"
 )
 
 const configsDir = "internal/providers/configs"
