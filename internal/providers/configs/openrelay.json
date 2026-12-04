@@ -1,0 +1,72 @@
+{
+  "name": "OpenRelay",
+  "id": "openrelay",
+  "api_key": "$OPENRELAY_API_KEY",
+  "api_endpoint": "https://inference.openrelay.inc/v1",
+  "type": "completions",
+  "default_large_model_id": "openrelay/kimi-k3.1-pro",
+  "default_small_model_id": "openrelay/deepseek-v4.1-flash",
+  "models": [
+    {
+      "id": "openrelay/deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "pricing": { "input": 0.035, "output": 0.33, "cache_hit": 0.01 },
+      "context_window": 393216,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openrelay/gemma-4-31b",
+      "name": "Gemma 4 31B",
+      "pricing": { "input": 0.07, "output": 0.3, "cache_hit": 0.007 },
+      "context_window": 256000,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "none"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "openrelay/glm-5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "pricing": { "input": 0.045, "output": 0.18, "cache_hit": 0.009 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openrelay/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "pricing": { "input": 0.24, "output": 7, "cache_hit": 0.2 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
