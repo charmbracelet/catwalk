@@ -40,6 +40,9 @@ var bedrockUnitedStatesConfig []byte
 //go:embed configs/bedrock-europe.json
 var bedrockEuropeConfig []byte
 
+//go:embed configs/brocoding.json
+var brocodingConfig []byte
+
 //go:embed configs/cerebras.json
 var cerebrasConfig []byte
 
@@ -162,6 +165,7 @@ var providerRegistry = []ProviderFunc{
 	azureProvider,
 	bedrockUnitedStatesProvider,
 	bedrockEuropeProvider,
+	brocodingProvider,
 	cerebrasProvider,
 	chutesProvider,
 	coralBricksProvider,
@@ -249,6 +253,10 @@ func bedrockUnitedStatesProvider() catwalk.Provider {
 
 func bedrockEuropeProvider() catwalk.Provider {
 	return loadProviderFromConfig(bedrockEuropeConfig)
+}
+
+func brocodingProvider() catwalk.Provider {
+	return loadProviderFromConfig(brocodingConfig)
 }
 
 func cerebrasProvider() catwalk.Provider {
