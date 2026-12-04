@@ -185,6 +185,9 @@ func main() {
 			case strings.HasPrefix(model.ID, "mistral/"):
 				reasoningLevels = []string{"none", "high"}
 				defaultReasoning = "high"
+			case strings.HasPrefix(model.ID, "alibaba/qwen4"):
+				reasoningLevels = []string{"none", "low", "high", "xhigh"}
+				defaultReasoning = "high"
 			default:
 				reasoningLevels = []string{"low", "medium", "high"}
 				defaultReasoning = "medium"
