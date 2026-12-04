@@ -1,0 +1,28 @@
+{
+  "name": "Saanora",
+  "id": "saanora",
+  "api_key": "$SAANORA_API_KEY",
+  "api_endpoint": "https://api.saanora.com/v1",
+  "type": "completions",
+  "default_large_model_id": "mark-1x-27b",
+  "default_small_model_id": "mark-1x-27b",
+  "models": [
+    {
+      "id": "mark-1x-27b",
+      "name": "Mark 1x-27B",
+      "pricing": { "input": 0.1, "output": 0.6 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
