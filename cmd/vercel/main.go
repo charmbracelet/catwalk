@@ -173,6 +173,9 @@ func main() {
 			case strings.HasPrefix(model.ID, "moonshotai/kimi-k3"):
 				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoning = "high"
+			case model.ID == "amazon/ergo-1.0":
+				reasoningLevels = []string{"low", "medium", "high", "xhigh", "max"}
+				defaultReasoning = "medium"
 			case model.ID == "openai/gpt-oss-120b":
 				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh", "max"}
 				defaultReasoning = "medium"
