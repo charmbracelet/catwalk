@@ -4,8 +4,8 @@
   "api_key": "$GROQ_API_KEY",
   "api_endpoint": "https://api.groq.com/openai/v1",
   "type": "completions",
-  "default_large_model_id": "openai/gpt-oss-20b",
-  "default_small_model_id": "openai/gpt-oss-20b",
+  "default_large_model_id": "qwen/qwen3.8-27b",
+  "default_small_model_id": "qwen/qwen3.8-27b",
   "models": [
     {
       "id": "openai/gpt-oss-120b",
@@ -20,7 +20,7 @@
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": false, "audio": false }
     },
@@ -37,7 +37,7 @@
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": false, "audio": false }
     },
@@ -72,7 +72,7 @@
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -89,7 +89,7 @@
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -106,7 +106,7 @@
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": false, "audio": false }
     }

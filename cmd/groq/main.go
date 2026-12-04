@@ -97,8 +97,8 @@ func main() {
 		APIKey:              "$GROQ_API_KEY",
 		APIEndpoint:         "https://api.groq.com/openai/v1",
 		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "openai/gpt-oss-20b",
-		DefaultSmallModelID: "openai/gpt-oss-20b",
+		DefaultLargeModelID: "qwen/qwen3.8-27b",
+		DefaultSmallModelID: "qwen/qwen3.8-27b",
 	}
 
 	for _, model := range modelsResp.Models {
@@ -116,11 +116,11 @@ func main() {
 			reasoning = catwalk.Reasoning{
 				Thinking:           catwalk.ThinkingToggleable,
 				EffortLevels:       catwalk.NewEffortLevels("low", "medium", "high"),
-				DefaultEffortLevel: "low", // to save costs
+				DefaultEffortLevel: "medium",
 			}
 		}
 
-		pricing := catwalk.Pricing{}
+		var pricing catwalk.Pricing
 		inputPrice, err := strconv.ParseFloat(model.Pricing.Prompt, 64)
 		if err != nil {
 			inputPrice = 0.0
