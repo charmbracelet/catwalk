@@ -225,40 +225,42 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "minimax/minimax-m3",
-      "name": "Minimax M3",
-      "pricing": { "input": 0.3, "output": 1.19, "cache_hit": 0.05 },
-      "context_window": 1048576,
+      "id": "minimax/minimax-m3.1-flash",
+      "name": "Minimax M3.1 Flash",
+      "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.015 },
+      "context_window": 1000000,
       "default_max_tokens": 65536,
-      "reasoning": { "thinking": "always" },
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "moonshotai/kimi-k2.5",
-      "name": "Kimi K2.5",
-      "pricing": { "input": 0.54, "output": 2.78, "cache_hit": 0.06 },
-      "context_window": 262144,
-      "default_max_tokens": 16384,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "moonshotai/kimi-k2.6",
-      "name": "Kimi K2.6",
-      "pricing": { "input": 0.87, "output": 3.51, "cache_hit": 0.07 },
-      "context_window": 262144,
-      "default_max_tokens": 16384,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "moonshotai/kimi-k2.7-code",
-      "name": "Kimi K2.7 Code",
-      "pricing": { "input": 0.69, "output": 3.29, "cache_hit": 0.15 },
-      "context_window": 262144,
+      "id": "minimax/minimax-m4",
+      "name": "Minimax M4",
+      "pricing": { "input": 0.8, "output": 3.1, "cache_hit": 0.05 },
+      "context_window": 1000000,
       "default_max_tokens": 65536,
-      "reasoning": { "thinking": "always" },
-      "capabilities": { "vision": false, "audio": false }
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "moonshotai/kimi-k3",
@@ -407,32 +409,6 @@
       "context_window": 1000000,
       "default_max_tokens": 65536,
       "reasoning": { "thinking": "always" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "qwen/qwen3.8-flash",
-      "name": "Qwen3.8 Flash",
-      "pricing": { "input": 0.11, "output": 0.38, "cache_hit": 0.016 },
-      "context_window": 1048576,
-      "default_max_tokens": 65536,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "qwen/qwen3.8-max",
-      "name": "Qwen3.8 Max",
-      "pricing": { "input": 1.95, "output": 5.7, "cache_hit": 0.25 },
-      "context_window": 1048576,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "xhigh", "display": "X-High" }
-        ],
-        "default_effort_level": "xhigh"
-      },
       "capabilities": { "vision": true, "audio": false }
     },
     {
