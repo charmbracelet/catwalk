@@ -61,9 +61,9 @@ const (
 	InferenceProviderMoonshot         InferenceProvider = "moonshot"
 	InferenceProviderAtlasCloud       InferenceProvider = "atlascloud"
 	InferenceProviderCoralBricks      InferenceProvider = "coralbricks"
+	InferenceProviderMartLLM          InferenceProvider = "martllm"
 	InferenceProviderScaleway         InferenceProvider = "scaleway"
 	InferenceProviderPareto           InferenceProvider = "pareto"
-	InferenceProviderMartLLM          InferenceProvider = "martllm"
 )
 
 // Provider represents an AI provider configuration.
@@ -240,9 +240,9 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderMoonshot,
 		InferenceProviderAtlasCloud,
 		InferenceProviderCoralBricks,
+		InferenceProviderMartLLM,
 		InferenceProviderScaleway,
 		InferenceProviderPareto,
-		InferenceProviderMartLLM,
 	}
 }
 
