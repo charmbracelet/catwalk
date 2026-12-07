@@ -1,6 +1,13 @@
 version: '3'
 
 tasks:
+  ci:
+    desc: Run format + lint + test
+    cmds:
+      - task: format
+      - task: lint
+      - task: test
+
   lint:
     desc: Run linters
     cmds:
