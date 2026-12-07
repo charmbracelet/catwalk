@@ -5,8 +5,25 @@
   "api_endpoint": "https://api.deepseek.com/v1",
   "type": "completions",
   "default_large_model_id": "deepseek-v4-pro",
-  "default_small_model_id": "deepseek-v4-flash",
+  "default_small_model_id": "deepseek-flash",
   "models": [
+    {
+      "id": "deepseek-flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.003 },
+      "context_window": 1000000,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
     {
       "id": "deepseek-v4-flash",
       "name": "DeepSeek-V4-Flash",

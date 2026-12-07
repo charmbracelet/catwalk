@@ -78,6 +78,7 @@ const (
 	InferenceProviderCoralBricks      InferenceProvider = "coralbricks"
 	InferenceProviderScaleway         InferenceProvider = "scaleway"
 	InferenceProviderPareto           InferenceProvider = "pareto"
+	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
 	InferenceProviderOpenLux          InferenceProvider = "openlux"
 )
 
@@ -258,6 +259,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderCoralBricks,
 		InferenceProviderScaleway,
 		InferenceProviderPareto,
+		InferenceProviderAMDTokenLab,
 		InferenceProviderOpenLux,
 	}
 }

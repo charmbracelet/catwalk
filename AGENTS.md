@@ -18,7 +18,7 @@
 - Naming: Use camelCase for unexported, PascalCase for exported
 - Comments: Use `//nolint:directive` for linter exceptions
 - HTTP: Always set timeouts, use context, defer close response bodies
-- JSON: Generators use `json.MarshalIndent`; `internal/jsonfmt` (via `go run ./cmd/format`) then collapses small objects and arrays onto single lines. Validate unmarshaling
+- JSON: Generators use `json.MarshalIndent`; `pkg/jsonfmt` (via `go run ./cmd/format`) then collapses small objects and arrays onto single lines. The server serves `/v2/providers` and `/v3/providers` already formatted with `jsonfmt`. Validate unmarshaling
 - File permissions: Use 0o600 for sensitive config files
 - Always format code with `gofumpt`
 
