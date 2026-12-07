@@ -1,0 +1,102 @@
+{
+  "name": "Lunomi",
+  "id": "lunomi",
+  "api_key": "$LUNOMI_API_KEY",
+  "api_endpoint": "https://api.lunomi.io/v1",
+  "type": "completions",
+  "default_large_model_id": "deepseek-v4.1-flash-uncensored",
+  "default_small_model_id": "qwen4-35b-a3b-uncensored",
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-uncensored",
+      "name": "DeepSeek V4.1 Flash Uncensored",
+      "pricing": {
+        "input": 0.18,
+        "output": 0.75,
+        "cache_hit": 0.035
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          {
+            "value": "none",
+            "display": "None"
+          },
+          {
+            "value": "low",
+            "display": "Low"
+          },
+          {
+            "value": "high",
+            "display": "High"
+          },
+          {
+            "value": "max",
+            "display": "Max"
+          }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": {
+        "vision": false,
+        "audio": false
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash-uncensored-nothink",
+      "name": "DeepSeek V4.1 Flash Uncensored (No-Think)",
+      "pricing": {
+        "input": 0.18,
+        "output": 0.75,
+        "cache_hit": 0.035
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "never"
+      },
+      "capabilities": {
+        "vision": false,
+        "audio": false
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-uncensored",
+      "name": "Qwen4 35B A3B Uncensored",
+      "pricing": {
+        "input": 0.08,
+        "output": 0.3,
+        "cache_hit": 0.012
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always"
+      },
+      "capabilities": {
+        "vision": false,
+        "audio": false
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-uncensored-nothink",
+      "name": "Qwen4 35B A3B Uncensored (No-Think)",
+      "pricing": {
+        "input": 0.08,
+        "output": 0.3,
+        "cache_hit": 0.012
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "never"
+      },
+      "capabilities": {
+        "vision": false,
+        "audio": false
+      }
+    }
+  ]
+}
