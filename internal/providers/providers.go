@@ -64,6 +64,9 @@ var deepSeekConfig []byte
 //go:embed configs/fireworks.json
 var fireworksConfig []byte
 
+//go:embed configs/fluence.json
+var fluenceConfig []byte
+
 //go:embed configs/gemini.json
 var geminiConfig []byte
 
@@ -173,6 +176,7 @@ var providerRegistry = []ProviderFunc{
 	cortecsProvider,
 	deepSeekProvider,
 	fireworksProvider,
+	fluenceProvider,
 	groqProvider,
 	huggingFaceProvider,
 	ioNetProvider,
@@ -285,6 +289,10 @@ func deepSeekProvider() catwalk.Provider {
 
 func fireworksProvider() catwalk.Provider {
 	return loadProviderFromConfig(fireworksConfig)
+}
+
+func fluenceProvider() catwalk.Provider {
+	return loadProviderFromConfig(fluenceConfig)
 }
 
 func geminiProvider() catwalk.Provider {
