@@ -8,6 +8,28 @@
   "default_small_model_id": "deepseek-v4.1-flash",
   "models": [
     {
+      "id": "amazon-ergo-1.0",
+      "name": "Amazon Ergo 1.0",
+      "pricing": {
+        "input": 1.1,
+        "output": 3.3,
+        "cache_create": 1.38,
+        "cache_hit": 0.03
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "big-pickle",
       "name": "Big Pickle",
       "pricing": { "input": 0, "output": 0 },
@@ -266,29 +288,6 @@
       },
       "context_window": 1000000,
       "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "claude-sonnet-4-5",
-      "type": "messages",
-      "name": "Claude Sonnet 4.5",
-      "pricing": {
-        "input": 3,
-        "output": 15,
-        "cache_create": 3.75,
-        "cache_hit": 0.3
-      },
-      "context_window": 1000000,
-      "default_max_tokens": 64000,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
