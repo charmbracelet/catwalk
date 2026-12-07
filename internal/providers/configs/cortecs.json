@@ -8,6 +8,40 @@
   "default_small_model_id": "glm-4.7-flash",
   "models": [
     {
+      "id": "inkling-2-mini",
+      "name": "inkling-2-mini",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "qwen4-35b-a3b",
+      "pricing": { "input": 0.055, "output": 0.33 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "glm-5.4",
       "name": "glm-5.4",
       "pricing": { "input": 1.445, "output": 4.542 },
@@ -1655,6 +1689,40 @@
       "pricing": { "input": 0.153, "output": 0.613 },
       "context_window": 128000,
       "default_max_tokens": 12800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "inkling-2-mini:latest",
+      "name": "inkling-2-mini:latest",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen-4-35b:latest",
+      "name": "qwen-4-35b:latest",
+      "pricing": { "input": 0.055, "output": 0.33 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [

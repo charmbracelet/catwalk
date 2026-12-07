@@ -34,23 +34,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "DeepSeek-V3.1-Think",
-      "name": "DeepSeek V3.1 Thinking",
-      "pricing": { "input": 0.56, "output": 1.68 },
-      "context_window": 128000,
-      "default_max_tokens": 32000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "ERNIE-X1.1-Preview",
       "name": "ERNIE X1.1 Preview",
       "pricing": { "input": 0.136, "output": 0.544 },
@@ -4115,23 +4098,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "minimax-m2.1",
-      "name": "MiniMax M2.1",
-      "pricing": { "input": 0.288, "output": 1.152 },
-      "context_window": 204800,
-      "default_max_tokens": 20480,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "minimax-m2.5",
       "name": "MiniMax M2.5",
       "pricing": { "input": 0.288, "output": 1.152 },
@@ -4451,15 +4417,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "qwen3-235b-a22b-instruct-2507",
-      "name": "Qwen3 235B A22B Instruct 2507",
-      "pricing": { "input": 0.28, "output": 1.12 },
-      "context_window": 262144,
-      "default_max_tokens": 16384,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "qwen3-235b-a22b-thinking-2507",
       "name": "Qwen3 235B A22B Thinking 2507",
       "pricing": { "input": 0.28, "output": 2.8 },
@@ -4477,24 +4434,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "qwen3-coder-30b-a3b-instruct",
-      "name": "Qwen3 Coder 30B A3B Instruct",
-      "pricing": { "input": 0.20548, "output": 0.82191 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3-coder-480b-a35b-instruct",
-      "name": "Qwen3 Coder 480B A35B Instruct",
-      "pricing": { "input": 0.82192, "output": 3.28766 },
-      "context_window": 262000,
-      "default_max_tokens": 65536,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "qwen3-coder-flash",
       "name": "Qwen3 Coder Flash",
       "pricing": { "input": 0.13699, "output": 0.54794 },
@@ -4502,72 +4441,6 @@
       "default_max_tokens": 65536,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3-coder-next",
-      "name": "Qwen3 Coder Next",
-      "pricing": { "input": 0.137, "output": 0.548 },
-      "context_window": 262144,
-      "default_max_tokens": 65536,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3-coder-plus",
-      "name": "Qwen3 Coder Plus",
-      "pricing": { "input": 0.54794, "output": 2.19178 },
-      "context_window": 1048576,
-      "default_max_tokens": 65536,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3-coder-plus-2025-07-22",
-      "name": "Qwen3 Coder Plus 2025 07-22",
-      "pricing": { "input": 0.54794, "output": 2.19178 },
-      "context_window": 128000,
-      "default_max_tokens": 12800,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3-max-2026-01-23",
-      "name": "Qwen3 Max 2026 01-23",
-      "pricing": {
-        "input": 0.4508,
-        "output": 1.8032,
-        "cache_create": 0.5635,
-        "cache_hit": 0.09016
-      },
-      "context_window": 262144,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3-next-80b-a3b-thinking",
-      "name": "Qwen3 Next 80B A3B Thinking",
-      "pricing": { "input": 0.142, "output": 1.42 },
-      "context_window": 256000,
-      "default_max_tokens": 32768,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "qwen3-vl-plus",
@@ -4979,7 +4852,7 @@
     {
       "id": "qwen4-35b-a3b",
       "name": "Qwen4 35B A3B",
-      "pricing": { "input": 1.471, "output": 4.412, "cache_hit": 0.0735 },
+      "pricing": { "input": 0.1178, "output": 0.7068, "cache_hit": 0.00589 },
       "context_window": 1000000,
       "default_max_tokens": 262144,
       "reasoning": {
