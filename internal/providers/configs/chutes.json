@@ -76,11 +76,45 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE",
+      "name": "DeepSeek-V4.1-Flash-1017-TEE",
+      "pricing": { "input": 0.25, "output": 1.07, "cache_hit": 0.025 },
+      "context_window": 1048576,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
       "name": "DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
       "pricing": { "input": 0.25, "output": 1.07, "cache_hit": 0.025 },
       "context_window": 1048576,
       "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Amazon-FMR/Ergo-TEE",
+      "name": "Ergo-TEE",
+      "pricing": { "input": 0.85, "output": 2.65, "cache_hit": 0.085 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -130,6 +164,23 @@
       "id": "zai-org/GLM-5.2-TEE",
       "name": "GLM-5.2-TEE",
       "pricing": { "input": 1.25, "output": 3.95, "cache_hit": 0.125 },
+      "context_window": 1048576,
+      "default_max_tokens": 65535,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "zai-org/GLM-5.2-W4AFP8-TEE",
+      "name": "GLM-5.2-W4AFP8-TEE",
+      "pricing": { "input": 1.05, "output": 3.35, "cache_hit": 0.105 },
       "context_window": 1048576,
       "default_max_tokens": 65535,
       "reasoning": {
