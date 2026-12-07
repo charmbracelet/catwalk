@@ -72,6 +72,7 @@ tasks:
       - task: gen:neuralwatt
       - task: gen:opencode-go
       - task: gen:opencode-zen
+      - task: gen:openlux
       - task: gen:openrouter
       - task: gen:synthetic
       - task: gen:venice
@@ -147,6 +148,11 @@ tasks:
     desc: Generate OpenCode Zen provider configurations
     cmds:
       - go run cmd/opencode-zen/main.go
+
+  gen:openlux:
+    desc: Generate OpenLux provider configurations
+    cmds:
+      - go run cmd/openlux/main.go
 
   gen:openrouter:
     desc: Generate openrouter provider configurations
