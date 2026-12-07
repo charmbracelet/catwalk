@@ -10,6 +10,9 @@ import (
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
+//go:embed configs/adaption.json
+var adaptionConfig []byte
+
 //go:embed configs/aihubmix.json
 var aiHubMixConfig []byte
 
@@ -156,6 +159,7 @@ var providerRegistry = []ProviderFunc{
 	syntheticProvider,
 
 	// The remaining will be in alphabetical order.
+	adaptionProvider,
 	aiHubMixProvider,
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
@@ -213,6 +217,10 @@ func loadProviderFromConfig(configData []byte) catwalk.Provider {
 		return catwalk.Provider{}
 	}
 	return p
+}
+
+func adaptionProvider() catwalk.Provider {
+	return loadProviderFromConfig(adaptionConfig)
 }
 
 func aiHubMixProvider() catwalk.Provider {
