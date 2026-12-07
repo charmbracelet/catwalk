@@ -76,23 +76,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE",
-      "name": "DeepSeek-V4.1-Flash-1017-TEE",
-      "pricing": { "input": 0.25, "output": 1.07, "cache_hit": 0.025 },
-      "context_window": 1048576,
-      "default_max_tokens": 393216,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
       "name": "DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE",
       "pricing": { "input": 0.25, "output": 1.07, "cache_hit": 0.025 },
@@ -112,7 +95,7 @@
     {
       "id": "Amazon-FMR/Ergo-TEE",
       "name": "Ergo-TEE",
-      "pricing": { "input": 0.85, "output": 2.65, "cache_hit": 0.085 },
+      "pricing": { "input": 0.85, "output": 2.65, "cache_hit": 0.03 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -129,7 +112,7 @@
     {
       "id": "zai-org/GLM-5.1-TEE",
       "name": "GLM-5.1-TEE",
-      "pricing": { "input": 0.9, "output": 2.9, "cache_hit": 0.09 },
+      "pricing": { "input": 0.85, "output": 2.75, "cache_hit": 0.085 },
       "context_window": 202752,
       "default_max_tokens": 65535,
       "reasoning": {
@@ -180,7 +163,7 @@
     {
       "id": "zai-org/GLM-5.2-W4AFP8-TEE",
       "name": "GLM-5.2-W4AFP8-TEE",
-      "pricing": { "input": 1.05, "output": 3.35, "cache_hit": 0.105 },
+      "pricing": { "input": 0.3, "output": 1, "cache_hit": 0.03 },
       "context_window": 1048576,
       "default_max_tokens": 65535,
       "reasoning": {
@@ -229,9 +212,9 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "OpenUncensored/Inkling-2-Mini-Uncensored-TEE",
-      "name": "Inkling-2-Mini-Uncensored-TEE",
-      "pricing": { "input": 0.1, "output": 0.4, "cache_hit": 0.01 },
+      "id": "thinkingmachines/Inkling-2-Mini-TEE",
+      "name": "Inkling-2-Mini-TEE",
+      "pricing": { "input": 0.025, "output": 0.1, "cache_hit": 0.0025 },
       "context_window": 262144,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -282,7 +265,7 @@
     {
       "id": "moonshotai/Kimi-K3-TEE",
       "name": "Kimi-K3-TEE",
-      "pricing": { "input": 1.85, "output": 9.5, "cache_hit": 0.185 },
+      "pricing": { "input": 1.85, "output": 9.5, "cache_hit": 0.14004 },
       "context_window": 1048576,
       "default_max_tokens": 65535,
       "reasoning": {
@@ -299,7 +282,7 @@
     {
       "id": "Qwen/Qwen3.5-27B-TEE",
       "name": "Qwen3.5-27B-TEE",
-      "pricing": { "input": 0.2, "output": 1.75, "cache_hit": 0.02 },
+      "pricing": { "input": 0.18, "output": 1.5, "cache_hit": 0.018 },
       "context_window": 262144,
       "default_max_tokens": 262144,
       "reasoning": {
@@ -416,11 +399,45 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "Qwen/Qwen4-35B-A3B-TEE",
+      "name": "Qwen4-35B-A3B-TEE",
+      "pricing": { "input": 0.04, "output": 0.25, "cache_hit": 0.003 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "Qwen/Qwen4-Max",
       "name": "Qwen4-Max",
       "pricing": { "input": 1.5, "output": 4.5, "cache_hit": 0.075 },
       "context_window": 1000000,
       "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "google/gemma-4-26B-A4B-it-TEE",
+      "name": "gemma-4-26B-A4B-it-TEE",
+      "pricing": { "input": 0.04, "output": 0.15, "cache_hit": 0.004 },
+      "context_window": 262144,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
