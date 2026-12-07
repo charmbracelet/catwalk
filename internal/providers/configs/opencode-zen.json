@@ -1038,7 +1038,7 @@
     {
       "id": "gemini-4-argon",
       "name": "Gemini 4 Argon",
-      "pricing": { "input": 2, "output": 10, "cache_hit": 0.1 },
+      "pricing": { "input": 4, "output": 20, "cache_hit": 0.2 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -1055,7 +1055,7 @@
     {
       "id": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
-      "pricing": { "input": 2, "output": 10, "cache_hit": 0.1 },
+      "pricing": { "input": 4, "output": 20, "cache_hit": 0.2 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -1164,23 +1164,6 @@
       "pricing": { "input": 1, "output": 2, "cache_hit": 0.2 },
       "context_window": 256000,
       "default_max_tokens": 256000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "kimi-k2.7-code",
-      "name": "Kimi K2.7 Code",
-      "pricing": { "input": 0.95, "output": 4, "cache_hit": 0.19 },
-      "context_window": 262144,
-      "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -1588,6 +1571,16 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "gpt-transcribe",
+      "type": "responses",
+      "name": "gpt-transcribe",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "grok-imagine-image-2.0",
       "type": "responses",
       "name": "grok-imagine-image-2.0",
@@ -1611,6 +1604,16 @@
       "id": "grok-imagine-video-1.5-lite",
       "type": "responses",
       "name": "grok-imagine-video-1.5-lite",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "grok-voice-transcribe-2.0",
+      "type": "responses",
+      "name": "grok-voice-transcribe-2.0",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 20000,
