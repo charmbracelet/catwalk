@@ -71,6 +71,10 @@ jobs:
         run: go run ./cmd/huggingface/main.go
         continue-on-error: true
 
+      - name: Inference.net
+        run: go run ./cmd/inference-net/main.go
+        continue-on-error: true
+
       - name: io.net
         run: go run ./cmd/ionet/main.go
         continue-on-error: true
