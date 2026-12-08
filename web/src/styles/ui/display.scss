@@ -1,0 +1,227 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+@use "sass:color";
+
+// Data display: badges, counts, empty states, banners, pagers, list
+// rows, key/value readouts.
+
+// Status chips: translucent fills with the saturated text on top, the
+// idiom the team page's role badges set.
+
+// The count line above lists ("6 members"), in the team page's
+// style: small, quiet, proportional figures, closed by the hairline
+// that heads the entries. The control riding the line's right end
+// aligns its baseline with the figure's.
+// The big-number readout with its quiet caption: a proportional
+// figure beside a small label, baseline-aligned.
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+
+  .figure {
+    line-height: 1;
+    font-size: 1.375rem;
+    font-weight: 650;
+    color: var(--fg);
+  }
+}
+
+// Plain empty copy: loading, failed, no-match messages.
+.empty {
+  font-weight: inherit;
+  color: var(--muted);
+}
+
+// Empty-card CTA: shown when a list has nothing yet.
+.empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 2.5rem 1.5rem;
+  border-radius: $radius-lg;
+  background: $control-fill;
+  text-align: center;
+
+  h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 620;
+  }
+
+  p {
+    margin: 0;
+    max-width: 22rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  button,
+  > a {
+    margin-top: 0.75rem;
+  }
+}
+
+// Banner: neutral by default, a hairline frame with no status to color
+// it. The success, warning and destructive modifiers tint it.
+.banner {
+  padding: 1.15rem 1.25rem;
+  border-radius: $radius-lg;
+  border: $control-border solid var(--frame);
+
+  .title {
+    margin: 0;
+    font-weight: 650;
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  button {
+    margin-top: 0.75rem;
+  }
+
+  &.destructive {
+    background: tint(var(--danger), 8%);
+    border-color: tint(var(--danger), 35%);
+
+    .title {
+      color: var(--danger);
+    }
+  }
+
+  &.warning {
+    background: tint(var(--warn), 8%);
+    border-color: tint(var(--warn), 35%);
+
+    .title {
+      color: var(--warn);
+    }
+  }
+
+  &.success {
+    background: tint(var(--ok), 8%);
+    border-color: tint(var(--ok), 35%);
+  }
+}
+
+// The page-number pager.
+
+// The list row: keys, members, invoices, devices — lists, not
+// tables: one entry per row, a hairline between entries, no header
+// row. Row controls sit at the pager buttons' scale.
+
+// The key/value readout row, in the settings profile's style.
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 620;
+    color: var(--muted);
+  }
+
+  .value {
+    font-weight: 550;
+  }
+}
+
+// The toolbar row: page heading with right-aligned actions riding
+// the same line.
+.toolbar {
+  margin-bottom: 1rem;
+
+  .toolbar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  h1 {
+    font-size: 2.7rem;
+    font-weight: 800;
+    font-variation-settings: "OPTK" -45;
+    margin: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+// The bordered card shell: the shared hairline-framed surface on the
+// page color, the same box the dark table shell wears.
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--frame);
+  border-radius: $radius-lg;
+  background: var(--bg);
+}
+
+// The cards group: a responsive grid of link cards. Anchored cards
+// lift their border to the primary token on hover — the "pick your
+// tool" affordance — and the title travels with the card's color.
+
+// The grouped cards band: one underline tab bar over the card sets.
+// Until boot's tab behavior runs, the first set stands alone.
+
+a.card {
+  text-decoration: none;
+  transition: border-color $dur-fast ease;
+
+  .card-title {
+    color: var(--fg);
+  }
+
+  @include hover {
+    &:hover {
+      border-color: var(--primary);
+
+      .card-title {
+        color: var(--primary);
+      }
+    }
+  }
+}
+
+// The copy-to-clipboard icon button: a bare icon whose click feedback
+// is the glyph swap alone, the check tinted julep for the moment it
+// shows.
+button.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  color: var(--tertiary);
+  cursor: pointer;
+  transition: color $dur-fast ease;
+
+  .copy-icon,
+  .check-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  &.done {
+    color: charmtone.$julep;
+  }
+}

@@ -1,0 +1,35 @@
+// The UI kit's stylesheet manifest. Each partial owns one concern; the
+// @use order below is load-bearing, not alphabetical: CSS emits in
+// first-use order and the cascade depends on it. `controls` emits
+// nothing (tokens and mixins only), `reset` is a layer, and the base
+// partials (typography, button, form, table, display) must come
+// before the widgets that refine their shapes (controls-extra,
+// dropdown, modal, toast, meter, oauth).
+//
+// After restructuring or reordering partials, verify the cascade is
+// unchanged by compiling before and after and diffing the output.
+
+@use "tokens" as *;
+
+@use "reset";
+@use "theme";
+@use "scrollbar";
+@use "controls";
+@use "squircle";
+@use "typography";
+@use "button";
+@use "form";
+@use "table";
+@use "display";
+@use "controls-extra";
+@use "dropdown";
+@use "search";
+@use "modal";
+@use "toast";
+@use "meter";
+@use "oauth";
+@use "menu";
+@use "sidebar";
+@use "toc";
+@use "page-nav";
+@use "burger";

@@ -1,0 +1,109 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+
+// The popover menu: a ghost trigger button that opens a floating
+// panel of grouped items — the account control from the dashboard's
+// rail, adapted from the Dropdown's open treatment but styled as a
+// ghost button rather than a bordered field.
+
+.menu {
+  position: relative;
+  font-size: 0.8125rem;
+}
+
+// The ghost trigger: full-width, no border, a hover fill that turns
+// charple/salt and stays up while the panel is open.
+
+.menu-trigger .label {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.25rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.menu-trigger .label .name {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 620;
+}
+
+.menu-trigger .label .detail {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.menu-trigger .chevron {
+  display: flex;
+  align-items: center;
+  margin-left: 3px;
+  color: var(--tertiary);
+  flex-shrink: 0;
+  opacity: 0;
+  transition:
+    fill $dur-fast ease,
+    opacity $dur-fast ease;
+
+  // The wrapper and the glyph share the class; rotate the glyph once or the
+  // two turns cancel into a half turn.
+  svg {
+    width: 14px;
+    height: 14px;
+    transform: rotate(-90deg);
+    transition: transform $dur-base ease;
+  }
+}
+
+.menu.open .menu-trigger {
+  background: charmtone.$charple;
+  color: charmtone.$salt;
+}
+
+@include hover {
+  .menu-trigger:hover .chevron {
+    fill: charmtone.$salt;
+    opacity: 1;
+  }
+}
+
+.menu.open .menu-trigger .chevron {
+  fill: charmtone.$salt;
+  opacity: 1;
+}
+
+.menu.open .menu-trigger .chevron svg {
+  transform: rotate(0deg);
+}
+
+// The panel: floats above the trigger by default (menu-above) or
+// below (menu-below). Charple surface with inset option rows.
+
+// The identity head: name + detail, separated from the items by a
+// hairline.
+
+.menu-head .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 620;
+}
+
+.menu-head .detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: rgba(charmtone.$salt, 0.7);
+}
+
+// The items list: inset rows with rounded hover boxes.
+
+// Section dividers get a gutter on both sides.

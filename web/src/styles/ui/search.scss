@@ -1,0 +1,220 @@
+@use "tokens" as *;
+@use "sass:math";
+@use "charmtone";
+@use "controls" as *;
+
+// The item rule's left edge is derived from this size.
+$search-group-icon: 0.85rem;
+
+// The search combobox: the recessed field with the fading clear
+// button, and a results menu pinned beneath it in the dropdown's
+// language — a charple surface with inset option rows.
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+
+  .search-input {
+    flex: 1;
+    width: 100%;
+    height: $control-height;
+    padding: 0.6rem 3rem 0.6rem 0.75rem;
+    border: $control-border solid transparent;
+    border-radius: $radius-lg;
+    background: $control-fill;
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color $dur-fast ease;
+
+    &::placeholder {
+      color: var(--tertiary);
+    }
+
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      appearance: none;
+    }
+
+    &:focus-visible {
+      @include control-focus;
+    }
+  }
+
+  .clear {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    translate: 0 -50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--tertiary);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      color $dur-fast ease,
+      opacity $dur-base ease;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    &.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @include hover {
+      &:hover {
+        color: charmtone.$coral;
+      }
+    }
+  }
+
+  // The results menu: the dropdown's open treatment, sized to the
+  // field's width.
+  .search-menu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    right: 0;
+    z-index: $z-bar;
+    display: flex;
+    flex-direction: column;
+    padding: 0.25rem;
+    border-radius: $radius-lg;
+    background: charmtone.$charple;
+    color: charmtone.$salt;
+    box-shadow: $shadow-popover;
+    max-height: 18rem;
+    overflow-y: auto;
+  }
+
+  // Items hang off a left rule, one step in from the header.
+  .search-run {
+    margin: 0.15rem 0.45rem;
+  }
+
+  .search-run-items {
+    margin-left: calc(0.35rem + #{math.div($search-group-icon, 2)} - 0.5px);
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .search-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.35rem 0.15rem;
+    color: rgba(charmtone.$salt, 0.65);
+    font-size: 0.68rem;
+    font-weight: 620;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    .search-group-icon {
+      display: flex;
+
+      svg {
+        width: $search-group-icon;
+        height: $search-group-icon;
+      }
+    }
+
+    &:first-child {
+      padding-top: 0.2rem;
+    }
+  }
+
+  .search-run .search-item {
+    padding-inline: 0.45rem;
+  }
+
+  .search-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: $radius-md;
+    cursor: pointer;
+
+    .search-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .label {
+      font-weight: 580;
+      line-height: 1.35;
+    }
+
+    .detail {
+      font-size: 0.75rem;
+      font-weight: 520;
+      line-height: 1.35;
+      color: rgba(charmtone.$salt, 0.7);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    // The matched line under the title, with the query words marked —
+    // the docus pattern: hit text in the house pink on a translucent
+    // chip.
+    .search-snippet {
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: rgba(charmtone.$salt, 0.85);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      .search-hit {
+        background: rgb(255 255 255 / 22%);
+        color: charmtone.$salt;
+        font-weight: 620;
+        border-radius: squircle(0.25rem);
+        padding: 0 0.15em;
+      }
+    }
+
+    @include hover {
+      &:hover {
+        background: charmtone.$blush;
+
+        .search-hit {
+          background: rgb(255 255 255 / 35%);
+        }
+      }
+    }
+
+    &.selected {
+      background: charmtone.$blush;
+
+      .search-hit {
+        background: rgb(255 255 255 / 35%);
+      }
+    }
+  }
+
+  .search-empty {
+    padding: 0.5rem 0.75rem;
+    border-radius: $radius-md;
+    color: rgba(charmtone.$salt, 0.75);
+    font-weight: 520;
+  }
+}

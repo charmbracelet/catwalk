@@ -1,0 +1,62 @@
+// Squircles.
+//
+// `border-radius` draws a circular arc at each corner; `corner-shape`
+// (CSS Borders 4) swaps that arc for a superellipse — the continuous
+// corner Apple's hardware uses. It ships in Chromium and is behind
+// flags in the other engines, so the block is gated: a browser without
+// it keeps the circular corner, which is the same shape at these
+// radii.
+//
+// It goes on every rounded corner, because the property only acts
+// where there is a radius to shape — an element with none is
+// untouched. The exceptions are the shapes whose radius *is* the shape
+// rather than a corner arc: the true circles and the pills, which a
+// superellipse would flatten into rounded squares.
+//
+// The radius scaling: a squircle reads squarer than the circular arc
+// it replaces at the same radius (it fills more of the corner, and a
+// 44px field spends a quarter of its height on the corner).
+// `--squircle-scale` is the answer: every radius in the library is
+// multiplied by it while the continuous corner is on, so the corner
+// reads as round as the legacy one. Measured, a squircle needs about
+// 1.8x the radius to match the circular arc's 45-degree cut; the eye
+// calls it a good deal less than that, so this is a knob, not a
+// derivation. At 1 it is the legacy geometry exactly.
+//
+// The host opts in by putting the scope class on the app's root —
+// `.layout`, `.shell`, or the landing's `.home-landing`. Without it
+// the circular radii stand, so the host chooses when the continuous
+// corners arrive.
+
+// How much a radius grows while the continuous corner is on, so the
+// squircle reads as round as the circular arc it replaces.
+
+@use "tokens" as *;
+$squircle-scale: 2;
+
+@supports (corner-shape: squircle) {
+  .layout,
+  .shell,
+  .home-landing {
+    --squircle-scale: #{$squircle-scale};
+
+    * {
+      corner-shape: squircle;
+    }
+
+    // Their radius is the whole shape, so there is no squircle to
+    // compensate for and the legacy value stands.
+    .loader,
+    .switch,
+    .badge,
+    .toast-count,
+    .search-box .clear,
+    .dropdown .search .clear,
+    .nav-close,
+    .close,
+    .burger-close {
+      corner-shape: round;
+      --squircle-scale: 1;
+    }
+  }
+}

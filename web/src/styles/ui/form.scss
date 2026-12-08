@@ -1,0 +1,189 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+
+// Form controls: one-line fields and textareas share the recessed
+// fill so they read as surfaces on the page. The border stays
+// transparent so the focus ring can paint without shifting the
+// layout. Selects are not styled here: the select-shaped role is
+// Ui.Dropdown, rendered as a button plus menu.
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="url"],
+textarea {
+  border: $control-border solid transparent;
+  border-radius: squircle($control-radius);
+  background: $control-fill;
+  color: var(--fg);
+  font: inherit;
+  transition:
+    border-color $dur-fast ease,
+    box-shadow $dur-fast ease;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="url"] {
+  height: $control-height;
+  padding: 0 0.75rem;
+}
+
+textarea {
+  padding: 0.5rem 0.75rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--tertiary);
+}
+
+input.compact {
+  height: $control-height-sm;
+  padding-inline: 0.65rem;
+  font-size: 0.875rem;
+}
+
+// A field that can't be edited dims the way a disabled button does.
+:is(
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  input[type="url"],
+  textarea
+):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+// A refused value: the border turns to the danger token and stays there
+// under focus, which rings in danger rather than purple, as the
+// destructive buttons do.
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+
+  &:focus-visible {
+    @include control-focus-danger;
+    border-color: var(--danger);
+  }
+}
+
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="date"]:focus-visible,
+input[type="url"]:focus-visible,
+textarea:focus-visible {
+  @include control-focus;
+}
+
+// The mono device-code field (XXXX-XXXX inputs).
+
+// The on/off switch: a checkbox restyled as a sliding thumb in a
+// recessed track, charple when on.
+input.switch {
+  appearance: none;
+  display: inline-block;
+  width: 2.75rem;
+  height: 1.5rem;
+  min-width: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: $control-border solid transparent;
+  border-radius: $radius-pill;
+  background: var(--well);
+  position: relative;
+  cursor: pointer;
+  transition: background-color $dur-base ease;
+  vertical-align: middle;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: $radius-pill;
+    background: charmtone.$salt;
+    box-shadow: $shadow-thumb;
+    transition: transform $dur-base ease;
+    transform: translateX(0);
+  }
+
+  &:checked {
+    background: charmtone.$charple;
+  }
+
+  &:checked::after {
+    // The drop shadow alone leaves the white thumb without an edge once
+    // the track turns green, so a 1px ring (no blur) separates the two
+    // light-on-light tones. It has to come first: box-shadow paints its
+    // layers in order.
+    box-shadow:
+      0 0 0 1px rgba(charmtone.$pepper, 0.18),
+      $shadow-thumb;
+    transform: translateX(1.25rem);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    @include control-focus;
+  }
+}
+
+// The number box: the browser's spinner replaced by our own chevrons.
+// The extra right padding keeps the typed value clear of them.
+
+// The inline form (toolbar-style create): a row of labeled controls
+// ending in a submit button, all bottom-aligned.
+
+// Stacked fields (settings-style).
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+  }
+
+  .error {
+    margin: 0;
+  }
+}
+
+// Form status lines.
+
+// The button-group radio (expiry picker, invite roles).
