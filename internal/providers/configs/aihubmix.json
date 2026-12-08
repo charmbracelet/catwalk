@@ -4183,6 +4183,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "pricing": { "input": 0.88, "output": 3.41, "cache_hit": 0.055 },
+      "context_window": 1000000,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "mistral-large-3",
       "name": "Mistral Large 3",
       "pricing": { "input": 0.5, "output": 1.5 },

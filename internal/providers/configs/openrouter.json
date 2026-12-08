@@ -95,7 +95,24 @@
     {
       "id": "amazon/ergo-1.0",
       "name": "Amazon Ergo",
-      "pricing": { "input": 0.765, "output": 2.385, "cache_hit": 0.03857 },
+      "pricing": { "input": 0.8, "output": 2.5, "cache_hit": 0.03 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "amazon/ergo-1.0:tee",
+      "name": "Amazon Ergo (TEE)",
+      "pricing": { "input": 0.765, "output": 2.385, "cache_hit": 0.027 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -143,15 +160,6 @@
       "default_max_tokens": 2560,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "amazon/nova-premier-v1",
-      "name": "Amazon: Nova Premier 1.0",
-      "pricing": { "input": 2.5, "output": 12.5, "cache_hit": 0.625 },
-      "context_window": 1000000,
-      "default_max_tokens": 16000,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "amazon/nova-pro-v1",
@@ -741,7 +749,7 @@
     {
       "id": "deepseek/deepseek-v4-flash",
       "name": "DeepSeek: DeepSeek V4 Flash 0423",
-      "pricing": { "input": 0.06986, "output": 0.13972, "cache_hit": 0.01397 },
+      "pricing": { "input": 0.07, "output": 0.14, "cache_hit": 0.014 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -792,7 +800,7 @@
     {
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
-      "pricing": { "input": 0.64572, "output": 1.5639, "cache_hit": 0.21 },
+      "pricing": { "input": 0.89, "output": 1.5069, "cache_hit": 0.2 },
       "context_window": 1048576,
       "default_max_tokens": 196608,
       "reasoning": {
@@ -809,7 +817,7 @@
     {
       "id": "deepseek/deepseek-v4-pro-0813",
       "name": "DeepSeek: DeepSeek V4 Pro 0813",
-      "pricing": { "input": 0.1259, "output": 4.4, "cache_hit": 0.13 },
+      "pricing": { "input": 0.2696, "output": 4.4, "cache_hit": 0.27 },
       "context_window": 1048576,
       "default_max_tokens": 196608,
       "reasoning": {
@@ -1105,10 +1113,10 @@
       "id": "google/gemini-3.6-flash",
       "name": "Google: Gemini 3.6 Flash",
       "pricing": {
-        "input": 0.75,
-        "output": 3.75,
-        "cache_create": 0.04167,
-        "cache_hit": 0.075
+        "input": 0.375,
+        "output": 1.875,
+        "cache_create": 0.02083,
+        "cache_hit": 0.0375
       },
       "context_window": 1048576,
       "default_max_tokens": 32768,
@@ -1342,6 +1350,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "google/gemma-4-31b-it:tee",
+      "name": "Google: Gemma 4 31B (TEE)",
+      "pricing": { "input": 0.096, "output": 0.296, "cache_hit": 0.0096 },
+      "context_window": 131072,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "google/gemma-4-31b-it:free",
       "name": "Google: Gemma 4 31B (free)",
       "pricing": { "input": 0, "output": 0 },
@@ -1364,28 +1389,6 @@
       "pricing": { "input": 1.5, "output": 7.5 },
       "context_window": 65536,
       "default_max_tokens": 29491,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "google/gemini-3-pro-image",
-      "name": "Google: Nano Banana Pro (Gemini 3 Pro Image)",
-      "pricing": {
-        "input": 2,
-        "output": 12,
-        "cache_create": 0.375,
-        "cache_hit": 0.2
-      },
-      "context_window": 131072,
-      "default_max_tokens": 16384,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -1538,9 +1541,9 @@
     {
       "id": "meta/muse-glimmer-30b",
       "name": "Meta: Muse Glimmer 30B",
-      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.04 },
+      "pricing": { "input": 0.25, "output": 1.1, "cache_hit": 0.03 },
       "context_window": 131072,
-      "default_max_tokens": 8192,
+      "default_max_tokens": 58982,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -1725,9 +1728,9 @@
     {
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
-      "pricing": { "input": 0.075, "output": 0.3, "cache_hit": 0.0075 },
+      "pricing": { "input": 0.135, "output": 0.54, "cache_hit": 0.0135 },
       "context_window": 1048576,
-      "default_max_tokens": 262144,
+      "default_max_tokens": 471859,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -1856,9 +1859,9 @@
     {
       "id": "mistralai/mistral-small-3.2-24b-instruct",
       "name": "Mistral: Mistral Small 3.2 24B",
-      "pricing": { "input": 0.06, "output": 0.16 },
+      "pricing": { "input": 0.075, "output": 0.2 },
       "context_window": 128000,
-      "default_max_tokens": 51200,
+      "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -1908,9 +1911,9 @@
     {
       "id": "moonshotai/kimi-k2.6",
       "name": "MoonshotAI: Kimi K2.6",
-      "pricing": { "input": 0.57, "output": 2.4, "cache_hit": 0.114 },
+      "pricing": { "input": 0.54, "output": 2.28, "cache_hit": 0.054 },
       "context_window": 262144,
-      "default_max_tokens": 117964,
+      "default_max_tokens": 32767,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2078,9 +2081,9 @@
     {
       "id": "nvidia/nemotron-3.5-lightning",
       "name": "NVIDIA: Nemotron 3.5 Lightning",
-      "pricing": { "input": 0.02, "output": 0.096, "cache_hit": 0.01 },
-      "context_window": 262144,
-      "default_max_tokens": 32768,
+      "pricing": { "input": 0.05, "output": 0.16, "cache_hit": 0.01 },
+      "context_window": 1048576,
+      "default_max_tokens": 471859,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2322,7 +2325,7 @@
     {
       "id": "openai/gpt-5.1",
       "name": "OpenAI: GPT-5.1",
-      "pricing": { "input": 1.25, "output": 10, "cache_hit": 0.125 },
+      "pricing": { "input": 1.25, "output": 10, "cache_hit": 0.13 },
       "context_window": 400000,
       "default_max_tokens": 64000,
       "reasoning": {
@@ -2390,7 +2393,7 @@
     {
       "id": "openai/gpt-5.2",
       "name": "OpenAI: GPT-5.2",
-      "pricing": { "input": 1.75, "output": 14, "cache_hit": 0.175 },
+      "pricing": { "input": 0.875, "output": 7, "cache_hit": 0.0875 },
       "context_window": 400000,
       "default_max_tokens": 64000,
       "reasoning": {
@@ -3236,7 +3239,7 @@
     {
       "id": "qwen/qwen3-30b-a3b-instruct-2507",
       "name": "Qwen: Qwen3 30B A3B Instruct 2507",
-      "pricing": { "input": 0.09, "output": 0.3 },
+      "pricing": { "input": 0.1, "output": 0.3, "cache_hit": 0.1 },
       "context_window": 262144,
       "default_max_tokens": 117964,
       "reasoning": { "thinking": "never" },
@@ -3407,9 +3410,9 @@
     {
       "id": "qwen/qwen3.5-27b",
       "name": "Qwen: Qwen3.5-27B",
-      "pricing": { "input": 0.195, "output": 1.56 },
+      "pricing": { "input": 0.18, "output": 1.5, "cache_hit": 0.018 },
       "context_window": 262144,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 117964,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -3475,9 +3478,9 @@
     {
       "id": "qwen/qwen3.6-27b",
       "name": "Qwen: Qwen3.6 27B",
-      "pricing": { "input": 0.25, "output": 2.43, "cache_hit": 0.025 },
+      "pricing": { "input": 0.3, "output": 3.2 },
       "context_window": 262144,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 117964,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -3588,10 +3591,10 @@
       "id": "qwen/qwen3.7-plus",
       "name": "Qwen: Qwen3.7 Plus",
       "pricing": {
-        "input": 0.32,
-        "output": 1.28,
-        "cache_create": 0.4,
-        "cache_hit": 0.064
+        "input": 0.2208,
+        "output": 0.8808,
+        "cache_create": 0.2752,
+        "cache_hit": 0.0448
       },
       "context_window": 1000000,
       "default_max_tokens": 65536,
@@ -3643,7 +3646,12 @@
     {
       "id": "qwen/qwen3.8-flash",
       "name": "Qwen: Qwen3.8 Flash",
-      "pricing": { "input": 0.15, "output": 0.47, "cache_hit": 0.016 },
+      "pricing": {
+        "input": 0.113,
+        "output": 0.382,
+        "cache_create": 0.177,
+        "cache_hit": 0.014
+      },
       "context_window": 1000000,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -4023,7 +4031,7 @@
     {
       "id": "tencent/hy3",
       "name": "Tencent: Hy3",
-      "pricing": { "input": 0.0825, "output": 0.33, "cache_hit": 0.02063 },
+      "pricing": { "input": 0.132, "output": 0.528, "cache_hit": 0.033 },
       "context_window": 262144,
       "default_max_tokens": 64000,
       "reasoning": {
@@ -4108,7 +4116,7 @@
     {
       "id": "thinkingmachines/inkling-2-mini",
       "name": "Thinking Machines: Inkling 2 Mini",
-      "pricing": { "input": 0.02475, "output": 0.099, "cache_hit": 0.01176 },
+      "pricing": { "input": 0.0375, "output": 0.15, "cache_hit": 0.0075 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -4244,7 +4252,7 @@
     {
       "id": "xiaomi/mimo-v2.6-flash",
       "name": "Xiaomi: MiMo-V2.6-Flash",
-      "pricing": { "input": 0.14, "output": 0.28, "cache_hit": 0.003 },
+      "pricing": { "input": 0.14, "output": 0.27, "cache_hit": 0.0027 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -4363,7 +4371,7 @@
     {
       "id": "z-ai/glm-4.6",
       "name": "Z.ai: GLM 4.6",
-      "pricing": { "input": 0.5, "output": 2, "cache_hit": 0.1 },
+      "pricing": { "input": 0.4, "output": 1.6, "cache_hit": 0.08 },
       "context_window": 202752,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -4502,23 +4510,6 @@
       "pricing": { "input": 0.0069, "output": 2.61, "cache_hit": 0.13 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "z-ai/glm-5.2:tee",
-      "name": "Z.ai: GLM 5.2 (TEE)",
-      "pricing": { "input": 0.55, "output": 1.75, "cache_hit": 0.055 },
-      "context_window": 1048576,
-      "default_max_tokens": 32767,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
