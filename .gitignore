@@ -33,7 +33,13 @@ go.work.sum
 
 # crush
 .crush
-dist/
+/dist
+
+# Frontend
+web/node_modules/
+web/elm-stuff/
+internal/web/dist/*
+!internal/web/dist/.keep
 
 # temp dir
 /tmp
