@@ -73,6 +73,7 @@ tasks:
       - task: gen:chutes
       - task: gen:copilot
       - task: gen:cortecs
+      - task: gen:flexai
       - task: gen:huggingface
       - task: gen:ionet
       - task: gen:nebius
@@ -119,6 +120,11 @@ tasks:
     desc: Generate cortecs provider configurations
     cmds:
       - go run cmd/cortecs/main.go
+
+  gen:flexai:
+    desc: Generate FlexAI provider configurations
+    cmds:
+      - go run cmd/flexai/main.go
 
   gen:groq:
     desc: Generate groq provider configurations
