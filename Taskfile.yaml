@@ -1,5 +1,11 @@
 version: '3'
 
+includes:
+  web:
+    aliases: [w]
+    taskfile: ./web
+    dir: ./web
+
 tasks:
   ci:
     desc: Run format + lint + test
@@ -46,20 +52,6 @@ tasks:
     cmds:
       - go run .
 
-  web:dev:
-    desc: Run the catalog UI with Vite, proxying the API
-    cmds:
-      - bun run --cwd web dev
-
-  web:build:
-    desc: Build the catalog UI into internal/web/dist
-    cmds:
-      - bun run --cwd web build
-
-  web:format:
-    desc: Format Elm sources
-    cmds:
-      - bun run --cwd web format
   release:
     desc: Create and push a new tag following semver
     vars:

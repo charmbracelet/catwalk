@@ -1,0 +1,28 @@
+version: '3'
+
+tasks:
+  install:
+    desc: Runs bun install
+    cmds:
+      - bun install
+    sources:
+      - package.json
+      - bun.lock
+
+  dev:
+    desc: Run the catalog UI with Vite, proxying the API
+    deps: [install]
+    cmds:
+      - bun run dev
+
+  build:
+    desc: Build the catalog UI into internal/web/dist
+    deps: [install]
+    cmds:
+      - bun run build
+
+  format:
+    desc: Format Elm sources
+    deps: [install]
+    cmds:
+      - bun run format
