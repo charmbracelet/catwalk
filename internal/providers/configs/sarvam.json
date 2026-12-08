@@ -1,0 +1,133 @@
+{
+  "name": "Sarvam AI",
+  "id": "sarvam",
+  "api_key": "$SARVAM_API_KEY",
+  "api_endpoint": "https://api.sarvam.ai/v2",
+  "type": "completions",
+  "default_large_model_id": "glm5.3",
+  "default_small_model_id": "glm5.3-flash",
+  "models": [
+    {
+      "id": "glm5.3",
+      "name": "GLM 5.3",
+      "pricing": { "input": 1.34, "output": 4.149, "cache_hit": 0.2128 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "pricing": { "input": 0.1436, "output": 0.4787, "cache_hit": 0.0266 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "sarvam-105b",
+      "name": "Sarvam 105B",
+      "pricing": { "input": 0.1064, "output": 0.266, "cache_hit": 0.00266 },
+      "context_window": 128000,
+      "default_max_tokens": 16384,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "low"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseekv4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "pricing": { "input": 0.1489, "output": 0.5851, "cache_hit": 0.00266 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseekv4.1-flash-1017-interactive",
+      "name": "DeepSeek V4.1 Flash 1017 Interactive",
+      "pricing": { "input": 0.266, "output": 1.117, "cache_hit": 0.005319 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gemma4",
+      "name": "Gemma 4 31B",
+      "pricing": { "input": 0.3723, "output": 0.9574, "cache_hit": 0.1064 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "none"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen38-27b",
+      "name": "Qwen 3.8 27B",
+      "pricing": { "input": 0.1915, "output": 2.447, "cache_hit": 0.05319 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
