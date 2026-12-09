@@ -1,6 +1,6 @@
 # Catwalk
 
-<img width="300" height="300" alt="catwalk-header" src="https://github.com/user-attachments/assets/9e5bb360-218d-4f87-905c-3d8515fcab0a" />
+<img width="450" alt="catwalk-header" src="https://github.com/user-attachments/assets/b72a2ba9-fa6b-42f8-9e4a-38bfe6710f42" />
 
 Is there a provider you’d like to see in Crush? Is there an existing model that needs an update? This is a community-supported project and we welcome and encourge contributions.
 
