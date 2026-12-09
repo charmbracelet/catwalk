@@ -27,7 +27,12 @@
     {
       "id": "claude-haiku-5-5",
       "name": "Claude Haiku 5.5",
-      "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.01 },
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_create": 0.13,
+        "cache_hit": 0.01
+      },
       "context_window": 1000000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -147,7 +152,12 @@
       "id": "gpt-5.6-luna",
       "type": "responses",
       "name": "GPT-5.6 Luna",
-      "pricing": { "input": 0.2, "output": 1.2, "cache_hit": 0.02 },
+      "pricing": {
+        "input": 0.2,
+        "output": 1.2,
+        "cache_create": 0.25,
+        "cache_hit": 0.02
+      },
       "context_window": 1050000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -165,7 +175,12 @@
       "id": "gpt-6-luna",
       "type": "responses",
       "name": "GPT-6 Luna",
-      "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.01 },
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_create": 0.13,
+        "cache_hit": 0.01
+      },
       "context_window": 1050000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -302,7 +317,12 @@
     {
       "id": "kimi-k3",
       "name": "Kimi K3",
-      "pricing": { "input": 3, "output": 15, "cache_hit": 0.3 },
+      "pricing": {
+        "input": 3,
+        "output": 15,
+        "cache_create": 3,
+        "cache_hit": 0.3
+      },
       "context_window": 1048576,
       "default_max_tokens": 1048576,
       "reasoning": {
@@ -319,7 +339,12 @@
     {
       "id": "kimi-k3.1-pro",
       "name": "Kimi K3.1 Pro",
-      "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cache_create": 2,
+        "cache_hit": 0.2
+      },
       "context_window": 1048576,
       "default_max_tokens": 1048576,
       "reasoning": {
@@ -475,7 +500,12 @@
       "id": "minimax-m2.7",
       "type": "messages",
       "name": "MiniMax-M2.7",
-      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.06 },
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_create": 0.38,
+        "cache_hit": 0.06
+      },
       "context_window": 204800,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -547,7 +577,12 @@
       "id": "qwen3.7-plus",
       "type": "messages",
       "name": "Qwen3.7 Plus",
-      "pricing": { "input": 0.4, "output": 1.6, "cache_hit": 0.04 },
+      "pricing": {
+        "input": 0.4,
+        "output": 1.6,
+        "cache_create": 0.5,
+        "cache_hit": 0.04
+      },
       "context_window": 1000000,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -565,7 +600,12 @@
       "id": "qwen3.8-flash",
       "type": "messages",
       "name": "Qwen3.8 Flash",
-      "pricing": { "input": 0.15, "output": 0.47, "cache_hit": 0.02 },
+      "pricing": {
+        "input": 0.15,
+        "output": 0.47,
+        "cache_create": 0.2,
+        "cache_hit": 0.02
+      },
       "context_window": 1000000,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -583,7 +623,12 @@
       "id": "qwen3.8-max",
       "type": "messages",
       "name": "Qwen3.8 Max",
-      "pricing": { "input": 2, "output": 6, "cache_hit": 0.25 },
+      "pricing": {
+        "input": 2,
+        "output": 6,
+        "cache_create": 2.5,
+        "cache_hit": 0.25
+      },
       "context_window": 1000000,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -600,7 +645,12 @@
     {
       "id": "qwen4-max",
       "name": "Qwen4 Max",
-      "pricing": { "input": 1.5, "output": 4.5, "cache_hit": 0.08 },
+      "pricing": {
+        "input": 1.5,
+        "output": 4.5,
+        "cache_create": 1.88,
+        "cache_hit": 0.08
+      },
       "context_window": 1000000,
       "default_max_tokens": 262144,
       "reasoning": {
