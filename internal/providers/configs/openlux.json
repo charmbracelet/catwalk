@@ -196,28 +196,6 @@
         "default_effort_level": "high"
       },
       "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen4-max",
-      "name": "Qwen4 Max",
-      "pricing": {
-        "input": 0.75,
-        "output": 2.25,
-        "cache_create": 0.9375,
-        "cache_hit": 0.0375
-      },
-      "context_window": 1000000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "xhigh", "display": "X-High" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true, "audio": false }
     }
   ]
 }
