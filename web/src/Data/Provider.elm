@@ -87,5 +87,8 @@ logoSlug id =
         "minimax-china" ->
             "minimax"
 
+        "amd-tokenlab" ->
+            "amd"
+
         _ ->
             id
