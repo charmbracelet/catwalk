@@ -1466,6 +1466,29 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "qwen3.8-omni-flash",
+      "type": "messages",
+      "name": "Qwen3.8 Omni Flash",
+      "pricing": {
+        "input": 0.11,
+        "output": 0.38,
+        "cache_create": 0.11,
+        "cache_hit": 0.01
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "bge-m3",
       "name": "bge-m3",
       "pricing": { "input": 0, "output": 0 },
@@ -1673,6 +1696,24 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "seedance-2.5",
+      "name": "seedance-2.5",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "seedance-2.5-flash",
+      "name": "seedance-2.5-flash",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "text-embedding-3-large",
       "name": "text-embedding-3-large",
       "pricing": { "input": 0, "output": 0 },
@@ -1684,6 +1725,24 @@
     {
       "id": "text-embedding-3-small",
       "name": "text-embedding-3-small",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "veo-3.1",
+      "name": "veo-3.1",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "veo-3.1-fast",
+      "name": "veo-3.1-fast",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 20000,

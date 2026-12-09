@@ -2310,6 +2310,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "gemini-nano-banana-3",
+      "name": "Gemini Nano Banana 3",
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
+      "context_window": 131072,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "gemma-4-26b-a4b-it",
       "name": "Gemma 4 26B A4B It",
       "pricing": { "input": 0.14, "output": 0.39998 },

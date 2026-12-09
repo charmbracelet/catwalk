@@ -8,6 +8,23 @@
   "default_small_model_id": "glm-4.7-flash",
   "models": [
     {
+      "id": "nemotron-3.5-lightning-30b-a3b",
+      "name": "nemotron-3.5-lightning-30b-a3b",
+      "pricing": { "input": 0.055, "output": 0.22 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "inkling-2-mini",
       "name": "inkling-2-mini",
       "pricing": { "input": 0, "output": 0 },
@@ -1689,6 +1706,23 @@
       "pricing": { "input": 0.153, "output": 0.613 },
       "context_window": 128000,
       "default_max_tokens": 12800,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "nemotron-3-lightning:latest",
+      "name": "nemotron-3-lightning:latest",
+      "pricing": { "input": 0.055, "output": 0.22 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
