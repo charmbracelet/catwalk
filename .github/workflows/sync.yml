@@ -83,10 +83,6 @@ jobs:
         run: go run ./cmd/opencode-zen/main.go
         continue-on-error: true
 
-      - name: OpenLux
-        run: go run ./cmd/openlux/main.go
-        continue-on-error: true
-
       - name: OpenRouter
         run: go run ./cmd/openrouter/main.go
         continue-on-error: true
