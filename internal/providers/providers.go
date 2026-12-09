@@ -13,6 +13,9 @@ import (
 //go:embed configs/hyper.json
 var hyperConfig []byte
 
+//go:embed configs/0g.json
+var zeroGConfig []byte
+
 //go:embed configs/aihubmix.json
 var aiHubMixConfig []byte
 
@@ -163,6 +166,7 @@ var providerRegistry = []ProviderFunc{
 	syntheticProvider,
 
 	// The remaining will be in alphabetical order.
+	zeroGProvider,
 	aiHubMixProvider,
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
@@ -225,6 +229,10 @@ func loadProviderFromConfig(configData []byte) catwalk.Provider {
 
 func hyperProvider() catwalk.Provider {
 	return loadProviderFromConfig(hyperConfig)
+}
+
+func zeroGProvider() catwalk.Provider {
+	return loadProviderFromConfig(zeroGConfig)
 }
 
 func aiHubMixProvider() catwalk.Provider {
