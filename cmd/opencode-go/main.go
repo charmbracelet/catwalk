@@ -100,10 +100,12 @@ func main() {
 			continue
 		}
 
-		costPerTokenIn := math.Round(goModel.Cost.Input*100) / 100
-		costPerTokenOut := math.Round(goModel.Cost.Output*100) / 100
-		costCacheCreate := math.Round(goModel.Cost.CacheWrite*100) / 100
-		costCacheHit := math.Round(goModel.Cost.CacheRead*100) / 100
+		var (
+			costPerTokenIn  = math.Round(goModel.Cost.Input*100) / 100
+			costPerTokenOut = math.Round(goModel.Cost.Output*100) / 100
+			costCacheCreate = math.Round(goModel.Cost.CacheWrite*100) / 100
+			costCacheHit    = math.Round(goModel.Cost.CacheRead*100) / 100
+		)
 
 		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
 		if goModel.Reasoning {
