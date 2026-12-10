@@ -76,6 +76,7 @@ const (
 	InferenceProviderMoonshot         InferenceProvider = "moonshot"
 	InferenceProviderAtlasCloud       InferenceProvider = "atlascloud"
 	InferenceProviderCoralBricks      InferenceProvider = "coralbricks"
+	InferenceProviderMartLLM          InferenceProvider = "martllm"
 	InferenceProviderScaleway         InferenceProvider = "scaleway"
 	InferenceProviderPareto           InferenceProvider = "pareto"
 	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
@@ -256,6 +257,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderMoonshot,
 		InferenceProviderAtlasCloud,
 		InferenceProviderCoralBricks,
+		InferenceProviderMartLLM,
 		InferenceProviderScaleway,
 		InferenceProviderPareto,
 		InferenceProviderAMDTokenLab,
