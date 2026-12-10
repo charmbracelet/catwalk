@@ -67,6 +67,7 @@ tasks:
     aliases: [generate, gen]
     cmds:
       - task: gen:aihubmix
+      - task: gen:amuxai
       - task: gen:atlascloud
       - task: gen:avian
       - task: gen:baseten
@@ -89,6 +90,11 @@ tasks:
     desc: Generate aihubmix provider configurations
     cmds:
       - go run cmd/aihubmix/main.go
+
+  gen:amuxai:
+    desc: Generate Amux AI provider configurations
+    cmds:
+      - go run cmd/amuxai/main.go
 
   gen:atlascloud:
     desc: Generate Atlas Cloud provider configurations
