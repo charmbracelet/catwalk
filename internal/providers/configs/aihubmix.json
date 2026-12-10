@@ -4244,6 +4244,23 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 524288,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "muse-spark-1.1",
       "name": "Muse Spark 1.1",
       "pricing": { "input": 1.375, "output": 4.675 },
