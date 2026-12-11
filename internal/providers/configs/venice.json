@@ -1120,6 +1120,40 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "openai-gpt-63-astra",
+      "name": "GPT-6.3 Astra",
+      "pricing": { "input": 8, "output": 40 },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openai-gpt-63-astra-pro",
+      "name": "GPT-6.3 Astra Pro",
+      "pricing": { "input": 8, "output": 40 },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "gemini-3-flash-preview",
       "name": "Gemini 3 Flash Preview",
       "pricing": { "input": 0.7, "output": 3.75 },
