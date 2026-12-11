@@ -92,6 +92,24 @@ func TestFormatInvalidJSONReturnsInput(t *testing.T) {
 	}
 }
 
+func TestFormatTrailingDataReturnsInput(t *testing.T) {
+	for _, in := range []string{
+		`{"a":1} {"b":2}`,
+		`[1,2] x`,
+		`{"a":1}}`,
+		`"text" "more"`,
+	} {
+		if got := string(Format([]byte(in), Options{})); got != in {
+			t.Errorf("Format(%q) = %q, want the input unchanged", in, got)
+		}
+	}
+
+	// Trailing whitespace is still fine.
+	if got := string(Format([]byte("{\"a\":1}\n\n"), Options{})); got != "{ \"a\": 1 }\n" {
+		t.Errorf("Format with trailing whitespace = %q", got)
+	}
+}
+
 func TestFormatRoundTripsRealConfig(t *testing.T) {
 	for _, name := range []string{
 		"../../internal/providers/configs/openrouter.json",
