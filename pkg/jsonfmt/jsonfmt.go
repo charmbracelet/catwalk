@@ -40,8 +40,10 @@ func MarshalOptions(v any, opts Options) ([]byte, error) {
 // options. The input may already contain whitespace; it is reparsed and
 // reprinted. Key order and scalar values are preserved exactly.
 func Format(data []byte, opts Options) []byte {
-	root, _, ok := parse(data, 0)
-	if !ok {
+	root, end, ok := parse(data, 0)
+	// Anything after the root value other than whitespace means the input is
+	// not a single JSON value (for example two concatenated documents).
+	if !ok || skipSpace(data, end) != len(data) {
 		// Not valid JSON as far as we can tell; return the input unchanged
 		// rather than corrupting it.
 		return data
