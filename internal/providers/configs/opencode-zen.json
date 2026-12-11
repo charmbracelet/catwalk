@@ -490,24 +490,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "gpt-5-nano",
-      "type": "responses",
-      "name": "GPT-5 Nano",
-      "pricing": { "input": 0.05, "output": 0.4, "cache_hit": 0.01 },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "gpt-5.1",
       "type": "responses",
       "name": "GPT-5.1",
@@ -1716,6 +1698,15 @@
     {
       "id": "seedance-2.5-flash",
       "name": "seedance-2.5-flash",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "seedream-5.5",
+      "name": "seedream-5.5",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 20000,
