@@ -137,8 +137,8 @@ func main() {
 		APIKey:              "$CHUTES_API_KEY",
 		APIEndpoint:         "https://llm.chutes.ai/v1",
 		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "moonshotai/Kimi-K2.6-TEE",
-		DefaultSmallModelID: "google/gemma-4-31B-turbo-TEE",
+		DefaultLargeModelID: "Qwen/Qwen4-Max",
+		DefaultSmallModelID: "Qwen/Qwen4-35B-A3B-TEE",
 		Models:              models,
 	}
 
