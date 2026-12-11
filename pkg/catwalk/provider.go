@@ -36,6 +36,7 @@ type InferenceProvider string
 
 // All the inference providers supported by the system.
 const (
+	InferenceProviderHyper            InferenceProvider = "hyper"
 	InferenceProviderOpenAI           InferenceProvider = "openai"
 	InferenceProviderAnthropic        InferenceProvider = "anthropic"
 	InferenceProviderSynthetic        InferenceProvider = "synthetic"
@@ -216,6 +217,7 @@ func (m Model) ReasoningEffortLevels() []string {
 // KnownProviders returns all the known inference providers.
 func KnownProviders() []InferenceProvider {
 	return []InferenceProvider{
+		InferenceProviderHyper,
 		InferenceProviderOpenAI,
 		InferenceProviderSynthetic,
 		InferenceProviderAnthropic,
