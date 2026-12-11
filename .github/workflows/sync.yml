@@ -61,6 +61,12 @@ jobs:
         run: go run ./cmd/cortecs/main.go
         continue-on-error: true
 
+      - name: FlexAI
+        run: go run ./cmd/flexai/main.go
+        continue-on-error: true
+        env:
+          FLEXAI_API_KEY: ${{ secrets.FLEXAI_API_KEY }}
+
       - name: Groq
         run: go run ./cmd/groq/main.go
         continue-on-error: true
