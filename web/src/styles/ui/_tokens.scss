@@ -1,0 +1,132 @@
+@use "sass:map";
+
+// The `.02px` twins keep down/up from both matching at the pivot pixel.
+$phone: 768px;
+$tablet: 1024px;
+$phone-up: 768.02px;
+$tablet-up: 1024.02px;
+$compact: 40rem;
+$compact-up: 40.0625rem;
+
+$-down: (
+  phone: $phone,
+  tablet: $tablet,
+  compact: $compact,
+);
+$-up: (
+  phone: $phone-up,
+  tablet: $tablet-up,
+  compact: $compact-up,
+);
+
+@mixin down($name) {
+  @media (max-width: map.get($-down, $name)) {
+    @content;
+  }
+}
+
+@mixin up($name) {
+  @media (min-width: map.get($-up, $name)) {
+    @content;
+  }
+}
+
+@mixin between($from, $to) {
+  @media (min-width: map.get($-up, $from)) and (max-width: map.get($-down, $to)) {
+    @content;
+  }
+}
+
+// Carried per column, not by the shell: the sticky rail would scroll a
+// shell gap away. Never split it across a column and its content.
+$section-gap: 1.5rem;
+
+@function squircle($size) {
+  @return calc(#{$size} * var(--squircle-scale, 1));
+}
+
+// oklab keeps equal percentage steps visually equal.
+@function tint($color, $amount) {
+  @return color-mix(in oklab, #{$color} #{$amount}, transparent);
+}
+
+@function wash($color, $amount, $surface) {
+  @return color-mix(in oklab, #{$color} #{$amount}, #{$surface});
+}
+
+$radius-xs: squircle(0.3rem);
+$radius-sm: squircle(0.4rem);
+$radius-md: squircle(0.5rem);
+$radius-lg: squircle(0.75rem);
+$radius-xl: squircle(1rem);
+$radius-pill: 9999px;
+
+// Tinted shadows stay with their surface: the color is its identity.
+$shadow-thumb: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.25);
+$shadow-popover: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+$shadow-modal: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.35);
+$shadow-toggle: 0 0.51rem 0.51rem rgba(0, 0, 0, 0.25);
+
+$rail-width: 16rem;
+
+$font-sans: "Charmform Web", system-ui, -apple-system, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+// Charmform headings tighten as they grow; these buckets mirror the
+// homepage ladder. Body copy stays at 0.
+@function optk($size) {
+  @if $size >= 3rem {
+    @return -60;
+  } @else if $size >= 2.5rem {
+    @return -55;
+  } @else if $size >= 2rem {
+    @return -50;
+  } @else if $size >= 1.5rem {
+    @return -35;
+  } @else if $size >= 1.25rem {
+    @return -20;
+  } @else {
+    @return -10;
+  }
+}
+
+// Keep new layers on this ladder instead of inventing a number.
+$z-below: -1;
+$z-local: 1;
+$z-raised: 2;
+$z-popover: 10;
+$z-badge: 20;
+$z-band: 25;
+$z-bar: 30;
+$z-menu: 40;
+$z-dim: 95;
+$z-drawer: 100;
+$z-modal: 200;
+$z-toast: 210;
+$z-lightbox: 240;
+$z-top: 300;
+
+$ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+$ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$ease-spring-soft: cubic-bezier(0.34, 1.26, 0.64, 1);
+$ease-overshoot: cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+// Staged entrances (300ms+) are choreography and keep their own values.
+$dur-fast: 125ms;
+$dur-base: 150ms;
+$dur-panel: 180ms;
+$dur-spring: 260ms;
+
+@mixin reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Touch taps latch `:hover` until the next tap.
+@mixin hover {
+  @media (hover: hover) {
+    @content;
+  }
+}

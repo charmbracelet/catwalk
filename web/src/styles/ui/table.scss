@@ -1,0 +1,80 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+
+// The table shell: a hairline frame on the page color. The header
+// band is the recessed step, the same channel the tab track uses.
+
+.table-wrap {
+  border: 1px solid var(--frame);
+  border-radius: $radius-lg;
+  background: var(--bg);
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+thead th {
+  border-bottom: 1px solid var(--frame);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: background $dur-fast ease;
+
+  @include hover {
+    &:hover {
+      background: rgba(charmtone.$salt, 0.04);
+    }
+  }
+}
+
+tbody td {
+  border-bottom: 1px solid var(--rule);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+tfoot td {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--muted);
+  border-top: 1px solid var(--frame);
+}
+
+table a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+
+  @include hover {
+    &:hover {
+      color: charmtone.$blush;
+    }
+  }
+}
+

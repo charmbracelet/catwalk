@@ -13,6 +13,8 @@ project_name: catwalk
 
 before:
   hooks:
+    - bun install --cwd web --frozen-lockfile
+    - bun run --cwd web build
     - go mod tidy
 
 builds:

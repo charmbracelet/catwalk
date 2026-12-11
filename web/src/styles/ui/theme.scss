@@ -1,0 +1,133 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "sass:color";
+@use "controls" as *;
+
+html {
+  font-size: 16px;
+  overscroll-behavior: none;
+  // Programmatic scrolls (in-page anchor links scroll via
+  // Browser.Dom.setViewport, which lands in window.scroll) glide
+  // instead of jumping. Hosts keep an explicit instant override where
+  // in-app navigation must snap.
+  scroll-behavior: smooth;
+}
+
+@include reduce-motion {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+// The theme's gray roles, one swatch per job. Every structural color in
+// the app reads a role rather than a palette swatch, so a theme swaps
+// the set in one place. Two sets ship, keyed off <html>:
+//
+//   dark  — bbq page, pepper wells: the mode Gem boots in, and the base
+//           :root rules carry it
+//   light — the salt set: `data-theme="light"`
+//
+// Gem applies `data-theme="dark"` before the first paint.
+//
+// The local dev Tuner overrides --fg/--bg inline on the layout root
+// while open; when it's closed the theme owns them again.
+:root {
+  // We're a dark site by default: native scrollbars and form controls
+  // follow suit.
+  color-scheme: dark;
+  --bg: #{charmtone.$bbq};
+  --fg: #{charmtone.$steep};
+  --muted: #{charmtone.$steam};
+  --tertiary: #{charmtone.$squid};
+  --frame: #{charmtone.$iron};
+  --well: #{charmtone.$pepper};
+  // The plate: the fill of a large content block (code frames, the
+  // folded ToC band). Dark keeps it on the well; light lifts it a rung,
+  // because a whole block on the well reads heavy on the salt page.
+  --plate: var(--well);
+  --rule: #{rgba(charmtone.$steam, 0.12)};
+  --wash: #{rgba(charmtone.$salt, 0.04)};
+  --stripe: #{color.mix(charmtone.$pepper, charmtone.$bbq, 35%)};
+  // Status colors: the accents that carry meaning. The dark set is the
+  // saturated end of the palette; the light set steps down so text on
+  // salt keeps its contrast.
+  --ok: #{charmtone.$julep};
+  --warn: #{charmtone.$tang};
+  --danger: #{charmtone.$coral};
+  // Interaction roles, kept apart the way shadcn keeps them: the ring
+  // token marks keyboard focus — border and glow together, one hue —
+  // and the primary token marks what is chosen. A control can then be
+  // selected and focused without the two signals collapsing into one.
+  //
+  // The ring is charple in both themes by design: focus is a stylized
+  // purple, not a neutral. It therefore lives only here — no light
+  // override — and destructive controls still ring in the danger token
+  // rather than purple, since that distinction is semantic, not
+  // thematic. --primary happens to be charple too; the roles stay
+  // separate tokens so either can be retuned alone.
+  --ring: #{charmtone.$charple};
+  --primary: #{charmtone.$charple};
+  // Text links. Charple is too dark to read as text on char (2.3:1), and
+  // no purple swatch reaches 4.5:1 there, so the dark link is hazy lifted
+  // toward salt (4.8:1). Light keeps charple, which reads on salt (4.6:1).
+  --link: #{color.mix(charmtone.$hazy, charmtone.$salt, 70%)};
+}
+
+// The deep dark: one rung down the ladder. The page drops to bbq, the
+// wells to pepper, and the stripe mix follows the same step.
+:root[data-theme="dark"] {
+  --bg: #{charmtone.$bbq};
+  --well: #{charmtone.$pepper};
+  --stripe: #{color.mix(charmtone.$pepper, charmtone.$bbq, 35%)};
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #{charmtone.$salt};
+  --fg: #{charmtone.$iron};
+  --muted: #{charmtone.$oyster};
+  --tertiary: #{charmtone.$squid};
+  --frame: #{charmtone.$steep};
+  // The sash/steep midpoint: between two rungs of the gray ladder. Sash
+  // alone sits too close to the salt page to read as a recess, and a
+  // full step to steep overshoots — it lands on --frame, flattening the
+  // resting hairlines painted on a well (the auth fields' borders, the
+  // table headers' rules, the theme tiles' outlines).
+  --well: #{color.mix(charmtone.$sash, charmtone.$steep, 50%)};
+  // Blocks carry their own --frame hairline, so sash reads as a surface
+  // here even though it is too faint for a control's recess.
+  --plate: #{charmtone.$sash};
+  --rule: #{rgba(charmtone.$oyster, 0.2)};
+  --wash: #{rgba(charmtone.$iron, 0.05)};
+  --stripe: #{color.mix(charmtone.$sash, charmtone.$salt, 60%)};
+  --ok: #{charmtone.$guac};
+  --warn: #{color.adjust(charmtone.$tang, $lightness: -18%)};
+  --danger: #{charmtone.$cherry};
+  --primary: #{charmtone.$charple};
+  --link: #{charmtone.$charple};
+}
+
+html,
+body {
+  height: 100%;
+  // Charmform on html/body, not a content container, so widgets
+  // rendered outside the page (the mobile drawer, toasts, dialogs)
+  // inherit it too.
+  font-family: $sans;
+  font-weight: 460;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: charmtone.$zest;
+  color: charmtone.$char;
+}
+
+input,
+textarea {
+  font-weight: inherit;
+  caret-color: charmtone.$dolly;
+}

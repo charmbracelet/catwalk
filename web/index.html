@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catwalk · Crush-compatible models</title>
+    <meta
+      name="description"
+      content="The catalog of Crush-compatible inference providers and models: pricing, context windows, reasoning, vision, and audio."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://stuff.charm.land" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://stuff.charm.land/fonts/charmform/charmform.css"
+    />
+    <script>
+      var osScheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      try {
+        var pref = localStorage.getItem("catwalk.theme");
+        document.documentElement.dataset.theme =
+          pref === "light" || pref === "dark" ? pref : osScheme;
+      } catch (e) {
+        document.documentElement.dataset.theme = osScheme;
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,5 +1,11 @@
 version: '3'
 
+includes:
+  web:
+    aliases: [w]
+    taskfile: ./web
+    dir: ./web
+
 tasks:
   ci:
     desc: Run format + lint + test
@@ -45,6 +51,7 @@ tasks:
     aliases: [default]
     cmds:
       - go run .
+
   release:
     desc: Create and push a new tag following semver
     vars:

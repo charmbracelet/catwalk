@@ -1,0 +1,368 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+
+.dropdown {
+  position: relative;
+  user-select: none;
+  // Keep the widget self-contained: outside the nav, no ancestor sets
+  // this, and every var(--border-width) below then collapses to unset,
+  // taking the button and menu borders with it.
+  --border-width: #{$control-border};
+}
+
+// Lift the open widget above later siblings: plain position:relative
+// creates no stacking context, so the next row's dropdown button would
+// otherwise paint over the open menu.
+.dropdown.open {
+  z-index: $z-popover;
+}
+
+.dropdown > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  white-space: nowrap;
+  width: 100%;
+  overflow: hidden;
+  @include control-size($control-height);
+  padding-inline: 0.85rem;
+  border: var(--border-width) solid transparent;
+  border-radius: $radius-lg;
+  // Closed, the trigger reads as a field: the same recessed fill the
+  // one-line inputs carry, which is also what the retired native
+  // select showed. Hover and the open state swap to the charple
+  // activator below.
+  background: $control-fill;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background $dur-fast ease,
+    border-color $dur-fast ease,
+    color $dur-fast ease,
+    box-shadow $dur-fast ease;
+
+  &:focus-visible {
+    @include control-focus;
+  }
+}
+
+// The dense trigger used next to table actions and pagers.
+.dropdown.compact > button {
+  @include control-size($control-height-sm);
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+
+@include hover {
+  .dropdown > button:hover {
+    border-color: charmtone.$charple;
+    background: charmtone.$charple;
+    color: charmtone.$salt;
+  }
+}
+
+.dropdown.open > button {
+  border-color: charmtone.$charple;
+  background: charmtone.$charple;
+  color: charmtone.$salt;
+}
+
+.dropdown > button .chevron {
+  // The glyph paints itself in currentColor, so it tracks the label's
+  // color in every state and text and chevron never disagree. Its 24px
+  // base is sized down here, the one place the trigger's own width
+  // budgets for it.
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  transition:
+    color $dur-fast ease,
+    transform $dur-base ease;
+  // Closed, the trigger keeps the glyph's own downward point; opening turns
+  // it up, the usual select affordance.
+  transform: rotate(0deg);
+}
+
+@include hover {
+  .dropdown > button:hover .chevron {
+    color: charmtone.$salt;
+  }
+}
+
+.dropdown.open > button .chevron {
+  color: charmtone.$salt;
+}
+
+.dropdown.open > button .chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown > button .copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dropdown > button .label,
+.dropdown > button .detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+// The optional second line on a trigger or option: muted until the
+// surrounding row is highlighted, then it follows the label up.
+.dropdown > button .detail {
+  font-size: 0.75rem;
+  font-weight: 520;
+  color: var(--tertiary);
+}
+
+@include hover {
+  .dropdown > button:hover .detail {
+    color: charmtone.$salt;
+  }
+}
+
+.dropdown.open > button .detail {
+  color: charmtone.$salt;
+}
+
+.dropdown .menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: auto;
+  min-width: 100%;
+  max-width: 30rem;
+  // The gutter the options' inset boxes float in.
+  padding: 0.25rem;
+  white-space: nowrap;
+  border-radius: $radius-lg;
+  // The menu wears its open colors while closed too: it is hidden then,
+  // except for the fade-out, which would otherwise play in a different
+  // surface than the one that was open.
+  background: charmtone.$charple;
+  color: charmtone.$salt;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity $dur-base ease,
+    visibility $dur-base ease;
+}
+
+// Small screens: triggers often sit near the viewport's right edge
+// (toolbars), so the menu grows leftward — a left-anchored menu would
+// hang off-screen even while hidden and scroll the page.
+@include down(tablet) {
+  .dropdown .menu {
+    left: auto;
+    right: 0;
+  }
+}
+
+.dropdown.flip .menu {
+  top: auto;
+  bottom: calc(100% + 0.25rem);
+}
+
+.dropdown.open .menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+// The highlight paints a rounded inset box rather than the full row;
+// the menu's padding supplies the gutter around it. Options are real
+// buttons so a keyboard can reach them; the resets undo the shared
+// button chrome they would otherwise inherit.
+.dropdown .option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: $radius-md;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.dropdown .option .label,
+.dropdown .option .detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dropdown .option .detail {
+  font-size: 0.75rem;
+  font-weight: 520;
+  color: rgba(charmtone.$salt, 0.7);
+}
+
+// The no-matches row in a filtered menu, matching the option inset.
+.dropdown .empty {
+  padding: 0.5rem 0.75rem;
+  border-radius: $radius-md;
+  color: rgba(charmtone.$salt, 0.75);
+  font-weight: 520;
+}
+
+@include hover {
+  .dropdown .option:hover {
+    background: charmtone.$jelly;
+    color: charmtone.$salt;
+  }
+}
+
+@include hover {
+  .dropdown .option:hover .detail {
+    color: charmtone.$salt;
+  }
+}
+
+// Optional filter field pinned to the top of the open menu. The field
+// is a dark inset on the charple surface, the same bbq channel the
+// page's own search box uses, and the clear button mirrors it.
+.dropdown .search {
+  position: sticky;
+  top: 0;
+  z-index: $z-local;
+  display: flex;
+  padding: 0.25rem;
+  background: charmtone.$charple;
+}
+
+.dropdown .search .query {
+  flex: 1;
+  width: 100%;
+  height: $control-height-sm;
+  padding: 0.4rem 2.25rem 0.4rem 0.65rem;
+  border: $control-border solid transparent;
+  border-radius: $radius-md;
+  // The page's bg as the recess, so the field tracks the active
+  // theme's depth instead of pinning to the char swatch.
+  background: var(--bg);
+  color: charmtone.$salt;
+  font-family: inherit;
+  font-size: 0.875rem;
+  transition:
+    border-color $dur-fast ease,
+    box-shadow $dur-fast ease;
+
+  &::placeholder {
+    color: var(--tertiary);
+  }
+
+  &::-webkit-search-cancel-button,
+  &::-webkit-search-decoration {
+    appearance: none;
+  }
+
+  &:focus-visible {
+    @include control-focus;
+  }
+}
+
+.dropdown .search .clear {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tertiary);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition:
+    color $dur-fast ease,
+    opacity $dur-base ease;
+
+  svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  &.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @include hover {
+    &:hover {
+      color: charmtone.$coral;
+    }
+  }
+}
+
+// Optional footer control pinned below the options, e.g. "Create
+// team". An inset row like the options, held against the menu's
+// bottom edge while the list scrolls.
+.dropdown .action {
+  position: sticky;
+  bottom: 0;
+  z-index: $z-local;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: $radius-md;
+  background: charmtone.$charple;
+  color: charmtone.$salt;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 580;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+
+  .plus {
+    font-weight: 720;
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  @include hover {
+    &:hover {
+      background: charmtone.$jelly;
+      color: charmtone.$salt;
+    }
+  }
+}

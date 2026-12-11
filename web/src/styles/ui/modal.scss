@@ -1,0 +1,514 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+@use "sass:color";
+
+// Fixed rather than absolute so it keeps covering the window while a
+// tall dialog scrolls the overlay.
+
+// A dialog is a module lifted off the page: the page's own surface behind
+// a frame hairline, over the dimmed backdrop. Nothing inside it is
+// dialog-colored — the shared controls (fields, the segmented switcher,
+// the buttons) keep their page styling — and the backdrop is what
+// separates the dialog from what it covers.
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 0;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-modal;
+  padding: 1.5rem;
+  animation: modal-pop $dur-panel $ease-overshoot;
+
+  @include down(phone) {
+    padding: 1rem;
+  }
+
+  // The dialog's fields are block-level, unlike the page's, which sit in
+  // a .field's flex column and stretch to its width. Listed by type so
+  // the switch, which is a checkbox, keeps its own track.
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  input[type="url"],
+  textarea {
+    width: 100%;
+  }
+
+  h2 {
+    @include display-type(1.25rem);
+    font-weight: 620;
+    margin: 0 0 1rem;
+  }
+
+  // A heading long enough to reach the right edge would run under the
+  // close chip, so it yields the corner the chip holds.
+  &:has(> .close) > h2 {
+    padding-inline-end: 2rem;
+  }
+
+  // The dismiss chip: a small X in the dialog's top corner, the one
+  // affordance every non-blocking dialog shares. It sits in the padding
+  // so it never displaces the content below. Its fill is the page's
+  // recessed well, a step off the dialog's surface; the hover moves it
+  // one rung further, to the frame.
+  > .close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: $z-local;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: $radius-md;
+    background: var(--well);
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      background $dur-fast ease,
+      color $dur-fast ease;
+
+    @include hover {
+      &:hover {
+        background: var(--frame);
+        color: var(--fg);
+      }
+    }
+
+    &:focus-visible {
+      @include control-focus-flat;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .close-icon {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+
+  fieldset {
+    margin-bottom: 1rem;
+
+    legend {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 620;
+      margin-bottom: 0.35rem;
+    }
+
+    .hint {
+      margin: 0.35rem 0 0;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+  }
+
+  // The segmented switcher inside a dialog is the shared Tabs control in
+  // its dialog layout: full width with equal segments, since the
+  // dialog's fields stack there rather than sitting in a toolbar. Its
+  // colors are the page's — the dialog's surface is the page's, so the
+  // track's well and the active charple segment need no re-basing.
+  .tabs.dialog {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+
+    button {
+      flex: 1 1 auto;
+      // The catalog's own inline padding is a density knob (that is all
+      // .tabs.compact changes); four labels need a little less of it to
+      // sit on one row in a 28rem dialog.
+      padding-inline: 1rem;
+
+      // Below this the four labels no longer fit one row, so they break
+      // into two of two and the track grows to hold them: the catalog's
+      // height is fixed, sized for a single row. The track's gaps (not
+      // hairlines) keep the wrapped rows reading as one control.
+      @include down(phone) {
+        flex: 1 1 calc(50% - 0.25rem);
+      }
+    }
+
+    @include down(phone) {
+      height: auto;
+    }
+  }
+
+  .error {
+    margin: 0 0 1rem;
+    color: var(--danger);
+    font-size: 0.875rem;
+  }
+
+  .sent {
+    margin: 0 0 1rem;
+    color: var(--ok);
+    font-size: 0.875rem;
+  }
+
+  // Per-email outcomes of an invite send, shown inside the invite dialog.
+  .invite-results {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+
+      .mark {
+        font-weight: 720;
+      }
+
+      .email {
+        font-weight: 550;
+      }
+
+      .outcome {
+        color: var(--muted);
+      }
+
+      &.ok .mark {
+        color: var(--ok);
+      }
+
+      &.failed .mark,
+      &.failed .outcome {
+        color: var(--danger);
+      }
+    }
+  }
+
+  .message {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  button.secondary,
+  a.secondary {
+    color: var(--fg);
+    border-color: var(--frame);
+
+    // Dialog surfaces keep the fixed accent palette in both themes, so
+    // the forms layer's light-theme hover (charple text) must not win
+    // here. The attribute-qualified selector out-ranks that rule.
+    @include hover {
+      &:hover,
+      :root[data-theme="light"] &:hover {
+        border-color: charmtone.$blush;
+        color: charmtone.$blush;
+      }
+    }
+  }
+
+  // The action row: the buttons held to the right at their natural width
+  // rather than stretched across the dialog, and set a step further off
+  // the content than the form's own rhythm so the commit reads as
+  // separate from what it acts on.
+  footer {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding: 0;
+
+    // Actions split the footer's width evenly, whether they are buttons
+    // or a link wearing the primary style: a gate can hand off to
+    // another page, so its confirm may be an anchor.
+    button,
+    a {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    // The consent gate's settings action is a link wearing the primary
+    // style, so the rule covers anchors too.
+    button.primary,
+    a.primary {
+      background: charmtone.$dolly;
+      color: charmtone.$salt;
+
+      @include hover {
+        &:hover {
+          background: color.adjust(charmtone.$dolly, $lightness: -8%);
+          color: charmtone.$pepper;
+        }
+      }
+    }
+
+    button.ghost,
+    a.ghost {
+      color: var(--fg);
+
+      @include hover {
+        &:hover {
+          background: rgba(charmtone.$julep, 0.16);
+          color: charmtone.$julep;
+        }
+      }
+    }
+
+    // The no-wrap actions can't shrink far, so on a phone the
+    // right-aligned row overflows the dialog's left edge; stack them
+    // full-width instead.
+    @include down(phone) {
+      flex-direction: column;
+
+      button,
+      a {
+        flex: 1 1 auto;
+        width: 100%;
+        text-align: center;
+      }
+    }
+  }
+
+  // The withdraw-consent dialog's buttons carry plan names, too long for
+  // the shared nowrap split — let them wrap rather than overflow the
+  // dialog.
+  &.withdraw-consent footer button {
+    white-space: normal;
+  }
+
+  // The consent gate carries three actions, one of them a link, with
+  // longer labels than the shared 28rem split fits on one line: a wider
+  // dialog, the anchor in on the footer's split, and buttons that grow
+  // past the fixed control height so a wrapped label stays inside its
+  // box.
+  &.consent-gate {
+    max-width: 36rem;
+
+    footer {
+      a,
+      button {
+        flex: 1;
+        height: auto;
+        min-height: $control-height;
+        padding-block: 0.5rem;
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  }
+
+  // The key-page dialogs share one treatment on top of the base dialog:
+  // the larger headline.
+  &.create,
+  &.revoke,
+  &.revoke-device,
+  &.reveal {
+    h2 {
+      @include display-type(2rem);
+      margin-bottom: 1.5rem;
+    }
+
+    @include down(phone) {
+      padding-top: 1.5rem;
+
+      // The surface is tight on a phone, so the header keeps a smaller
+      // gap than on desktop.
+      h2 {
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+
+  &.reveal {
+    // Wider than the other dialogs so a freshly minted key fits on one
+    // line beside the in-box copy button.
+    max-width: 34rem;
+
+    .reveal-warn {
+      margin: 0 0 1rem;
+      font-size: 0.875rem;
+      line-height: 1.3;
+
+      .key-name {
+        font-weight: 700;
+        font-style: normal;
+        color: charmtone.$julep;
+      }
+    }
+
+    .reveal-token {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      code {
+        flex: 1;
+        // Right padding reserves room for the in-box copy button.
+        padding: 0.6rem 2.6rem 0.6rem 0.75rem;
+        // The recessed well and a frame hairline: the one-time token
+        // reads as a value, the way a field does, rather than as copy.
+        border: 1px solid var(--frame);
+        border-radius: $radius-md;
+        background: var(--well);
+        color: var(--fg);
+        font-family: $mono;
+        font-weight: 500;
+        font-size: 0.875rem;
+        line-height: 1.4;
+        word-break: break-all;
+        // A single click grabs the whole key rather than placing a caret.
+        user-select: all;
+        -webkit-user-select: all;
+      }
+
+      // A bare icon inside the token's right end: no box, no hover
+      // state, the click feedback being the glyph swap alone.
+      button {
+        position: absolute;
+        top: 50%;
+        right: 0.4rem;
+        translate: 0 -50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.3rem;
+        border: none;
+        border-radius: squircle(0.35rem);
+        background: transparent;
+        color: var(--tertiary);
+        cursor: pointer;
+        transition: color $dur-fast ease;
+
+        &.done {
+          color: var(--ok);
+        }
+
+        .copy-icon,
+        .check-icon {
+          width: 1.1rem;
+          height: 1.1rem;
+        }
+      }
+    }
+  }
+
+  &.revoke p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  // Confirm dialog pattern from the catalog: a short question and one
+  // line of consequence above the action row.
+  &.confirm {
+    p {
+      margin: 0 0 0.5rem;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+
+    // The required model-training consent checkbox on downgrades to
+    // non-ZDR plans: a plain checkbox beside its label, not a switch.
+    .training-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin: 1rem 0 0;
+      font-size: 0.8125rem;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        margin-top: 0.15rem;
+        accent-color: charmtone.$blush;
+      }
+    }
+  }
+
+  // Wider dialogs that carry rows and a form rather than a sentence.
+  &.buy {
+    max-width: 30rem;
+  }
+
+  &.confirm.topup-modal {
+    max-width: 34rem;
+  }
+
+  // The plan-cancellation dialog: the action row leads with the
+  // destructive action on the left, unlike every other dialog's
+  // right-held cancel-then-confirm.
+  &.plan-cancel {
+    // Wider than the default dialog: the footer's no-wrap pair ("Keep
+    // <plan name>" and "Switch to pay as you go") needs about 26rem of
+    // content width, and the 28rem dialog leaves only 25 after padding,
+    // so the right-held row used to overflow its left edge.
+    max-width: 32rem;
+
+    footer {
+      justify-content: flex-start;
+      margin-top: 1rem;
+    }
+
+    > .muted {
+      margin: 0;
+      padding-top: 1.5rem;
+      font-size: 0.8125rem;
+    }
+  }
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-pop-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+}

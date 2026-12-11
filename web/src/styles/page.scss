@@ -1,0 +1,1007 @@
+@use "ui/tokens" as *;
+@use "ui/charmtone";
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 0.75rem;
+  z-index: $z-top;
+  padding: 0.4rem 0.7rem;
+  border-radius: $radius-sm;
+  background: var(--well);
+  color: var(--fg);
+  font-weight: 620;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+.home-landing {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem 3rem;
+  padding-inline: max(1.5rem, env(safe-area-inset-left))
+    max(1.5rem, env(safe-area-inset-right));
+  color: var(--fg);
+
+  @include down(phone) {
+    padding-block: 1rem 2.5rem;
+    padding-inline: max(1rem, env(safe-area-inset-left))
+      max(1rem, env(safe-area-inset-right));
+  }
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-block-end: 3rem;
+}
+
+// The one-button theme switcher: the kit's ghost button carrying one set of
+// paths that morph between preferences. The chrome is the library's; only the
+// glyph's box lives here.
+.theme-toggle-glyph {
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.theme-glyph {
+  width: 100%;
+  height: 100%;
+  color: currentColor;
+  pointer-events: none;
+}
+
+// The brand is the lockup artwork, so one asset carries mark and wordmark.
+// Dark is the house theme: light swaps in only under an explicit light theme.
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+
+  .logo {
+    height: 2.25rem;
+    width: auto;
+    flex: none;
+
+    @include down(phone) {
+      height: 1.75rem;
+    }
+  }
+
+  .logo-light {
+    display: none;
+  }
+
+  :root[data-theme="light"] & {
+    .logo-dark {
+      display: none;
+    }
+
+    .logo-light {
+      display: block;
+    }
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-block-end: 1.5rem;
+
+  h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: 2.75rem;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    font-variation-settings: "opsz" 48, "optk" -50;
+
+    @include down(phone) {
+      font-size: 1.85rem;
+      max-width: none;
+    }
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 42rem;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.75rem;
+  margin-block-start: 0.5rem;
+}
+
+.catalog-sticky {
+  position: sticky;
+  top: 0;
+  z-index: $z-bar;
+  margin-inline: -0.5rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+  background: var(--bg);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  flex-wrap: wrap;
+  margin-block-end: 0.65rem;
+}
+
+.toolbar + .toolbar {
+  margin-block-end: 0.5rem;
+}
+
+.actions,
+.toggles {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.toolbar .search-box {
+  flex: 1 1 16rem;
+  min-width: 12rem;
+  max-width: 28rem;
+}
+
+.cap-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 550;
+  cursor: pointer;
+  user-select: none;
+
+  input {
+    appearance: none;
+    display: inline-block;
+    flex: none;
+    font: inherit;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid charmtone.$oyster;
+    border-radius: calc(0.25rem * var(--squircle-scale, 1));
+    background: var(--well);
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color 125ms ease;
+
+    :root[data-theme="light"] & {
+      border-color: transparent;
+    }
+
+    &::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: charmtone.$salt;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.3 10.9 10 16.6 19.9 6.7'/%3E%3C/svg%3E")
+        center / 0.75rem no-repeat;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 320ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:checked {
+      background: charmtone.$charple;
+      border-color: transparent;
+
+      &::after {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+    }
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    display: block;
+  }
+
+  &:has(input:checked) {
+    color: var(--fg);
+  }
+}
+
+.edge-fade {
+  position: fixed;
+  inset-inline: 0;
+  height: 2.5rem;
+  pointer-events: none;
+  z-index: $z-local;
+
+  &.top {
+    top: 0;
+    background: linear-gradient(to bottom, var(--bg), transparent);
+    opacity: 0;
+    transition: opacity 150ms ease;
+
+    &.visible {
+      opacity: 1;
+    }
+  }
+
+  &.bottom {
+    bottom: 0;
+    z-index: $z-bar;
+    background: linear-gradient(to top, var(--bg), transparent);
+  }
+}
+
+#provider-menu .menu {
+  max-height: min(20rem, 55vh);
+  padding-top: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.catalog-scroll {
+  overflow-anchor: none;
+}
+
+.catalog-virtual {
+  display: flex;
+  flex-direction: column;
+}
+
+.catalog-spacer {
+  flex: none;
+  width: 100%;
+  pointer-events: none;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 0.85rem;
+
+  @include down(phone) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.view-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+
+  @include down(phone) {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+}
+
+.model-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  height: 15.5rem;
+  contain: content;
+  margin: 0;
+  padding: 1.05rem 1.15rem;
+  border: 0;
+  background: var(--well);
+  border-radius: $radius-lg;
+  color: inherit;
+  text-align: start;
+  font: inherit;
+  overflow: hidden;
+
+  .model-head,
+  .model-id,
+  .card-specs,
+  .card-reason {
+    flex: none;
+  }
+
+  .model-name {
+    font-size: 1.0625rem;
+  }
+
+  .model-id {
+    font-size: 0.8125rem;
+  }
+
+  @include down(phone) {
+    height: 17.5rem;
+  }
+}
+
+.card-specs {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 0.35rem 1.25rem;
+
+  .spec-label {
+    font-size: 0.75rem;
+  }
+
+  .spec-value {
+    font-size: 0.9375rem;
+  }
+
+  .spec-col.caps .badges {
+    flex-direction: row;
+    gap: 0.45rem;
+  }
+
+  .cost-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .cost-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @include down(phone) {
+    grid-template-columns: 4.25rem minmax(0, 1fr) max-content;
+    gap: 0.3rem 1rem;
+
+    .cost-row {
+      grid-template-columns: auto auto;
+      justify-content: start;
+      gap: 0.5rem;
+    }
+
+    .cost-amount {
+      text-align: left;
+    }
+  }
+}
+
+.card-reason {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding-block-start: 0.6rem;
+  border-top: 1px solid color-mix(in oklab, var(--fg) 8%, transparent);
+  font-size: 0.875rem;
+
+  .spec-label {
+    font-size: 0.75rem;
+  }
+
+  .spec-value.soft {
+    font-size: 0.8125rem;
+  }
+}
+
+.table-shell {
+  border: 1px solid var(--frame);
+  border-radius: calc(0.75rem * var(--squircle-scale, 1));
+  background: var(--bg);
+  overflow: clip;
+}
+
+// The label band is sticky itself instead of a sticky `th`: the body below
+// scrolls sideways, and a scroll container between the header and the page
+// would trap the sticky context inside it.
+.table-shell .table-head {
+  position: sticky;
+  top: var(--sticky-h, 0px);
+  z-index: $z-raised;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.table-shell .table-wrap {
+  border: 0;
+  overflow-anchor: none;
+  overflow-x: auto;
+}
+
+.models-table {
+  width: 100%;
+  min-width: 72rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+
+  col.col-model {
+    width: 20rem;
+  }
+
+  col.col-id {
+    width: auto;
+  }
+
+  col.col-context {
+    width: 6.5rem;
+  }
+
+  col.col-input,
+  col.col-output,
+  col.col-cache,
+  col.col-caps {
+    width: 7rem;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  thead.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  thead th {
+    font-size: inherit;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  tbody tr {
+    transition: background 125ms ease;
+
+    &:hover {
+      background: var(--wash);
+    }
+  }
+
+  tbody td {
+    // A painted rule, not a border: the virtual rows are sized by the
+    // stride, and a 1px border per row drifts the whole list.
+    border-bottom: none;
+    box-shadow: inset 0 -1px 0 var(--frame);
+  }
+
+  .num {
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "ss04" on, "ss05" on;
+  }
+
+  thead th:first-child,
+  td:has(.model-cell) {
+    padding-right: 0.5rem;
+  }
+
+  thead th:nth-child(2),
+  td:has(.id-cell) {
+    padding-left: 0.5rem;
+  }
+
+  .model-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    .mark {
+      width: 2rem;
+      height: 2rem;
+
+      img {
+        width: 1.375rem;
+        height: 1.375rem;
+      }
+    }
+
+    .heading {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      min-height: 2rem;
+
+      .name {
+        font-size: 0.9375rem;
+        font-weight: 620;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .lab {
+        font-size: 0.8125rem;
+        font-weight: 550;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .id-cell {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    gap: 0.25rem;
+
+    code {
+      min-width: 0;
+      color: var(--muted);
+      font-family: $font-mono;
+      font-weight: 500;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 125ms ease;
+    }
+
+    &:hover code {
+      color: var(--fg);
+    }
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .cap {
+    display: inline-flex;
+    align-items: center;
+    cursor: help;
+
+    svg {
+      display: block;
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+  }
+
+  .catalog-spacer-row td {
+    padding: 0;
+    border: 0;
+  }
+
+  @include down(phone) {
+    font-size: 0.8125rem;
+
+    .model-cell {
+      gap: 0.5rem;
+
+      .mark {
+        width: 1.75rem;
+        height: 1.75rem;
+
+        img {
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+      }
+
+      .heading .name {
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+@include hover {
+  .model-card:hover {
+    background: color-mix(in oklab, var(--well) 86%, var(--fg));
+  }
+}
+
+.model-card.is-find-hit,
+.table-row.is-find-hit {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+.find-mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
+  color: inherit;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: $radius-sm;
+  background: transparent;
+  overflow: hidden;
+
+  img {
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+  }
+
+  &:has(img) {
+    background: charmtone.$sash;
+  }
+}
+
+.model-head,
+.ident-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem 0.75rem;
+}
+
+.model-card .id-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+
+  code {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+    font-family: $font-mono;
+    font-size: 0.8125rem;
+  }
+}
+
+.ident-top {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.ident {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.id-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+
+  code {
+    min-width: 0;
+    color: var(--muted);
+    font-family: $font-mono;
+    font-size: 0.8125rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.model-copy {
+  flex: none;
+}
+
+.model-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.model-name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-provider {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-id {
+  margin: 0;
+  min-width: 0;
+  color: var(--muted);
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  code {
+    font: inherit;
+  }
+}
+
+.model-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  flex: 1;
+  align-content: start;
+  font-size: 0.8125rem;
+  min-width: 0;
+}
+
+.spec {
+  display: inline-flex;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.spec-label {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.spec-value {
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &.soft {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.8125rem;
+  }
+}
+
+.model-specs .spec-label {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+.row-specs {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem 2rem;
+  flex-shrink: 0;
+
+  @include down(phone) {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+}
+
+.spec-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cost-row {
+  display: grid;
+  grid-template-columns: 1fr 4.85rem;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+}
+
+.cost-label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cost-amount {
+  font-weight: 550;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.badges,
+.model-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+}
+
+.model-caps {
+  margin-block-start: auto;
+}
+
+.cap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 550;
+  opacity: 0.4;
+
+  svg {
+    display: block;
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  &.on {
+    color: var(--fg);
+    opacity: 1;
+  }
+}
+
+.row-specs .cap-chip .cap-label {
+  display: none;
+}
+
+.detail-panel {
+  margin-block: 0 1rem;
+  padding: 1rem 1.15rem;
+  background: var(--well);
+  border-radius: $radius-lg;
+
+  .detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 0.85rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .model-provider {
+      margin: 0.15rem 0 0;
+    }
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+
+    @include down(phone) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .detail-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.7rem 1rem;
+    align-content: start;
+
+    h3 {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  }
+
+  .detail .value {
+    overflow-wrap: anywhere;
+  }
+}
+
+.catalog-empty {
+  padding-block: 2rem;
+}
+
+.find-overlay {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+  z-index: $z-top;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  max-width: calc(100vw - 1.5rem);
+  background: var(--well);
+  border-radius: $radius-lg;
+
+  .search-box {
+    flex: 1 1 12rem;
+    min-width: 8rem;
+    max-width: 20rem;
+  }
+
+  .find-status {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .find-nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .find-opts {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  @include down(phone) {
+    inset-inline: max(0.75rem, env(safe-area-inset-left))
+      max(0.75rem, env(safe-area-inset-right));
+
+    .search {
+      font-size: 16px;
+    }
+  }
+}
+
+@media (max-width: 320px) {
+  .home-landing {
+    padding-inline: 0.75rem;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
