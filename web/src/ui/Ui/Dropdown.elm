@@ -382,7 +382,9 @@ view config =
             , Attr.id (config.id ++ "-menu")
             ]
             (searchNodes config.search
-                ++ optionNodes filtered config.onSelect query hasAction config.selected
+                ++ [ div [ class "menu-list" ]
+                        (optionNodes filtered config.onSelect query hasAction config.selected)
+                   ]
                 ++ actionNodes config.action
             )
         ]

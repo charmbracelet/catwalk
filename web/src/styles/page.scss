@@ -269,8 +269,9 @@
 #provider-menu .menu {
   max-height: min(20rem, 55vh);
   padding-top: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  // The menu itself doesn't scroll; its `.menu-list` does, so the search
+  // stays put and the scrollbar starts under it.
+  overflow: hidden;
 }
 
 .catalog-scroll {

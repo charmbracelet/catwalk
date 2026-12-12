@@ -150,6 +150,10 @@
   top: calc(100% + 0.25rem);
   left: 0;
   right: auto;
+  // A column so the search and footer stay put and only the option list
+  // scrolls (the scrollbar starts under the search, not over it).
+  display: flex;
+  flex-direction: column;
   min-width: 100%;
   max-width: 30rem;
   // The gutter the options' inset boxes float in.
@@ -167,6 +171,84 @@
   transition:
     opacity $dur-base ease,
     visibility $dur-base ease;
+}
+
+// The scrollable options pane. It takes the space left by the fixed
+// search and footer, so its scrollbar begins right under the search.
+.dropdown .menu-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  // Reaching either end must not chain the scroll to the page behind.
+  overscroll-behavior: contain;
+}
+
+// Keep the search and pinned footer from shrinking when the list scrolls.
+.dropdown .menu > .search,
+.dropdown .menu > .action {
+  flex: none;
+}
+
+// Edge fades that follow the scroll position: a top fade once the list is
+// scrolled off its start, a bottom fade while more options remain below.
+// Driven by the list's own scroll timeline, so it needs no JS and tracks
+// direction for free. Custom properties are registered so they animate.
+@property --menu-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --menu-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .dropdown .menu-list {
+    --menu-fade-top: 0px;
+    --menu-fade-bottom: 0px;
+    --menu-fade: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--menu-fade-top),
+      #000 calc(100% - var(--menu-fade-bottom)),
+      transparent 100%
+    );
+    mask-image: var(--menu-fade);
+    -webkit-mask-image: var(--menu-fade);
+    animation:
+      menu-fade-top linear both,
+      menu-fade-bottom linear both;
+    animation-timeline:
+      scroll(self block),
+      scroll(self block);
+    animation-range:
+      0 1.1rem,
+      calc(100% - 1.1rem) 100%;
+  }
+}
+
+@keyframes menu-fade-top {
+  from {
+    --menu-fade-top: 0px;
+  }
+
+  to {
+    --menu-fade-top: 1.1rem;
+  }
+}
+
+@keyframes menu-fade-bottom {
+  from {
+    --menu-fade-bottom: 1.1rem;
+  }
+
+  to {
+    --menu-fade-bottom: 0px;
+  }
 }
 
 // Small screens: triggers often sit near the viewport's right edge
@@ -255,7 +337,7 @@
   top: 0;
   z-index: $z-local;
   display: flex;
-  padding: 0.25rem;
+  padding: 0.45rem 0.25rem;
   background: charmtone.$charple;
 }
 
