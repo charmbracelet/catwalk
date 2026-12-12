@@ -308,11 +308,12 @@ rowStride layout width =
             rem 3.2
 
         Grid ->
-            if width > 0 && width < 768 then
-                rem (17.5 + 0.85)
-
-            else
-                rem (15.5 + 0.85)
+            {- Card height (20.25rem) plus the grid gap (0.85rem). Cards
+               are uniform so the virtual row stride stays exact, but tall
+               enough that the longest content (four cost rows + a wrapped
+               effort ladder) fits without clipping.
+            -}
+            rem (20.25 + 0.85)
 
 
 visibleSlice : Layout -> { width : Float, height : Float } -> Float -> Int -> Slice

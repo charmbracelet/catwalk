@@ -291,7 +291,10 @@
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  // 22rem minimum keeps cards wide enough that their content (four cost
+  // rows + the effort ladder) fits the uniform 20.25rem card height with
+  // no clipping, while still packing several per row on wide screens.
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
   gap: 0.85rem;
 
   @include down(phone) {
@@ -318,7 +321,10 @@
   flex-direction: column;
   gap: 0.7rem;
   width: 100%;
-  height: 15.5rem;
+  // Uniform height so the virtualized row stride stays exact. Tall
+  // enough for the longest card (four cost rows + a wrapped ladder);
+  // shorter cards breathe in the slack.
+  height: 20.25rem;
   contain: content;
   margin: 0;
   padding: 1.05rem 1.15rem;
@@ -343,10 +349,6 @@
 
   .model-id {
     font-size: 0.8125rem;
-  }
-
-  @include down(phone) {
-    height: 17.5rem;
   }
 }
 
@@ -376,8 +378,9 @@
   }
 
   .cost-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    // Let a long label ("Cache Write") wrap onto a second line rather
+    // than truncate with an ellipsis; the card is tall enough for it.
+    white-space: normal;
   }
 
   @include down(phone) {
