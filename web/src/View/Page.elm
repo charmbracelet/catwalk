@@ -5,7 +5,7 @@ import Data.Model as Model
 import Data.Provider as Provider exposing (Provider)
 import Dict exposing (Dict)
 import Format
-import Html exposing (Html, a, article, code, div, h1, header, img, input, label, main_, p, span, text)
+import Html exposing (Html, a, article, code, div, h1, header, img, input, label, main_, nav, p, span, text)
 import Html.Attributes as Attr exposing (attribute, class, classList, href, id)
 import Html.Events
 import Html.Keyed
@@ -36,9 +36,9 @@ type alias Config msg =
     , vision : Bool
     , audio : Bool
     , reasoning : Bool
-    , sortTabs : Ui.Tabs.Model Logic.Sort
+    , sort : Logic.Sort
     , layoutTabs : Ui.Tabs.Model Logic.Layout
-    , themeTabs : Ui.Tabs.Model Logic.Theme
+    , themeButton : Logic.Theme
     , copy : Ui.CopyButton.Model
     , catalog : Catalog.Remote
     , bannerDismissed : Bool
@@ -62,9 +62,9 @@ type alias Config msg =
     , onToggleVision : msg
     , onToggleAudio : msg
     , onToggleReasoning : msg
-    , onSortTabs : Ui.Tabs.Msg Logic.Sort -> msg
+    , onSortColumn : Logic.SortColumn -> msg
     , onLayoutTabs : Ui.Tabs.Msg Logic.Layout -> msg
-    , onThemeTabs : Ui.Tabs.Msg Logic.Theme -> msg
+    , onThemeButton : Logic.Theme -> msg
     , onCopy : Ui.CopyButton.Msg -> msg
     , onDismissBanner : msg
     , onFindQuery : String -> msg
@@ -127,9 +127,26 @@ siteHeader config =
             [ img [ class "logo logo-dark", Attr.src "/logo_dark.svg", Attr.alt "Catwalk" ] []
             , img [ class "logo logo-light", Attr.src "/logo_light.svg", Attr.alt "Catwalk" ] []
             ]
-        , Html.map config.onThemeTabs
-            (ThemeToggle.view identity config.themeTabs.active)
+        , div [ class "header-right" ]
+            [ nav [ class "header-links", attribute "aria-label" "Project links" ]
+                [ externalLink "Crush" "https://github.com/charmbracelet/crush"
+                , externalLink "Hyper" "https://github.com/charmbracelet/hyper"
+                , externalLink "GitHub" "https://github.com/charmbracelet/catwalk"
+                ]
+            , ThemeToggle.view config.onThemeButton config.themeButton
+            ]
         ]
+
+
+externalLink : String -> String -> Html msg
+externalLink name url =
+    a
+        [ class "external-link"
+        , href url
+        , attribute "target" "_blank"
+        , attribute "rel" "noopener noreferrer"
+        ]
+        [ text name ]
 
 
 hero : Config msg -> Html msg
@@ -146,67 +163,73 @@ hero config =
     div [ class "hero" ]
         [ h1 [] [ text "Crush-compatible models" ]
         , p [ class "lede" ]
-            [ text "Pricing, context, reasoning, vision, and audio from every provider Catwalk knows." ]
+            [ text "Catwalk is the model catalog behind "
+            , heroLink "Crush" "https://github.com/charmbracelet/crush"
+            , text " and "
+            , heroLink "Hyper Inference" "https://github.com/charmbracelet/hyper"
+            , text ", built by "
+            , heroLink "Charm" "https://github.com/charmbracelet"
+            , text ". Explore all available models below, "
+            , text "or check its "
+            , heroLink "source on GitHub" "https://github.com/charmbracelet/catwalk"
+            , text "."
+            ]
         , div [ class "stats" ]
             [ Ui.Stat.view { value = Format.count stats.providers, caption = Just "providers", attributes = [] }
             , Ui.Stat.view { value = Format.count stats.models, caption = Just "models", attributes = [] }
-            , Ui.Stat.view { value = Format.count stats.vision, caption = Just "vision", attributes = [] }
-            , Ui.Stat.view { value = Format.count stats.reasoning, caption = Just "reasoning", attributes = [] }
-            , Ui.Stat.view { value = Format.count stats.audio, caption = Just "audio", attributes = [] }
             ]
         ]
 
 
+heroLink : String -> String -> Html msg
+heroLink name url =
+    a
+        [ class "hero-link"
+        , href url
+        , attribute "target" "_blank"
+        , attribute "rel" "noopener noreferrer"
+        ]
+        [ text name
+        , Html.map never externalLinkGlyph
+        ]
+
+
+externalLinkGlyph : Html Never
+externalLinkGlyph =
+    Html.span [ class "hero-link-icon", attribute "aria-hidden" "true" ]
+        [ Ui.Icon.view Ui.Icon.ExternalLink ]
+
+
 toolbars : Config msg -> Html msg
 toolbars config =
-    div []
-        [ div [ class "toolbar" ]
-            [ Ui.SearchBox.view
-                { id = "catalog-search"
-                , value = config.query
-                , placeholder = "Search models"
-                , onInput = config.onQuery
-                , onClear = config.onClearQuery
-                , size = Ui.SearchBox.Compact
-                , attributes = []
-                }
-            , div [ class "view-controls" ]
-                [ Html.map config.onLayoutTabs
-                    (Ui.Tabs.view
-                        { choices =
-                            [ { label = "List", icon = Just (Ui.Icon.view Ui.Icon.List), value = Logic.List }
-                            , { label = "Grid", icon = Just (Ui.Icon.view Ui.Icon.Table), value = Logic.Grid }
-                            ]
-                        , size = Ui.Tabs.Compact
-                        , attributes = []
-                        }
-                        config.layoutTabs
-                    )
-                , providerMenu config
-                ]
-            ]
-        , div [ class "toolbar" ]
-            [ div [ class "actions" ]
-                [ Html.map config.onSortTabs
-                    (Ui.Tabs.view
-                        { choices =
-                            [ { label = "Default", icon = Nothing, value = Logic.Default }
-                            , { label = "Name", icon = Nothing, value = Logic.Name }
-                            , { label = "Price", icon = Nothing, value = Logic.Price }
-                            , { label = "Context", icon = Nothing, value = Logic.Context }
-                            , { label = "Provider", icon = Nothing, value = Logic.Provider }
-                            ]
-                        , size = Ui.Tabs.Compact
-                        , attributes = []
-                        }
-                        config.sortTabs
-                    )
-                ]
-            , div [ class "toggles" ]
+    div [ class "toolbar" ]
+        [ Ui.SearchBox.view
+            { id = "catalog-search"
+            , value = config.query
+            , placeholder = "Search models"
+            , onInput = config.onQuery
+            , onClear = config.onClearQuery
+            , size = Ui.SearchBox.Compact
+            , attributes = []
+            }
+        , div [ class "view-controls" ]
+            [ div [ class "toggles" ]
                 [ capCheck "vision" "Vision" config.vision (Ui.Icon.view Ui.Icon.Vision) config.onToggleVision
                 , capCheck "audio" "Audio" config.audio audioIcon config.onToggleAudio
                 , capCheck "reasoning" "Reasoning" config.reasoning (Ui.Icon.view Ui.Icon.Reasoning) config.onToggleReasoning
                 ]
+            , Html.map config.onLayoutTabs
+                (Ui.Tabs.view
+                    { choices =
+                        [ { label = "List", icon = Just (Ui.Icon.view Ui.Icon.List), value = Logic.List }
+                        , { label = "Grid", icon = Just (Ui.Icon.view Ui.Icon.Table), value = Logic.Grid }
+                        ]
+                    , size = Ui.Tabs.Compact
+                    , attributes = []
+                    }
+                    config.layoutTabs
+                )
+            , providerMenu config
             ]
         ]
 
@@ -333,27 +356,15 @@ virtualList config entries =
 
         Logic.List ->
             div [ class "table-shell" ]
-                [ div
-                    [ class "table-head"
-                    , id "models-head"
-                    , attribute "aria-hidden" "true"
-                    ]
-                    [ Html.table [ class "models-table" ]
-                        [ listColumns
-                        , Html.thead [] [ listHeaderRow ]
-                        ]
-                    ]
-                , div [ class "table-wrap", id "models-scroll" ]
-                    [ Html.table [ class "models-table" ]
-                        [ listColumns
-                        , Html.thead [ class "sr-only" ] [ listHeaderRow ]
-                        , Html.Keyed.node "tbody"
-                            []
-                            ([ ( "spacer-top", spacerRow slice.top ) ]
-                                ++ List.map (\entry -> ( entry.key, listRow config hitKey entry )) shown
-                                ++ [ ( "spacer-bottom", spacerRow slice.bottom ) ]
-                            )
-                        ]
+                [ Html.table [ class "models-table", id "models-scroll" ]
+                    [ listColumns
+                    , Html.thead [] [ sortHeaderRow config ]
+                    , Html.Keyed.node "tbody"
+                        []
+                        ([ ( "spacer-top", spacerRow slice.top ) ]
+                            ++ List.map (\entry -> ( entry.key, listRow config hitKey entry )) shown
+                            ++ [ ( "spacer-bottom", spacerRow slice.bottom ) ]
+                        )
                     ]
                 ]
 
@@ -371,16 +382,80 @@ listColumns =
         ]
 
 
-listHeaderRow : Html msg
-listHeaderRow =
+{-| The table's header row. Sortable columns are buttons that cycle
+ascending, descending, then back to the crafted order; the rest are
+plain labels.
+-}
+sortHeaderRow : Config msg -> Html msg
+sortHeaderRow config =
     Html.tr []
-        [ Html.th [] [ text "Model" ]
-        , Html.th [] [ text "Model ID" ]
-        , Html.th [ class "num" ] [ text "Context" ]
-        , Html.th [ class "num" ] [ text "Input" ]
-        , Html.th [ class "num" ] [ text "Output" ]
-        , Html.th [ class "num" ] [ text "Cache Hit" ]
-        , Html.th [] [ text "Capabilities" ]
+        [ sortable config Logic.Name [] "Model"
+        , plainHeader [] "Model ID"
+        , sortable config Logic.Context [ class "num" ] "Context"
+        , sortable config Logic.Input [ class "num" ] "Input"
+        , sortable config Logic.Output [ class "num" ] "Output"
+        , sortable config Logic.CacheHit [ class "num" ] "Cache Hit"
+        , plainHeader [] "Capabilities"
+        ]
+
+
+plainHeader : List (Html.Attribute msg) -> String -> Html msg
+plainHeader attrs label =
+    Html.th attrs [ text label ]
+
+
+sortable : Config msg -> Logic.SortColumn -> List (Html.Attribute msg) -> String -> Html msg
+sortable config column attrs label =
+    let
+        direction =
+            case config.sort of
+                Logic.Sorted active dir ->
+                    if active == column then
+                        Just dir
+
+                    else
+                        Nothing
+
+                Logic.Unsorted ->
+                    Nothing
+
+        ariaSort =
+            case direction of
+                Just Logic.Asc ->
+                    "ascending"
+
+                Just Logic.Desc ->
+                    "descending"
+
+                Nothing ->
+                    "none"
+    in
+    Html.th
+        (classList
+            [ ( "th-sort", True )
+            , ( "is-sorted", direction /= Nothing )
+            , ( "is-asc", direction == Just Logic.Asc )
+            , ( "is-desc", direction == Just Logic.Desc )
+            ]
+            :: attribute "aria-sort" ariaSort
+            :: attrs
+        )
+        [ Html.button
+            [ class "sort-button"
+            , Attr.type_ "button"
+            , Html.Events.onClick (config.onSortColumn column)
+            , attribute "aria-label" ("Sort by " ++ label)
+            ]
+            [ span [ class "sort-label" ] [ text label ]
+            , span
+                [ classList
+                    [ ( "sort-icon", True )
+                    , ( "idle", direction == Nothing )
+                    ]
+                , attribute "aria-hidden" "true"
+                ]
+                [ Ui.Icon.view Ui.Icon.Chevron ]
+            ]
         ]
 
 
@@ -388,7 +463,7 @@ spacerRow : Float -> Html msg
 spacerRow height =
     Html.tr [ class "catalog-spacer-row", attribute "aria-hidden" "true" ]
         [ Html.td
-            [ Attr.colspan 7
+            [ Attr.colspan 8
             , Attr.style "height" (String.fromFloat height ++ "px")
             , Attr.style "padding" "0"
             , Attr.style "border" "0"
@@ -705,28 +780,241 @@ listRow config hitKey entry =
         , Html.td [ class "num" ] (hl config (Format.price model.pricing.input ++ "/M"))
         , Html.td [ class "num" ] (hl config (Format.price model.pricing.output ++ "/M"))
         , Html.td [ class "num" ] (hl config (maybePrice model.pricing.cacheHit))
-        , Html.td [ class "caps-cell" ]
-            [ div [ class "badges" ]
-                (List.filterMap identity
-                    [ if Model.canReason model then
-                        Just (capBadge "Reasoning" (Ui.Icon.view Ui.Icon.Reasoning))
+        , Html.td [ class "caps-cell" ] [ capsCell model ]
+        ]
 
-                      else
-                        Nothing
-                    , if model.capabilities.vision then
-                        Just (capBadge "Vision" (Ui.Icon.view Ui.Icon.Vision))
 
-                      else
-                        Nothing
-                    , if model.capabilities.audio then
-                        Just (capBadge "Audio" audioIcon)
+{-| How a model reasons, resolved for the capability card. Mode wins
+over levels: a model that is always on and also names levels reads as
+untoggleable first, because that is the fact that changes how you call
+it.
+-}
+type ReasonMode
+    = NoReasoning
+    | AlwaysOn
+    | ToggleOnly
+    | Levels
 
-                      else
-                        Nothing
-                    ]
+
+reasonMode : Model.Model -> ReasonMode
+reasonMode model =
+    if model.reasoning.thinking == Model.Always then
+        AlwaysOn
+
+    else if not (List.isEmpty model.reasoning.effortLevels) then
+        Levels
+
+    else if Model.canReason model then
+        ToggleOnly
+
+    else
+        NoReasoning
+
+
+capsCell : Model.Model -> Html msg
+capsCell model =
+    let
+        mode =
+            reasonMode model
+
+        glyphs =
+            List.filterMap identity
+                [ if model.capabilities.vision then
+                    Just (capGlyph "Vision" (Ui.Icon.view Ui.Icon.Vision))
+
+                  else
+                    Nothing
+                , if model.capabilities.audio then
+                    Just (capGlyph "Audio" audioIcon)
+
+                  else
+                    Nothing
+                , if mode /= NoReasoning then
+                    Just (capGlyph "Thinking" (Ui.Icon.view Ui.Icon.Reasoning))
+
+                  else
+                    Nothing
+                ]
+    in
+    if List.isEmpty glyphs then
+        span [ class "none-mark", attribute "aria-label" "No capabilities" ]
+            [ text "—" ]
+
+    else
+        span
+            [ class "cap-group"
+            , Attr.tabindex 0
+            , attribute "role" "img"
+            , attribute "aria-label" (capSummary mode model)
+            ]
+            (glyphs ++ [ capTip mode model ])
+
+
+{-| One glyph in the strip. The name is the accessible label; the visual
+detail lives in the hover card.
+-}
+capGlyph : String -> Html Never -> Html msg
+capGlyph name icon =
+    span [ class "cap-ic", attribute "aria-hidden" "true" ]
+        [ Html.map never icon ]
+
+
+{-| The hover card. Every capability shows in its group, supported ones
+lit and the rest dimmed, so the card reads as the model's full profile.
+Reasoning carries the extra detail Catwalk knows: its mode and, when the
+model names them, its effort levels.
+-}
+capTip : ReasonMode -> Model.Model -> Html msg
+capTip mode model =
+    div [ class "cap-tip", attribute "aria-hidden" "true" ]
+        [ span [ class "cap-tip-title" ] [ text "Capabilities" ]
+        , capSection "Input"
+            [ capRow model.capabilities.vision "Vision" (Ui.Icon.view Ui.Icon.Vision) Nothing
+            , capRow model.capabilities.audio "Audio" audioIcon Nothing
+            ]
+        , capSection "Features"
+            [ capRow
+                (mode /= NoReasoning)
+                "Reasoning"
+                (Ui.Icon.view Ui.Icon.Reasoning)
+                (if mode == NoReasoning then
+                    Nothing
+
+                 else
+                    Just (reasonDetail mode model)
                 )
             ]
         ]
+
+
+capSection : String -> List (Html msg) -> Html msg
+capSection label rows =
+    div [ class "cap-tip-sec" ]
+        (span [ class "cap-tip-sec-label" ] [ text label ]
+            :: rows
+        )
+
+
+capRow : Bool -> String -> Html Never -> Maybe (Html msg) -> Html msg
+capRow supported label icon detail =
+    div
+        [ classList
+            [ ( "cap-row", True )
+            , ( "off", not supported )
+            ]
+        ]
+        [ span [ class "cap-row-ic" ] [ Html.map never icon ]
+        , div [ class "cap-row-body" ]
+            ([ span [ class "cap-row-name" ] [ text label ] ]
+                ++ Maybe.withDefault [] (Maybe.map List.singleton detail)
+            )
+        ]
+
+
+{-| The reasoning detail inside the card: the mode, a one-line
+explanation when there is one, and the effort ladder as an inline list
+with the default emphasized.
+-}
+reasonDetail : ReasonMode -> Model.Model -> Html msg
+reasonDetail mode model =
+    let
+        levels =
+            model.reasoning.effortLevels
+    in
+    div [ class "cap-reason" ]
+        ([ span [ class "cap-reason-head" ] [ text (modeTitle mode) ] ]
+            ++ Maybe.withDefault []
+                (Maybe.map
+                    (\line -> [ span [ class "cap-reason-line" ] [ text line ] ])
+                    (modeLine mode)
+                )
+            ++ (if List.isEmpty levels then
+                    []
+
+                else
+                    [ div [ class "cap-reason-levels" ]
+                        (List.map
+                            (levelChip model.reasoning.defaultEffortLevel)
+                            levels
+                        )
+                    ]
+               )
+        )
+
+
+{-| The accessible summary of a model's capabilities, read in place of
+the icon strip.
+-}
+capSummary : ReasonMode -> Model.Model -> String
+capSummary mode model =
+    [ if model.capabilities.vision then
+        Just "vision"
+
+      else
+        Nothing
+    , if model.capabilities.audio then
+        Just "audio"
+
+      else
+        Nothing
+    , if mode == NoReasoning then
+        Nothing
+
+      else
+        Just ("reasoning, " ++ String.toLower (modeTitle mode))
+    ]
+        |> List.filterMap identity
+        |> String.join ", "
+        |> (\list ->
+                if String.isEmpty list then
+                    "No capabilities"
+
+                else
+                    "Capabilities: " ++ list
+           )
+
+
+modeTitle : ReasonMode -> String
+modeTitle mode =
+    case mode of
+        AlwaysOn ->
+            "Always on"
+
+        ToggleOnly ->
+            "Toggleable"
+
+        Levels ->
+            "Effort levels"
+
+        NoReasoning ->
+            "No reasoning"
+
+
+modeLine : ReasonMode -> Maybe String
+modeLine mode =
+    case mode of
+        AlwaysOn ->
+            Just "Reasoning runs on every request and cannot be turned off."
+
+        ToggleOnly ->
+            Just "Reasoning can be turned on or off per request."
+
+        _ ->
+            Nothing
+
+
+{-| One effort level in the inline ladder. The default is emphasized;
+the separators between levels are drawn in CSS.
+-}
+levelChip : Maybe String -> Model.EffortLevel -> Html msg
+levelChip default level =
+    span
+        [ classList
+            [ ( "lvl", True )
+            , ( "is-default", Just level.value == default )
+            ]
+        ]
+        [ text level.display ]
 
 
 capBadge : String -> Html Never -> Html msg
@@ -832,7 +1120,7 @@ visible config =
                     , audio = config.audio
                     , reasoning = config.reasoning
                     }
-                |> Logic.sortEntries config.sortTabs.active
+                |> Logic.sortEntries config.sort
 
         Catalog.Failed _ ->
             []

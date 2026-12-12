@@ -50,9 +50,9 @@ type alias Model =
     , vision : Bool
     , audio : Bool
     , reasoning : Bool
-    , sortTabs : Ui.Tabs.Model Logic.Sort
+    , sort : Logic.Sort
     , layoutTabs : Ui.Tabs.Model Logic.Layout
-    , themeTabs : Ui.Tabs.Model Logic.Theme
+    , themeButton : Logic.Theme
     , copy : Ui.CopyButton.Model
     , bannerDismissed : Bool
     , findOpen : Bool
@@ -81,9 +81,9 @@ type Msg
     | ToggleVision
     | ToggleAudio
     | ToggleReasoning
-    | SortTabsMsg (Ui.Tabs.Msg Logic.Sort)
+    | SortByColumn Logic.SortColumn
     | LayoutTabsMsg (Ui.Tabs.Msg Logic.Layout)
-    | ThemeTabsMsg (Ui.Tabs.Msg Logic.Theme)
+    | ThemeSelected Logic.Theme
     | CopyMsg Ui.CopyButton.Msg
     | DismissBanner
     | IncomingFind String
@@ -126,9 +126,9 @@ init flags =
             , vision = False
             , audio = False
             , reasoning = False
-            , sortTabs = Ui.Tabs.init "sort-tabs" 0 Logic.Default
+            , sort = Logic.Unsorted
             , layoutTabs = Ui.Tabs.init "layout-tabs" 0 Logic.List
-            , themeTabs = Ui.Tabs.init "theme-tabs" (Logic.themeIndex theme) theme
+            , themeButton = theme
             , copy = Ui.CopyButton.init
             , bannerDismissed = False
             , findOpen = False
@@ -193,12 +193,8 @@ update msg model =
         ToggleReasoning ->
             ( { model | reasoning = not model.reasoning }, Cmd.none )
 
-        SortTabsMsg sub ->
-            let
-                ( tabs, cmd ) =
-                    Ui.Tabs.update sub model.sortTabs
-            in
-            ( { model | sortTabs = tabs }, Cmd.map SortTabsMsg cmd )
+        SortByColumn column ->
+            ( { model | sort = Logic.nextSort column model.sort }, Cmd.none )
 
         LayoutTabsMsg sub ->
             let
@@ -207,20 +203,9 @@ update msg model =
             in
             ( { model | layoutTabs = tabs }, Cmd.map LayoutTabsMsg cmd )
 
-        ThemeTabsMsg sub ->
-            let
-                ( tabs, cmd ) =
-                    Ui.Tabs.update sub model.themeTabs
-
-                save =
-                    if tabs.active /= model.themeTabs.active then
-                        Ports.saveTheme (Logic.themeToString tabs.active)
-
-                    else
-                        Cmd.none
-            in
-            ( { model | themeTabs = tabs }
-            , Cmd.batch [ Cmd.map ThemeTabsMsg cmd, save ]
+        ThemeSelected theme ->
+            ( { model | themeButton = theme }
+            , Ports.saveTheme (Logic.themeToString theme)
             )
 
         CopyMsg sub ->
@@ -294,9 +279,7 @@ update msg model =
 subscriptions : Model -> Sub Msg
 subscriptions model =
     Sub.batch
-        [ Sub.map SortTabsMsg (Ui.Tabs.subscriptions True model.sortTabs)
-        , Sub.map LayoutTabsMsg (Ui.Tabs.subscriptions True model.layoutTabs)
-        , Sub.map ThemeTabsMsg (Ui.Tabs.subscriptions True model.themeTabs)
+        [ Sub.map LayoutTabsMsg (Ui.Tabs.subscriptions True model.layoutTabs)
         , Ui.Dropdown.subscriptions "provider-menu" model.providerOpen CloseProviderMenu
         , Ports.incomingFind IncomingFind
         , Ports.incomingScroll GotScroll
@@ -439,7 +422,7 @@ visibleEntries model =
                     , audio = model.audio
                     , reasoning = model.reasoning
                     }
-                |> Logic.sortEntries model.sortTabs.active
+                |> Logic.sortEntries model.sort
 
         Catalog.Failed _ ->
             []
@@ -457,9 +440,9 @@ view model =
         , vision = model.vision
         , audio = model.audio
         , reasoning = model.reasoning
-        , sortTabs = model.sortTabs
+        , sort = model.sort
         , layoutTabs = model.layoutTabs
-        , themeTabs = model.themeTabs
+        , themeButton = model.themeButton
         , copy = model.copy
         , catalog = model.catalog
         , bannerDismissed = model.bannerDismissed
@@ -483,9 +466,9 @@ view model =
         , onToggleVision = ToggleVision
         , onToggleAudio = ToggleAudio
         , onToggleReasoning = ToggleReasoning
-        , onSortTabs = SortTabsMsg
+        , onSortColumn = SortByColumn
         , onLayoutTabs = LayoutTabsMsg
-        , onThemeTabs = ThemeTabsMsg
+        , onThemeButton = ThemeSelected
         , onCopy = CopyMsg
         , onDismissBanner = DismissBanner
         , onFindQuery = FindQueryChanged

@@ -67,6 +67,11 @@ html {
   // separate tokens so either can be retuned alone.
   --ring: #{charmtone.$charple};
   --primary: #{charmtone.$charple};
+  // The active-sort accent. Kept off --primary so a sorted column reads
+  // as its own signal, not the same purple that marks the selected view
+  // tab and links. A teal that complements the charple brand: bright on
+  // the dark stripe, deepened for contrast on the light one.
+  --sort: #{charmtone.$zinc};
   // Text links. Charple is too dark to read as text on char (2.3:1), and
   // no purple swatch reaches 4.5:1 there, so the dark link is hazy lifted
   // toward salt (4.8:1). Light keeps charple, which reads on salt (4.6:1).
@@ -104,6 +109,7 @@ html {
   --warn: #{color.adjust(charmtone.$tang, $lightness: -18%)};
   --danger: #{charmtone.$cherry};
   --primary: #{charmtone.$charple};
+  --sort: #{charmtone.$damson};
   --link: #{charmtone.$charple};
 }
 

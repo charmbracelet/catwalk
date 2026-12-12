@@ -45,6 +45,66 @@
   margin-block-end: 3rem;
 }
 
+// Project links riding the topbar, next to the theme switcher.
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.external-link {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 125ms ease;
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+// Inline links inside the hero paragraph: quiet but obviously tappable.
+.hero-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentcolor 35%, transparent);
+  text-underline-offset: 0.18em;
+  transition:
+    color 125ms ease,
+    text-decoration-color 125ms ease;
+
+  &:hover {
+    color: var(--primary);
+    text-decoration-color: color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+
+  .hero-link-icon {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: 0.15em;
+    vertical-align: -0.08em;
+
+    svg {
+      width: 0.72em;
+      height: 0.72em;
+    }
+  }
+}
+
+@include down(phone) {
+  .header-links {
+    display: none;
+  }
+}
+
 // The one-button theme switcher: the kit's ghost button carrying one set of
 // paths that morph between preferences. The chrome is the library's; only the
 // glyph's box lives here.
@@ -100,18 +160,23 @@
 .hero {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.85rem;
+  padding-block: 2rem;
   margin-block-end: 1.5rem;
+  text-align: center;
 
   h1 {
-    margin: 0;
+    margin: 0 auto;
     max-width: 18ch;
     font-size: 2.75rem;
-    font-weight: 650;
+    font-weight: 760;
     line-height: 1.1;
     letter-spacing: -0.04em;
     text-wrap: balance;
-    font-variation-settings: "opsz" 48, "optk" -50;
+    font-variation-settings:
+      "opsz" 48,
+      "optk" -50;
 
     @include down(phone) {
       font-size: 1.85rem;
@@ -120,18 +185,20 @@
   }
 
   .lede {
-    margin: 0;
+    margin: 0 auto;
     max-width: 42rem;
     color: var(--muted);
     font-size: 1.0625rem;
-    line-height: 1.5;
+    line-height: 1.3;
     text-wrap: pretty;
+    text-align: center;
   }
 }
 
 .stats {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1.25rem 1.75rem;
   margin-block-start: 0.5rem;
 }
@@ -154,11 +221,6 @@
   margin-block-end: 0.65rem;
 }
 
-.toolbar + .toolbar {
-  margin-block-end: 0.5rem;
-}
-
-.actions,
 .toggles {
   display: flex;
   align-items: center;
@@ -226,7 +288,9 @@
 
     &:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+      box-shadow:
+        0 0 0 2px var(--bg),
+        0 0 0 4px var(--ring);
     }
   }
 
@@ -311,7 +375,12 @@
 
   @include down(phone) {
     width: 100%;
-    flex-wrap: nowrap;
+
+    // Tabs and provider menu stay on one line; the capability toggles
+    // drop below them.
+    .toggles {
+      flex-basis: 100%;
+    }
   }
 }
 
@@ -418,44 +487,48 @@
 }
 
 .table-shell {
-  border: 1px solid var(--frame);
   border-radius: calc(0.75rem * var(--squircle-scale, 1));
   background: var(--bg);
+  // The frame lives on the shell (left, right, bottom; the header paints
+  // the top). Painted here it is fixed: it never scrolls away with the
+  // virtualized rows or with a wide table's horizontal scroll, so the
+  // side rules stay continuous. `overflow: clip` rounds every corner.
+  box-shadow:
+    inset 1px 0 0 var(--frame),
+    inset -1px 0 0 var(--frame),
+    inset 0 -1px 0 var(--frame);
   overflow: clip;
 }
 
-// The label band is sticky itself instead of a sticky `th`: the body below
-// scrolls sideways, and a scroll container between the header and the page
-// would trap the sticky context inside it.
-.table-shell .table-head {
-  position: sticky;
-  top: var(--sticky-h, 0px);
-  z-index: $z-raised;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--bg);
-}
-
-.table-shell .table-wrap {
-  border: 0;
-  overflow-anchor: none;
-  overflow-x: auto;
+// The header is the table's own <thead>, sticky against the page. The
+// shell's `overflow: clip` rounds the corners without creating a vertical
+// scroll container, so the header sticks at every width. Only when the
+// table is wider than the page (below its min-width) does the shell also
+// scroll sideways; `overflow-y` stays `clip`, so the header keeps pinning.
+@media (max-width: 1240px) {
+  .table-shell {
+    overflow-x: auto;
+  }
 }
 
 .models-table {
   width: 100%;
-  min-width: 72rem;
+  min-width: 74rem;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.9rem;
 
   col.col-model {
-    width: 20rem;
+    width: 18rem;
   }
 
   col.col-id {
-    width: auto;
+    // Absorb the table's leftover width so the columns always fill the
+    // shell. In fixed layout an `auto` column keeps its content width
+    // and strands the slack as a dead gap on the right; 100% makes it
+    // take the remainder instead.
+    width: 100%;
   }
 
   col.col-context {
@@ -464,9 +537,14 @@
 
   col.col-input,
   col.col-output,
-  col.col-cache,
-  col.col-caps {
+  col.col-cache {
     width: 7rem;
+  }
+
+  // The capabilities column holds the icon strip, so it gets a touch
+  // more room than the numeric columns.
+  col.col-caps {
+    width: 8rem;
   }
 
   th,
@@ -477,23 +555,117 @@
     vertical-align: middle;
   }
 
-  thead.sr-only {
+  // A real, sticky header row: the column names live in the table's own
+  // <thead>, so they stay aligned with the body and scroll sideways with
+  // it like any normal table head. The rounded top is drawn in two layers
+  // so it survives being pinned over scrolling rows: a square opaque mask
+  // covers the body's side rule (which would otherwise poke through the
+  // rounded corner as a stub), and a separate rounded inset shadow draws
+  // the frame, since a border on a table section is unreliable.
+  thead {
+    position: sticky;
+    top: var(--sticky-h, 0px);
+    z-index: $z-raised;
+  }
+
+  thead::before {
+    content: "";
     position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    inset: 0;
+    z-index: -1;
+    background: var(--bg);
+  }
+
+  thead::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid var(--frame);
+    border-bottom: 0;
+    border-radius: calc(0.75rem * var(--squircle-scale, 1))
+      calc(0.75rem * var(--squircle-scale, 1)) 0 0;
+    // The squircle scope (`.home-landing *`) can't reach pseudo-elements,
+    // so opt the header frame into the continuous corner directly. Engines
+    // without `corner-shape` ignore it and keep the circular arc, matching
+    // the rest of the kit (which only scales the radius under @supports).
+    corner-shape: squircle;
   }
 
   thead th {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--frame);
     font-size: inherit;
     font-weight: 500;
     text-transform: none;
     letter-spacing: 0;
     color: var(--muted);
+  }
+
+  // Sortable headers: the label becomes a button, the chevron a state
+  // light. It sits faint on every sortable column, then goes solid (in
+  // the primary color) on the sorted one: pointing down for descending,
+  // up for ascending.
+  .sort-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: none;
+    font: inherit;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 125ms ease;
+
+    &:hover {
+      color: var(--fg);
+
+      .sort-icon.idle {
+        opacity: 0.7;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .sort-icon {
+    display: inline-flex;
+    width: 0.8rem;
+    height: 0.8rem;
+    opacity: 0.3;
+    transition: opacity 125ms ease;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  thead th.is-sorted {
+    color: var(--fg);
+
+    .sort-button {
+      color: var(--sort);
+      font-weight: 600;
+    }
+
+    .sort-icon {
+      opacity: 1;
+      color: var(--sort);
+    }
+  }
+
+  thead th.is-asc .sort-icon svg {
+    transform: rotate(180deg);
   }
 
   tbody tr {
@@ -514,7 +686,9 @@
   .num {
     text-align: left;
     font-variant-numeric: tabular-nums;
-    font-feature-settings: "ss04" on, "ss05" on;
+    font-feature-settings:
+      "ss04" on,
+      "ss05" on;
   }
 
   thead th:first-child,
@@ -609,6 +783,172 @@
       width: 1.2rem;
       height: 1.2rem;
     }
+  }
+
+  // The reasoning column: the effort tower for models that name
+  // levels, the switch for toggleable reasoning, the locked switch
+  // for reasoning that is always on, and a quiet dash for models
+  // that cannot reason.
+  .none-mark {
+    color: var(--muted);
+    opacity: 0.55;
+  }
+
+  // The capability strip: bare glyphs for what a model supports, drawn
+  // with the same eye and sparkle the Hyper models page uses. The whole
+  // group is focusable; hovering or focusing it opens the profile card.
+  .cap-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 4px;
+    color: var(--fg);
+    cursor: default;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+  }
+
+  .cap-ic {
+    display: inline-flex;
+
+    svg {
+      display: block;
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+  }
+
+  // The profile card. Supported capabilities are lit; the rest are
+  // listed dimmed, so the card reads as the model's full capability
+  // set rather than only what it has.
+  .cap-tip {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 13.5rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.6rem;
+    background: var(--bg);
+    border: 1px solid var(--frame);
+    box-shadow: 0 14px 36px rgb(0 0 0 / 22%);
+    color: var(--fg);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    text-align: left;
+    pointer-events: none;
+    z-index: $z-menu;
+
+    .cap-tip-title {
+      font-size: 0.65rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+  }
+
+  .cap-tip-sec {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    .cap-tip-sec-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+  }
+
+  .cap-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    .cap-row-ic {
+      display: inline-flex;
+      margin-top: 0.1rem;
+      color: var(--fg);
+
+      svg {
+        display: block;
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    .cap-row-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .cap-row-name {
+      color: var(--fg);
+      font-weight: 550;
+    }
+
+    &.off {
+      .cap-row-ic,
+      .cap-row-name {
+        color: var(--muted);
+        opacity: 0.5;
+      }
+    }
+  }
+
+  .cap-reason {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    .cap-reason-head {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .cap-reason-line {
+      color: var(--muted);
+      font-size: 0.6875rem;
+    }
+
+    .cap-reason-levels {
+      color: var(--muted);
+      font-size: 0.6875rem;
+      line-height: 1.7;
+
+      .lvl {
+        &.is-default {
+          color: var(--fg);
+          font-weight: 650;
+        }
+
+        &:not(:last-child)::after {
+          content: "·";
+          margin-inline: 0.4em;
+          color: var(--tertiary);
+        }
+      }
+    }
+  }
+
+  // A hairline between the card's sections keeps the grouping legible.
+  .cap-tip-sec + .cap-tip-sec {
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cap-group:hover .cap-tip,
+  .cap-group:focus-visible .cap-tip {
+    display: flex;
   }
 
   .catalog-spacer-row td {

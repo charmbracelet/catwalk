@@ -143,10 +143,6 @@ function sendScroll() {
   const stickyHeight = sticky ? sticky.getBoundingClientRect().height : 0;
   const width = catalog ? catalog.clientWidth : window.innerWidth;
   const wrap = document.getElementById("models-scroll");
-  const head = document.getElementById("models-head");
-  if (wrap instanceof HTMLElement && head instanceof HTMLElement) {
-    head.scrollLeft = wrap.scrollLeft;
-  }
   incoming.send({
     y: window.scrollY,
     width,

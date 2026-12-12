@@ -15,7 +15,6 @@ import Logic exposing (Theme(..))
 import Svg
 import Svg.Attributes as S
 import Ui.Button
-import Ui.Tabs
 
 
 values : List Theme
@@ -23,7 +22,7 @@ values =
     [ Light, System, Dark ]
 
 
-view : (Ui.Tabs.Msg Theme -> msg) -> Theme -> Html msg
+view : (Theme -> msg) -> Theme -> Html msg
 view onTheme theme =
     let
         nextIndex =
@@ -46,7 +45,7 @@ view onTheme theme =
         , disabled = False
         , busy = Nothing
         , icon = Just (Html.div [ A.class "theme-toggle-glyph" ] [ glyph state ])
-        , onClick = onTheme (Ui.Tabs.Select nextIndex next)
+        , onClick = onTheme next
         , attributes =
             [ A.class "theme-toggle"
             , A.attribute "data-theme-state" state
