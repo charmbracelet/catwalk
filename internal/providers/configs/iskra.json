@@ -1,0 +1,29 @@
+{
+  "name": "Iskra",
+  "id": "iskra",
+  "api_key": "$ISKRA_API_KEY",
+  "api_endpoint": "https://cloud.iskrabot.ru/api/openai/v1",
+  "type": "completions",
+  "default_large_model_id": "iskra-llm-balanced",
+  "default_small_model_id": "iskra-llm-fast",
+  "models": [
+    {
+      "id": "iskra-llm-fast",
+      "name": "Iskra Fast (MT)",
+      "context_window": 32768,
+      "default_max_tokens": 4096
+    },
+    {
+      "id": "iskra-llm-balanced",
+      "name": "Iskra Balanced (MT)",
+      "context_window": 32768,
+      "default_max_tokens": 4096
+    },
+    {
+      "id": "iskra-llm-powerful",
+      "name": "Iskra Powerful (MT)",
+      "context_window": 32768,
+      "default_max_tokens": 4096
+    }
+  ]
+}
