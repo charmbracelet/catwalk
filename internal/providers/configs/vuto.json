@@ -1,0 +1,20 @@
+{
+  "name": "Vuto",
+  "id": "vuto",
+  "api_key": "$VUTO_API_KEY",
+  "api_endpoint": "https://vuto.ai/v2",
+  "type": "completions",
+  "default_large_model_id": "vuto-2",
+  "default_small_model_id": "vuto-2",
+  "models": [
+    {
+      "id": "vuto-2",
+      "name": "Vuto 2",
+      "pricing": { "input": 1, "output": 4, "cache_hit": 0.03 },
+      "context_window": 524288,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
