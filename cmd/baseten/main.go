@@ -146,7 +146,7 @@ func main() {
 			case "zai-org/GLM-5.2":
 				reasoningLevels = []string{"none", "high", "max"}
 				defaultReasoning = "max"
-			case "zai-org/GLM-5.3", "zai-org/GLM-5.3-Flash":
+			case "zai-org/GLM-5.3", "zai-org/GLM-5.3-Flash", "zai-org/GLM-5.4":
 				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoning = "high"
 			case "moonshotai/Kimi-K2.7-Code":
