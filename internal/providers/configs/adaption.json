@@ -1,0 +1,108 @@
+{
+  "name": "Adaption",
+  "id": "adaption",
+  "api_key": "$ADAPTION_API_KEY",
+  "api_endpoint": "https://api.prod.adaptionlabs.ai/api/v1",
+  "type": "completions",
+  "default_large_model_id": "glm-5.2",
+  "default_small_model_id": "glm-5.3-flash",
+  "models": [
+    {
+      "id": "glm-5.2",
+      "name": "GLM 5.2",
+      "pricing": { "input": 1.4, "output": 4.4, "cache_hit": 0.26 },
+      "context_window": 786432,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "pricing": { "input": 0.15, "output": 0.5, "cache_hit": 0.03 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "pricing": { "input": 0.04444, "output": 0.13332, "cache_hit": 0.001414 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen3.5-397b",
+      "name": "Qwen 3.5 397B",
+      "pricing": { "input": 0.55, "output": 3.5, "cache_hit": 0.225 },
+      "context_window": 131072,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen 3.8 27B",
+      "pricing": { "input": 0.039, "output": 1.25, "cache_hit": 0.0039 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "xhigh"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gemma-4-31b-it",
+      "name": "Gemma 4 31B IT",
+      "pricing": { "input": 0.09, "output": 0.34, "cache_hit": 0.05 },
+      "context_window": 256000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gemma-4-26b-a4b-it",
+      "name": "Gemma 4 26B A4B IT",
+      "pricing": { "input": 0.0765, "output": 0.255, "cache_hit": 0.0425 },
+      "context_window": 256000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
