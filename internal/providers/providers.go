@@ -127,6 +127,9 @@ var veniceConfig []byte
 //go:embed configs/vertexai.json
 var vertexAIConfig []byte
 
+//go:embed configs/wowrouter.json
+var wowRouterConfig []byte
+
 //go:embed configs/xai.json
 var xAIConfig []byte
 
@@ -187,6 +190,7 @@ var providerRegistry = []ProviderFunc{
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
+	wowRouterProvider,
 	zhipuProvider,
 	zhipuCodingProvider,
 }
@@ -369,6 +373,10 @@ func veniceProvider() catwalk.Provider {
 
 func vertexAIProvider() catwalk.Provider {
 	return loadProviderFromConfig(vertexAIConfig)
+}
+
+func wowRouterProvider() catwalk.Provider {
+	return loadProviderFromConfig(wowRouterConfig)
 }
 
 func xAIProvider() catwalk.Provider {
