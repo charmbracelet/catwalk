@@ -31,6 +31,9 @@ var atlasCloudConfig []byte
 //go:embed configs/baseten.json
 var basetenConfig []byte
 
+//go:embed configs/aicredits.json
+var aiCreditsConfig []byte
+
 //go:embed configs/avian.json
 var avianConfig []byte
 
@@ -156,6 +159,7 @@ var providerRegistry = []ProviderFunc{
 	syntheticProvider,
 
 	// The remaining will be in alphabetical order.
+	aiCreditsProvider,
 	aiHubMixProvider,
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
@@ -241,6 +245,10 @@ func atlasCloudProvider() catwalk.Provider {
 
 func basetenProvider() catwalk.Provider {
 	return loadProviderFromConfig(basetenConfig)
+}
+
+func aiCreditsProvider() catwalk.Provider {
+	return loadProviderFromConfig(aiCreditsConfig)
 }
 
 func avianProvider() catwalk.Provider {

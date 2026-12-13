@@ -65,6 +65,7 @@ const (
 	InferenceProviderIoNet            InferenceProvider = "ionet"
 	InferenceProviderQiniuCloud       InferenceProvider = "qiniucloud"
 	InferenceProviderAvian            InferenceProvider = "avian"
+	InferenceProviderAICredits        InferenceProvider = "aicredits"
 	InferenceProviderNebius           InferenceProvider = "nebius"
 	InferenceProviderNeuralwatt       InferenceProvider = "neuralwatt"
 	InferenceProviderOpenCodeZen      InferenceProvider = "opencode-zen"
@@ -245,6 +246,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderIoNet,
 		InferenceProviderQiniuCloud,
 		InferenceProviderAvian,
+		InferenceProviderAICredits,
 		InferenceProviderNebius,
 		InferenceProviderNeuralwatt,
 		InferenceProviderOpenCodeZen,
