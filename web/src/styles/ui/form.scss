@@ -95,6 +95,15 @@ textarea:focus-visible {
 
 // The mono device-code field (XXXX-XXXX inputs).
 
+// Plain checkboxes give a small press instead of the switch's slide.
+input[type="checkbox"]:not(.switch) {
+  transition: transform 160ms ease;
+}
+
+input[type="checkbox"]:not(.switch):active {
+  transform: scale(1.06);
+}
+
 // The on/off switch: a checkbox restyled as a sliding thumb in a
 // recessed track, charple when on.
 input.switch {
