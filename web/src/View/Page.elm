@@ -286,7 +286,7 @@ providerMenu config =
         , action = Nothing
         , compact = True
         , triggerIcon = Nothing
-        , attributes = []
+        , attributes = [ class "align-right" ]
         }
 
 
