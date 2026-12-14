@@ -387,7 +387,7 @@
     },
     {
       "id": "deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash 1017",
+      "name": "DeepSeek V4.1 Flash 1214",
       "pricing": { "input": 0.12, "output": 0.48 },
       "context_window": 1000000,
       "default_max_tokens": 384000,
@@ -476,24 +476,6 @@
       "type": "responses",
       "name": "GPT-5 Codex",
       "pricing": { "input": 1.07, "output": 8.5, "cache_hit": 0.11 },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "gpt-5-nano",
-      "type": "responses",
-      "name": "GPT-5 Nano",
-      "pricing": { "input": 0.05, "output": 0.4, "cache_hit": 0.01 },
       "context_window": 400000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -952,6 +934,29 @@
         "output": 10,
         "cache_create": 2.5,
         "cache_hit": 0.1
+      },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "type": "responses",
+      "name": "GPT-6.3 Astra",
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cache_create": 10,
+        "cache_hit": 0.4
       },
       "context_window": 1050000,
       "default_max_tokens": 128000,
@@ -1525,6 +1530,24 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "gemini-3.8-flash-lite-tts",
+      "name": "gemini-3.8-flash-lite-tts",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-3.8-flash-tts",
+      "name": "gemini-3.8-flash-tts",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gemini-decision-1",
       "name": "gemini-decision-1",
       "pricing": { "input": 0, "output": 0 },
@@ -1572,6 +1595,15 @@
     {
       "id": "gemini-omni-1.2-flash",
       "name": "gemini-omni-1.2-flash",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemini-transcribe-1",
+      "name": "gemini-transcribe-1",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 20000,
@@ -1669,6 +1701,16 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "grok-voice-tts-1.0",
+      "type": "responses",
+      "name": "grok-voice-tts-1.0",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "jev-1.13",
       "name": "jev-1.13",
       "pricing": { "input": 0, "output": 0 },
@@ -1680,6 +1722,15 @@
     {
       "id": "jev-1.14",
       "name": "jev-1.14",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "kokoro-82m",
+      "name": "kokoro-82m",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 20000,
@@ -1723,6 +1774,24 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "seedream-5.5",
+      "name": "seedream-5.5",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "sonic-3",
+      "name": "sonic-3",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "text-embedding-3-large",
       "name": "text-embedding-3-large",
       "pricing": { "input": 0, "output": 0 },
@@ -1759,6 +1828,33 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "voxtral-mini-transcribe-3",
+      "name": "voxtral-mini-transcribe-3",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "voxtral-small-transcribe-3",
+      "name": "voxtral-small-transcribe-3",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "voxtral-tts-3",
+      "name": "voxtral-tts-3",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "voyage-4",
       "name": "voyage-4",
       "pricing": { "input": 0, "output": 0 },
@@ -1770,6 +1866,24 @@
     {
       "id": "voyage-code-4",
       "name": "voyage-code-4",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "whisper-large-v3",
+      "name": "whisper-large-v3",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "name": "whisper-large-v3-turbo",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 20000,
