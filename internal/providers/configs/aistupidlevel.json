@@ -1,0 +1,74 @@
+{
+  "name": "AI Stupid Level",
+  "id": "aistupidlevel",
+  "api_key": "$AISTUPIDLEVEL_API_KEY",
+  "api_endpoint": "https://aistupidlevel.info/v1",
+  "type": "completions",
+  "default_large_model_id": "auto-coding",
+  "default_small_model_id": "auto-fastest-quality",
+  "models": [
+    {
+      "id": "auto-coding",
+      "name": "Auto Coding (top coding score)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto-tooling",
+      "name": "Auto Tool Use (top tool-use score)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto-reasoning",
+      "name": "Auto Reasoning (top reasoning score)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto-best",
+      "name": "Auto Best (top combined score)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto-task",
+      "name": "Auto Task (benchmark chosen per request)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto-value-coding",
+      "name": "Auto Value Coding (most coding points per dollar)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto-fastest-quality",
+      "name": "Auto Fastest Quality (fastest near-top model)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    }
+  ]
+}
