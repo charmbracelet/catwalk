@@ -8,6 +8,40 @@
   "default_small_model_id": "glm-4.7-flash",
   "models": [
     {
+      "id": "ergo",
+      "name": "ergo",
+      "pricing": { "input": 0.916, "output": 2.749 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "deepseek-v4.1-flash-1214",
+      "pricing": { "input": 0.302, "output": 1.21 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "orion-plus-27.1",
       "name": "orion-plus-27.1",
       "pricing": { "input": 0.049, "output": 0.299 },
@@ -792,7 +826,7 @@
     {
       "id": "glm-5.2",
       "name": "glm-5.2",
-      "pricing": { "input": 1.167, "output": 3.77 },
+      "pricing": { "input": 1.331, "output": 3.993 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -996,7 +1030,7 @@
     {
       "id": "kimi-k2.6",
       "name": "kimi-k2.6",
-      "pricing": { "input": 0.914, "output": 3.849 },
+      "pricing": { "input": 0.914, "output": 3.208 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -1059,23 +1093,6 @@
       "pricing": { "input": 0.6, "output": 3.6 },
       "context_window": 262000,
       "default_max_tokens": 26200,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "deepseek-v3.2",
-      "name": "deepseek-v3.2",
-      "pricing": { "input": 0.449, "output": 1.346 },
-      "context_window": 163840,
-      "default_max_tokens": 16384,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -1735,6 +1752,40 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "ergo:latest",
+      "name": "ergo:latest",
+      "pricing": { "input": 0.916, "output": 2.749 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-flash:latest",
+      "name": "deepseek-v4-flash:latest",
+      "pricing": { "input": 0.302, "output": 1.21 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "orion-plus:latest",
       "name": "orion-plus:latest",
       "pricing": { "input": 0.049, "output": 0.299 },
@@ -1995,23 +2046,6 @@
       "pricing": { "input": 0.15, "output": 0.55 },
       "context_window": 262144,
       "default_max_tokens": 26214,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "deepseek-v4-flash:latest",
-      "name": "deepseek-v4-flash:latest",
-      "pricing": { "input": 0.182, "output": 0.547 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2480,23 +2514,6 @@
       "pricing": { "input": 0.6, "output": 3.6 },
       "context_window": 262000,
       "default_max_tokens": 26200,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "deepseek-v3:latest",
-      "name": "deepseek-v3:latest",
-      "pricing": { "input": 0.449, "output": 1.346 },
-      "context_window": 163840,
-      "default_max_tokens": 16384,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
