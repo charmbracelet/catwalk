@@ -246,10 +246,16 @@ providerMenu : Config msg -> Html msg
 providerMenu config =
     let
         options =
-            Ui.Dropdown.option "All providers" ""
+            Ui.Dropdown.optionWithIcon allProvidersIcon "All providers" ""
                 :: (loadedProviders config
                         |> List.sortBy (\provider -> String.toLower provider.name)
-                        |> List.map (\provider -> Ui.Dropdown.option provider.name provider.id)
+                        |> List.map
+                            (\provider ->
+                                Ui.Dropdown.optionWithIcon
+                                    (providerIcon provider)
+                                    provider.name
+                                    provider.id
+                            )
                    )
     in
     Ui.Dropdown.view
@@ -273,6 +279,28 @@ providerMenu config =
         , triggerIcon = Nothing
         , attributes = []
         }
+
+
+allProvidersIcon : Html Never
+allProvidersIcon =
+    svg
+        [ SvgAttr.viewBox "0 0 24 24"
+        , SvgAttr.fill "none"
+        , SvgAttr.stroke "currentColor"
+        , SvgAttr.strokeWidth "2"
+        , SvgAttr.strokeLinecap "round"
+        , SvgAttr.strokeLinejoin "round"
+        ]
+        [ path [ SvgAttr.d "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" ] [] ]
+
+
+providerIcon : Provider -> Html Never
+providerIcon provider =
+    img
+        [ Attr.src ("/producer/" ++ Provider.logoFile provider.id)
+        , Attr.alt ""
+        ]
+        []
 
 
 banner : Config msg -> Html msg

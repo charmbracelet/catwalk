@@ -7,6 +7,7 @@ module Ui.Dropdown exposing
     , choiceValue
     , measure
     , option
+    , optionWithIcon
     , subscriptions
     , typed
     , view
@@ -65,6 +66,7 @@ type alias Option =
     { label : String
     , value : String
     , detail : Maybe String
+    , icon : Maybe (Html Never)
     }
 
 
@@ -73,7 +75,13 @@ type alias Option =
 -}
 option : String -> String -> Option
 option label value =
-    { label = label, value = value, detail = Nothing }
+    { label = label, value = value, detail = Nothing, icon = Nothing }
+
+
+{-| An option with a small leading icon. -}
+optionWithIcon : Html Never -> String -> String -> Option
+optionWithIcon icon label value =
+    { label = label, value = value, detail = Nothing, icon = Just icon }
 
 
 {-| Config for the optional search field rendered at the top of the
@@ -465,9 +473,30 @@ optionNodes options onSelect query hasAction selectedValue =
                         )
                     , onClick (onSelect opt.value)
                     ]
-                    (labelNodes opt.label opt.detail)
+                    (optionRow opt)
             )
             options
+
+
+optionRow : Option -> List (Html msg)
+optionRow opt =
+    [ span [ class "option-row" ]
+        (optionIcon opt.icon
+            ++ [ span [ class "option-copy" ] (labelNodes opt.label opt.detail) ]
+        )
+    ]
+
+
+optionIcon : Maybe (Html Never) -> List (Html msg)
+optionIcon maybeIcon =
+    case maybeIcon of
+        Just icon ->
+            [ span [ class "option-icon", attribute "aria-hidden" "true" ]
+                [ Html.map never icon ]
+            ]
+
+        Nothing ->
+            []
 
 
 {-| Renders the optional footer action at the bottom of the menu.
@@ -549,6 +578,7 @@ typed config =
             { label = choice.label
             , value = choice.value
             , detail = Nothing
+            , icon = Nothing
             }
 
         selectedValue =
