@@ -41,8 +41,6 @@ type alias Model =
     , providerSearch : String
     , vision : Bool
     , audio : Bool
-    , reasoning : Bool
-    , sort : Logic.Sort
     , layoutTabs : Ui.Tabs.Model Logic.Layout
     , themeButton : Logic.Theme
     , copy : Ui.CopyButton.Model
@@ -72,8 +70,6 @@ type Msg
     | ProviderFlip Bool
     | ToggleVision
     | ToggleAudio
-    | ToggleReasoning
-    | SortByColumn Logic.SortColumn
     | LayoutTabsMsg (Ui.Tabs.Msg Logic.Layout)
     | ThemeSelected Logic.Theme
     | CopyMsg Ui.CopyButton.Msg
@@ -103,8 +99,6 @@ init flags =
             , providerSearch = ""
             , vision = False
             , audio = False
-            , reasoning = False
-            , sort = Logic.Unsorted
             , layoutTabs = Ui.Tabs.init "layout-tabs" 0 Logic.List
             , themeButton = Logic.themeFromFlag flags.theme
             , copy = Ui.CopyButton.init
@@ -172,12 +166,6 @@ update msg model =
 
         ToggleAudio ->
             ( { model | audio = not model.audio }, Cmd.none )
-
-        ToggleReasoning ->
-            ( { model | reasoning = not model.reasoning }, Cmd.none )
-
-        SortByColumn column ->
-            ( { model | sort = Logic.nextSort column model.sort }, Cmd.none )
 
         LayoutTabsMsg sub ->
             let
@@ -413,9 +401,7 @@ visibleEntries model =
             , provider = model.provider
             , vision = model.vision
             , audio = model.audio
-            , reasoning = model.reasoning
             }
-        |> Logic.sortEntries model.sort
 
 
 view : Model -> Html Msg
@@ -428,8 +414,6 @@ view model =
         , providerSearch = model.providerSearch
         , vision = model.vision
         , audio = model.audio
-        , reasoning = model.reasoning
-        , sort = model.sort
         , layoutTabs = model.layoutTabs
         , themeButton = model.themeButton
         , copy = model.copy
@@ -454,8 +438,6 @@ view model =
         , onClearProviderSearch = ClearProviderSearch
         , onToggleVision = ToggleVision
         , onToggleAudio = ToggleAudio
-        , onToggleReasoning = ToggleReasoning
-        , onSortColumn = SortByColumn
         , onLayoutTabs = LayoutTabsMsg
         , onThemeButton = ThemeSelected
         , onCopy = CopyMsg

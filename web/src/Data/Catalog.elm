@@ -22,7 +22,6 @@ type alias Counts =
     { providers : Int
     , models : Int
     , vision : Int
-    , reasoning : Int
     , audio : Int
     }
 
@@ -70,6 +69,5 @@ counts providers =
     { providers = List.length providers
     , models = List.length entries
     , vision = List.length (List.filter (\entry -> entry.model.capabilities.vision) entries)
-    , reasoning = List.length (List.filter (\entry -> Model.canReason entry.model) entries)
     , audio = List.length (List.filter (\entry -> entry.model.capabilities.audio) entries)
     }

@@ -33,8 +33,6 @@ type alias Config msg =
     , providerSearch : String
     , vision : Bool
     , audio : Bool
-    , reasoning : Bool
-    , sort : Logic.Sort
     , layoutTabs : Ui.Tabs.Model Logic.Layout
     , themeButton : Logic.Theme
     , copy : Ui.CopyButton.Model
@@ -59,8 +57,6 @@ type alias Config msg =
     , onClearProviderSearch : msg
     , onToggleVision : msg
     , onToggleAudio : msg
-    , onToggleReasoning : msg
-    , onSortColumn : Logic.SortColumn -> msg
     , onLayoutTabs : Ui.Tabs.Msg Logic.Layout -> msg
     , onThemeButton : Logic.Theme -> msg
     , onCopy : Ui.CopyButton.Msg -> msg
@@ -224,7 +220,6 @@ toolbars config =
             [ div [ class "toggles" ]
                 [ capCheck "vision" "Vision" config.vision (Ui.Icon.view Ui.Icon.Vision) config.onToggleVision
                 , capCheck "audio" "Audio" config.audio audioIcon config.onToggleAudio
-                , capCheck "reasoning" "Reasoning" config.reasoning (Ui.Icon.view Ui.Icon.Reasoning) config.onToggleReasoning
                 ]
             , Html.map config.onLayoutTabs
                 (Ui.Tabs.view
@@ -400,7 +395,7 @@ virtualList config entries =
             div [ class "table-shell" ]
                 [ Html.table [ class "models-table", id "models-scroll" ]
                     [ listColumns
-                    , Html.thead [] [ sortHeaderRow config ]
+                    , Html.thead [] [ headerRow ]
                     , Html.Keyed.node "tbody"
                         []
                         ([ ( "spacer-top", spacerRow slice.top ) ]
@@ -424,19 +419,15 @@ listColumns =
         ]
 
 
-{-| The table's header row. Sortable columns are buttons that cycle
-ascending, descending, then back to the crafted order; the rest are
-plain labels.
--}
-sortHeaderRow : Config msg -> Html msg
-sortHeaderRow config =
+headerRow : Html msg
+headerRow =
     Html.tr []
-        [ sortable config Logic.Name [] "Model"
+        [ plainHeader [] "Model"
         , plainHeader [] "Model ID"
-        , sortable config Logic.Context [ class "num" ] "Context"
-        , sortable config Logic.Input [ class "num" ] "Input"
-        , sortable config Logic.Output [ class "num" ] "Output"
-        , sortable config Logic.CacheHit [ class "num" ] "Cache Hit"
+        , plainHeader [ class "num" ] "Context"
+        , plainHeader [ class "num" ] "Input"
+        , plainHeader [ class "num" ] "Output"
+        , plainHeader [ class "num" ] "Cache Hit"
         , plainHeader [] "Capabilities"
         ]
 
@@ -444,61 +435,6 @@ sortHeaderRow config =
 plainHeader : List (Html.Attribute msg) -> String -> Html msg
 plainHeader attrs label =
     Html.th attrs [ text label ]
-
-
-sortable : Config msg -> Logic.SortColumn -> List (Html.Attribute msg) -> String -> Html msg
-sortable config column attrs label =
-    let
-        direction =
-            case config.sort of
-                Logic.Sorted active dir ->
-                    if active == column then
-                        Just dir
-
-                    else
-                        Nothing
-
-                Logic.Unsorted ->
-                    Nothing
-
-        ariaSort =
-            case direction of
-                Just Logic.Asc ->
-                    "ascending"
-
-                Just Logic.Desc ->
-                    "descending"
-
-                Nothing ->
-                    "none"
-    in
-    Html.th
-        (classList
-            [ ( "th-sort", True )
-            , ( "is-sorted", direction /= Nothing )
-            , ( "is-asc", direction == Just Logic.Asc )
-            , ( "is-desc", direction == Just Logic.Desc )
-            ]
-            :: attribute "aria-sort" ariaSort
-            :: attrs
-        )
-        [ Html.button
-            [ class "sort-button"
-            , Attr.type_ "button"
-            , Html.Events.onClick (config.onSortColumn column)
-            , attribute "aria-label" ("Sort by " ++ label)
-            ]
-            [ span [ class "sort-label" ] [ text label ]
-            , span
-                [ classList
-                    [ ( "sort-icon", True )
-                    , ( "idle", direction == Nothing )
-                    ]
-                , attribute "aria-hidden" "true"
-                ]
-                [ Ui.Icon.view Ui.Icon.Chevron ]
-            ]
-        ]
 
 
 spacerRow : Float -> Html msg
@@ -1152,9 +1088,7 @@ visible config =
             , provider = config.provider
             , vision = config.vision
             , audio = config.audio
-            , reasoning = config.reasoning
             }
-        |> Logic.sortEntries config.sort
 
 
 loadedProviders : Config msg -> List Provider

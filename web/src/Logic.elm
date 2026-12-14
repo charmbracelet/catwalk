@@ -1,163 +1,23 @@
 module Logic exposing
-    ( Direction(..)
-    , Filters
+    ( Filters
     , FindOptions
     , Layout(..)
     , Slice
-    , Sort(..)
-    , SortColumn(..)
     , Theme(..)
     , columnCount
     , filter
     , findMatches
     , findRegex
-    , nextSort
     , rowStride
     , scrollTarget
-    , sortEntries
     , themeFromFlag
     , themeToString
     , visibleSlice
     )
 
 import Data.Catalog exposing (Entry)
-import Data.Model as Model
 import Format
 import Regex exposing (Regex)
-
-
-{-| Which table column a sort is driven by. Each maps to a header that
-can be clicked.
--}
-type SortColumn
-    = Name
-    | Context
-    | Input
-    | Output
-    | CacheHit
-
-
-{-| Sort order. `Asc` is small-to-large / A-to-Z; `Desc` the reverse.
--}
-type Direction
-    = Asc
-    | Desc
-
-
-{-| The table's sort state. `Unsorted` is the crafted catalog order
-(provider registry, then each config's own model order); clicking a
-header leaves it, clicking the active header a third time returns.
--}
-type Sort
-    = Unsorted
-    | Sorted SortColumn Direction
-
-
-{-| The order a column starts in when first clicked. Numeric columns
-lead with the biggest values (the useful view); names lead A-to-Z.
--}
-defaultDirection : SortColumn -> Direction
-defaultDirection column =
-    case column of
-        Name ->
-            Asc
-
-        Context ->
-            Desc
-
-        Input ->
-            Desc
-
-        Output ->
-            Desc
-
-        CacheHit ->
-            Desc
-
-
-flipDirection : Direction -> Direction
-flipDirection direction =
-    case direction of
-        Asc ->
-            Desc
-
-        Desc ->
-            Asc
-
-
-{-| Advance the sort for a clicked column. The cycle visits both
-directions before clearing: first click sets the column's default
-direction, a second flips to the other, a third returns to the crafted
-order. Clicking a different column starts that one fresh. Keying the
-step off `defaultDirection` (rather than a fixed Asc/Desc order) is
-what keeps the non-default direction reachable for columns that start
-Descending.
--}
-nextSort : SortColumn -> Sort -> Sort
-nextSort column current =
-    case current of
-        Unsorted ->
-            Sorted column (defaultDirection column)
-
-        Sorted active dir ->
-            if active /= column then
-                Sorted column (defaultDirection column)
-
-            else if dir == defaultDirection column then
-                Sorted column (flipDirection dir)
-
-            else
-                Unsorted
-
-
-invertOrder : Order -> Order
-invertOrder order =
-    case order of
-        LT ->
-            GT
-
-        GT ->
-            LT
-
-        EQ ->
-            EQ
-
-
-cacheValue : Entry -> Float
-cacheValue entry =
-    Maybe.withDefault -1 entry.model.pricing.cacheHit
-
-
-compareColumn : SortColumn -> Entry -> Entry -> Order
-compareColumn column a b =
-    case column of
-        Name ->
-            compare (String.toLower a.model.name) (String.toLower b.model.name)
-
-        Context ->
-            compare a.model.contextWindow b.model.contextWindow
-
-        Input ->
-            compare a.model.pricing.input b.model.pricing.input
-
-        Output ->
-            compare a.model.pricing.output b.model.pricing.output
-
-        CacheHit ->
-            compare (cacheValue a) (cacheValue b)
-
-
-sortEntries : Sort -> List Entry -> List Entry
-sortEntries sort entries =
-    case sort of
-        Unsorted ->
-            entries
-
-        Sorted column Asc ->
-            List.sortWith (compareColumn column) entries
-
-        Sorted column Desc ->
-            List.sortWith (\a b -> invertOrder (compareColumn column a b)) entries
 
 
 type Layout
@@ -176,7 +36,6 @@ type alias Filters =
     , provider : String
     , vision : Bool
     , audio : Bool
-    , reasoning : Bool
     }
 
 
@@ -235,7 +94,6 @@ matches filters entry =
         && matchesProvider filters.provider entry
         && (not filters.vision || entry.model.capabilities.vision)
         && (not filters.audio || entry.model.capabilities.audio)
-        && (not filters.reasoning || Model.canReason entry.model)
 
 
 matchesQuery : String -> Entry -> Bool
