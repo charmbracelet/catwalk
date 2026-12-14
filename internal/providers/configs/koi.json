@@ -59,19 +59,19 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "z-ai/glm-5.3-flash",
-      "name": "GLM 5.3 Flash",
-      "pricing": { "input": 0.04, "output": 0.15, "cache_hit": 0.008 },
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "pricing": { "input": 0.02, "output": 0.12, "cache_hit": 0.001 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
-        "thinking": "always",
+        "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "high", "display": "High" },
           { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "max"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -93,19 +93,19 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "deepseek/deepseek-v4.1-flash-1017",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "pricing": { "input": 0.02, "output": 0.12, "cache_hit": 0.001 },
+      "id": "z-ai/glm-5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "pricing": { "input": 0.04, "output": 0.15, "cache_hit": 0.008 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
-        "thinking": "toggleable",
+        "thinking": "always",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "high", "display": "High" },
           { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "high"
+        "default_effort_level": "max"
       },
       "capabilities": { "vision": true, "audio": false }
     }
