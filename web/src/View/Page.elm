@@ -258,7 +258,6 @@ providerMenu config =
         options =
             Ui.Dropdown.optionWithIcon allProvidersIcon "All providers" ""
                 :: (loadedProviders config
-                        |> List.sortBy (\provider -> String.toLower provider.name)
                         |> List.map
                             (\provider ->
                                 Ui.Dropdown.optionWithIcon
