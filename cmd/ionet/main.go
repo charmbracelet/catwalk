@@ -3,7 +3,6 @@
 package main
 
 import (
-	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -101,7 +100,7 @@ func main() {
 				CacheHit:    costCacheHit,
 			},
 			ContextWindow:    int64(model.ContextWindow),
-			DefaultMaxTokens: int64(cmp.Or(model.MaxTokens, model.ContextWindow) / 10),
+			DefaultMaxTokens: defaultMaxTokens(model.MaxTokens, model.ContextWindow),
 			Reasoning:        reasoning,
 			Capabilities:     catwalk.Capabilities{Vision: model.SupportsImagesInput},
 		}
@@ -128,6 +127,16 @@ func main() {
 	}
 
 	fmt.Printf("Generated ionet.json with %d models\n", len(provider.Models))
+}
+
+// defaultMaxTokens returns the output limit declared by the API. A tenth of the
+// context window is used when none is declared, or when the declared limit would
+// leave no room for the input.
+func defaultMaxTokens(maxTokens, contextWindow int) int64 {
+	if maxTokens <= 0 || maxTokens >= contextWindow {
+		return int64(contextWindow / 10)
+	}
+	return int64(maxTokens)
 }
 
 func fetchModels(apiEndpoint string) (*Response, error) {

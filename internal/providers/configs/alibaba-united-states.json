@@ -5,7 +5,7 @@
   "api_endpoint": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
   "type": "completions",
   "default_large_model_id": "qwen4-max",
-  "default_small_model_id": "qwen3.8-flash",
+  "default_small_model_id": "qwen4-35b-a3b",
   "models": [
     {
       "id": "deepseek-v4.1-flash-1017",
@@ -75,9 +75,26 @@
       "capabilities": { "vision": false }
     },
     {
+      "id": "glm-5.4",
+      "name": "GLM 5.4",
+      "pricing": { "input": 1.131, "output": 3.957, "cache_hit": 0.283 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
       "id": "glm-5.3",
       "name": "GLM 5.3",
-      "pricing": { "input": 1.1, "output": 3.957, "cache_hit": 0.283 },
+      "pricing": { "input": 1.131, "output": 3.957, "cache_hit": 0.283 },
       "context_window": 1000000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -117,12 +134,29 @@
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "none", "display": "None" },
-          { "value": "minimal", "display": "Minimal" },
           { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
         ],
-        "default_effort_level": "medium"
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "pricing": { "input": 0.057, "output": 0.339, "cache_hit": 0.003 },
+      "context_window": 1000000,
+      "default_max_tokens": 256000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true }
     },

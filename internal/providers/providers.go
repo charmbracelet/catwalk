@@ -19,6 +19,9 @@ var alibabaSingaporeConfig []byte
 //go:embed configs/alibaba-united-states.json
 var alibabaUnitedStatesConfig []byte
 
+//go:embed configs/amd-tokenlab.json
+var amdTokenLabConfig []byte
+
 //go:embed configs/anthropic.json
 var anthropicConfig []byte
 
@@ -159,6 +162,7 @@ var providerRegistry = []ProviderFunc{
 	aiHubMixProvider,
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
+	amdTokenLabProvider,
 	atlasCloudProvider,
 	basetenProvider,
 	avianProvider,
@@ -225,6 +229,10 @@ func alibabaSingaporeProvider() catwalk.Provider {
 
 func alibabaUnitedStatesProvider() catwalk.Provider {
 	return loadProviderFromConfig(alibabaUnitedStatesConfig)
+}
+
+func amdTokenLabProvider() catwalk.Provider {
+	return loadProviderFromConfig(amdTokenLabConfig)
 }
 
 func anthropicProvider() catwalk.Provider {
