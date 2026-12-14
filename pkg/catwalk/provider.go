@@ -16,11 +16,27 @@ const (
 	TypeMessages Type = "messages"
 )
 
+// RequestEncoding represents the encoding applied to request bodies sent to
+// a provider.
+type RequestEncoding string
+
+// All the supported request encodings.
+const (
+	// RequestEncodingNone means request bodies are sent uncompressed. This
+	// is the default when the field is unset.
+	RequestEncodingNone RequestEncoding = "none"
+	// RequestEncodingBrotli means request bodies are compressed with Brotli.
+	RequestEncodingBrotli RequestEncoding = "brotli"
+	// RequestEncodingGzip means request bodies are compressed with gzip.
+	RequestEncodingGzip RequestEncoding = "gzip"
+)
+
 // InferenceProvider represents the inference provider identifier.
 type InferenceProvider string
 
 // All the inference providers supported by the system.
 const (
+	InferenceProviderHyper            InferenceProvider = "hyper"
 	InferenceProviderOpenAI           InferenceProvider = "openai"
 	InferenceProviderAnthropic        InferenceProvider = "anthropic"
 	InferenceProviderSynthetic        InferenceProvider = "synthetic"
@@ -30,6 +46,7 @@ const (
 	InferenceProviderBedrockEurope    InferenceProvider = "bedrock-europe"
 	InferenceProviderVertexAI         InferenceProvider = "vertexai"
 	InferenceProviderXAI              InferenceProvider = "xai"
+	InferenceProviderXiaomiMimo       InferenceProvider = "xiaomi-mimo"
 	InferenceProviderZAI              InferenceProvider = "zai"
 	InferenceProviderDeepSeek         InferenceProvider = "deepseek"
 	InferenceProviderZhipu            InferenceProvider = "zhipu"
@@ -64,6 +81,7 @@ const (
 	InferenceProviderScaleway         InferenceProvider = "scaleway"
 	InferenceProviderPareto           InferenceProvider = "pareto"
 	InferenceProviderUpstage          InferenceProvider = "upstage"
+	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
 )
 
 // Provider represents an AI provider configuration.
@@ -78,6 +96,7 @@ type Provider struct {
 	Models                []Model           `json:"models,omitempty"`
 	DefaultHeaders        map[string]string `json:"default_headers,omitempty"`
 	SessionAffinityHeader string            `json:"session_affinity_header,omitempty"`
+	RequestEncoding       RequestEncoding   `json:"request_encoding,omitempty"`
 }
 
 // ModelOptions stores extra options for models.
@@ -200,6 +219,7 @@ func (m Model) ReasoningEffortLevels() []string {
 // KnownProviders returns all the known inference providers.
 func KnownProviders() []InferenceProvider {
 	return []InferenceProvider{
+		InferenceProviderHyper,
 		InferenceProviderOpenAI,
 		InferenceProviderSynthetic,
 		InferenceProviderAnthropic,
@@ -243,6 +263,8 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderScaleway,
 		InferenceProviderPareto,
 		InferenceProviderUpstage,
+		InferenceProviderAMDTokenLab,
+		InferenceProviderXiaomiMimo,
 	}
 }
 
@@ -252,5 +274,14 @@ func KnownProviderTypes() []Type {
 		TypeCompletions,
 		TypeResponses,
 		TypeMessages,
+	}
+}
+
+// KnownRequestEncodings returns all the known request encodings.
+func KnownRequestEncodings() []RequestEncoding {
+	return []RequestEncoding{
+		RequestEncodingNone,
+		RequestEncodingBrotli,
+		RequestEncodingGzip,
 	}
 }
