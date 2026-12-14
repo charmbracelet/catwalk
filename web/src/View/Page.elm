@@ -127,9 +127,11 @@ siteHeader config =
             ]
         , div [ class "header-right" ]
             [ nav [ class "header-links", attribute "aria-label" "Project links" ]
-                [ externalLink "Crush" "https://github.com/charmbracelet/crush"
-                , externalLink "Hyper" "https://github.com/charmbracelet/hyper"
-                , externalLink "GitHub" "https://github.com/charmbracelet/catwalk"
+                [ externalLink "Crush" "https://charm.land/crush"
+                , externalLink "Hyper" "https://hyper.charm.land"
+                , externalLink "Catwalk" "https://charm.land/catwalk"
+                , externalLink "Charm" "https://charm.land"
+                , externalLink "API" "/v3/providers"
                 ]
             , ThemeToggle.view config.onThemeButton config.themeButton
             ]
@@ -156,16 +158,29 @@ hero config =
     div [ class "hero" ]
         [ h1 [] [ text "Crush-compatible models" ]
         , p [ class "lede" ]
-            [ text "Catwalk is the model catalog behind "
-            , heroLink "Crush" "https://github.com/charmbracelet/crush"
+            [ heroLink "Catwalk" "https://charm.land/catwalk"
+            , text " is the model catalog behind "
+            , heroLink "Crush" "https://charm.land/crush"
             , text " and "
-            , heroLink "Hyper Inference" "https://github.com/charmbracelet/hyper"
-            , text ", built by "
-            , heroLink "Charm" "https://github.com/charmbracelet"
-            , text ". Explore all available models below, "
-            , text "or check its "
-            , heroLink "source on GitHub" "https://github.com/charmbracelet/catwalk"
-            , text "."
+            , span [ class "nowrap" ]
+                [ heroLink "Hyper Inference" "https://hyper.charm.land"
+                , text ","
+                ]
+            , text " built by "
+            , span [ class "nowrap" ]
+                [ heroLink "Charm" "https://charm.land"
+                , text "."
+                ]
+            , text " Explore all available models below or on the "
+            , span [ class "nowrap" ]
+                [ heroLink "API" "/v3/providers"
+                , text ","
+                ]
+            , text " or check its "
+            , span [ class "nowrap" ]
+                [ heroLink "source code on GitHub" "https://github.com/charmbracelet/catwalk"
+                , text "."
+                ]
             ]
         , div [ class "stats" ]
             [ Ui.Stat.view { value = Format.count stats.providers, caption = Just "providers", attributes = [] }
