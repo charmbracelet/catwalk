@@ -5,8 +5,6 @@ declare module "*.elm" {
         node: HTMLElement | null;
         flags: {
           theme: string;
-          logos: { id: string; url: string }[];
-          catalog: unknown[];
         };
       }) => {
         ports: {

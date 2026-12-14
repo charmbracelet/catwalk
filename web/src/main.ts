@@ -1,66 +1,11 @@
 import "./styles/site.scss";
 import { Elm } from "./Main.elm";
-import { initAnalytics } from "./analytics";
-import { installThemeToggle } from "./theme-toggle";
 
 const THEME_KEY = "catwalk.theme";
 
-const logoModules = import.meta.glob<{ default: string }>(
-  "./img/producer/*.{svg,png,ico}",
-  { eager: true },
-);
-
-const logos = Object.entries(logoModules).map(([path, mod]) => {
-  const file = path.split("/").pop() ?? "";
-  return { id: file.replace(/\.(svg|png|ico)$/, ""), url: mod.default };
-});
-
-const catalogModules = import.meta.glob<{ default?: unknown }>(
-  "../../internal/providers/configs/*.json",
-  { eager: true },
-);
-
-// Mirrors the curated provider registry in internal/providers/providers.go:
-// Hyper first, then the flagship providers, and the rest alphabetical.
-const providerOrder = [
-  "hyper",
-  "anthropic",
-  "openai",
-  "gemini",
-  "xai",
-  "zai",
-  "kimi-coding",
-  "minimax",
-  "minimax-china",
-  "moonshot",
-  "synthetic",
-];
-
-function providerRank(provider: unknown): number {
-  const id =
-    typeof provider === "object" && provider !== null && "id" in provider
-      ? (provider as { id?: unknown }).id
-      : undefined;
-  const rank = typeof id === "string" ? providerOrder.indexOf(id) : -1;
-  return rank === -1 ? providerOrder.length : rank;
-}
-
-// Keep the catalog in the crafted order; Array.sort is stable, so anything
-// not in providerOrder keeps its alphabetical glob position after them.
-const catalog = Object.values(catalogModules)
-  .map((m) => m.default ?? m)
-  .sort((a, b) => providerRank(a) - providerRank(b));
-
 function readTheme(): string {
-  try {
-    const pref = localStorage.getItem(THEME_KEY);
-    if (pref === "light" || pref === "dark" || pref === "system") {
-      return pref;
-    }
-  } catch {
-    /* private mode */
-  }
-  return "system";
+  const pref = document.documentElement.dataset.themePref;
+  return pref === "light" || pref === "dark" ? pref : "system";
 }
 
 function resolvedTheme(pref: string): "light" | "dark" {
@@ -72,22 +17,46 @@ function resolvedTheme(pref: string): "light" | "dark" {
     : "light";
 }
 
-function suppressColorTransitions(apply: () => void) {
-  const style = document.createElement("style");
-  style.textContent = "*,*::before,*::after{transition:none !important}";
-  document.head.appendChild(style);
-  apply();
-  void document.documentElement.offsetHeight;
-  requestAnimationFrame(() => {
-    style.remove();
-  });
+function applyTheme(pref: string) {
+  document.documentElement.dataset.theme = resolvedTheme(pref);
 }
 
-function applyTheme(pref: string) {
-  suppressColorTransitions(() => {
-    document.documentElement.dataset.theme = resolvedTheme(pref);
-  });
-}
+const app = Elm.Main.init({
+  node: document.getElementById("app"),
+  flags: { theme: readTheme() },
+});
+
+app.ports.saveTheme.subscribe((theme: string) => {
+  try {
+    if (theme === "system") {
+      localStorage.removeItem(THEME_KEY);
+    } else {
+      localStorage.setItem(THEME_KEY, theme);
+    }
+  } catch {
+    /* private mode */
+  }
+  document.documentElement.dataset.themePref = theme;
+  applyTheme(theme);
+});
+
+app.ports.copyToClipboard.subscribe((text: string) => {
+  void navigator.clipboard.writeText(text);
+});
+
+document.addEventListener(
+  "error",
+  (event) => {
+    const target = event.target;
+    if (target instanceof HTMLImageElement) {
+      const holder = target.closest(".mark, .option-icon");
+      if (holder instanceof HTMLElement) {
+        holder.style.visibility = "hidden";
+      }
+    }
+  },
+  true,
+);
 
 function isTypingTarget(el: Element | null): boolean {
   if (!(el instanceof HTMLElement)) {
@@ -101,63 +70,6 @@ function isTypingTarget(el: Element | null): boolean {
     el.isContentEditable
   );
 }
-
-applyTheme(readTheme());
-initAnalytics();
-
-const node = document.getElementById("app");
-const app = Elm.Main.init({
-  node,
-  flags: { theme: readTheme(), logos, catalog },
-});
-
-installThemeToggle();
-
-app.ports.saveTheme.subscribe((theme: string) => {
-  try {
-    if (theme === "system") {
-      localStorage.removeItem(THEME_KEY);
-    } else {
-      localStorage.setItem(THEME_KEY, theme);
-    }
-  } catch {
-    /* private mode */
-  }
-  applyTheme(theme);
-});
-
-app.ports.copyToClipboard.subscribe((text: string) => {
-  void navigator.clipboard.writeText(text);
-});
-
-function sendScroll() {
-  const incoming = app.ports.incomingScroll;
-  if (!incoming) {
-    return;
-  }
-  const catalog = document.getElementById("catalog");
-  const sticky = document.querySelector(".catalog-sticky");
-  const catalogTop = catalog
-    ? catalog.getBoundingClientRect().top + window.scrollY
-    : 0;
-  const stickyHeight = sticky ? sticky.getBoundingClientRect().height : 0;
-  const width = catalog ? catalog.clientWidth : window.innerWidth;
-  const wrap = document.getElementById("models-scroll");
-  incoming.send({
-    y: window.scrollY,
-    width,
-    height: window.innerHeight,
-    catalogTop,
-    sticky: stickyHeight,
-    tableY: wrap instanceof HTMLElement ? wrap.scrollTop : 0,
-    tableH: wrap instanceof HTMLElement ? wrap.clientHeight : 0,
-  });
-}
-
-window.addEventListener("scroll", sendScroll, { passive: true });
-document.addEventListener("scroll", sendScroll, true);
-window.addEventListener("resize", sendScroll);
-requestAnimationFrame(sendScroll);
 
 document.addEventListener(
   "keydown",
@@ -190,6 +102,54 @@ document.addEventListener(
   true,
 );
 
+function sendScroll() {
+  const incoming = app.ports.incomingScroll;
+  if (!incoming) {
+    return;
+  }
+  const catalog = document.getElementById("catalog");
+  const sticky = document.querySelector(".catalog-sticky");
+  const wrap = document.getElementById("models-scroll");
+  incoming.send({
+    y: window.scrollY,
+    width: catalog ? catalog.clientWidth : window.innerWidth,
+    height: window.innerHeight,
+    catalogTop: catalog
+      ? catalog.getBoundingClientRect().top + window.scrollY
+      : 0,
+    sticky: sticky ? sticky.getBoundingClientRect().height : 0,
+    tableY: wrap instanceof HTMLElement ? wrap.scrollTop : 0,
+    tableH: wrap instanceof HTMLElement ? wrap.clientHeight : 0,
+  });
+}
+
+let scrollFrame = 0;
+
+function scheduleScroll() {
+  if (scrollFrame !== 0) {
+    return;
+  }
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    sendScroll();
+  });
+}
+
+document.addEventListener(
+  "scroll",
+  (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest(".dropdown")) {
+      return;
+    }
+    scheduleScroll();
+  },
+  true,
+);
+
+window.addEventListener("resize", scheduleScroll);
+scheduleScroll();
+
 window
   .matchMedia("(prefers-color-scheme: dark)")
   .addEventListener("change", () => {
@@ -197,32 +157,3 @@ window
       applyTheme("system");
     }
   });
-
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const running = new WeakMap<HTMLInputElement, Animation>();
-
-function pop(input: HTMLInputElement) {
-  if (reducedMotion.matches) return;
-  running.get(input)?.cancel();
-  const animation = input.animate(
-    [
-      { scale: "1" },
-      { scale: "1.06", offset: 0.35 },
-      { scale: "0.99", offset: 0.7 },
-      { scale: "1" },
-    ],
-    { duration: 320, easing: "ease-out" },
-  );
-  running.set(input, animation);
-}
-
-document.addEventListener("change", (event) => {
-  const input = event.target;
-  if (
-    input instanceof HTMLInputElement &&
-    input.type === "checkbox" &&
-    !input.classList.contains("switch")
-  ) {
-    pop(input);
-  }
-});

@@ -38,13 +38,14 @@
       var osScheme = window.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light";
+      var pref = "system";
       try {
-        var pref = localStorage.getItem("catwalk.theme");
-        document.documentElement.dataset.theme =
-          pref === "light" || pref === "dark" ? pref : osScheme;
-      } catch (e) {
-        document.documentElement.dataset.theme = osScheme;
-      }
+        pref = localStorage.getItem("catwalk.theme") || "system";
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        pref === "light" || pref === "dark" ? pref : osScheme;
+      document.documentElement.dataset.themePref =
+        pref === "light" || pref === "dark" ? pref : "system";
     </script>
   </head>
   <body>

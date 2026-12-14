@@ -1,4 +1,4 @@
-module Data.Catalog exposing (Counts, Entry, Remote(..), counts, decoder, flatten)
+module Data.Catalog exposing (Counts, Entry, Remote(..), counts, decoder, flatten, providersOf)
 
 import Data.Model as Model
 import Data.Provider as Provider exposing (Provider)
@@ -6,7 +6,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 
 type Remote
-    = Failed String
+    = Loading
+    | Failed String
     | Loaded (List Provider)
 
 
@@ -45,6 +46,19 @@ flatten providers =
                     )
                     provider.models
             )
+
+
+providersOf : Remote -> List Provider
+providersOf remote =
+    case remote of
+        Loaded providers ->
+            providers
+
+        Loading ->
+            []
+
+        Failed _ ->
+            []
 
 
 counts : List Provider -> Counts

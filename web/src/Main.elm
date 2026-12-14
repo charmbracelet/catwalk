@@ -4,8 +4,9 @@ import Browser
 import Browser.Dom as Dom
 import Browser.Events
 import Data.Catalog as Catalog
-import Dict exposing (Dict)
+import Data.Provider exposing (Provider)
 import Html exposing (Html)
+import Http
 import Json.Decode as Decode
 import Logic
 import Ports
@@ -28,20 +29,11 @@ main =
 
 type alias Flags =
     { theme : String
-    , logos : List Logo
-    , catalog : Decode.Value
-    }
-
-
-type alias Logo =
-    { id : String
-    , url : String
     }
 
 
 type alias Model =
-    { logos : Dict String String
-    , catalog : Catalog.Remote
+    { catalog : Catalog.Remote
     , query : String
     , provider : String
     , providerOpen : Bool
@@ -95,29 +87,15 @@ type Msg
     | ToggleFindWord
     | CloseFind
     | GotScroll { y : Float, width : Float, height : Float, catalogTop : Float, sticky : Float, tableY : Float, tableH : Float }
+    | GotCatalog (Result Http.Error (List Provider))
     | NoOp
 
 
 init : Flags -> ( Model, Cmd Msg )
 init flags =
     let
-        theme =
-            Logic.themeFromFlag flags.theme
-
-        catalog =
-            case Decode.decodeValue Catalog.decoder flags.catalog of
-                Ok providers ->
-                    Catalog.Loaded providers
-
-                Err _ ->
-                    Catalog.Failed "Unable to read the catalog."
-
         model =
-            { logos =
-                flags.logos
-                    |> List.map (\logo -> ( logo.id, logo.url ))
-                    |> Dict.fromList
-            , catalog = catalog
+            { catalog = Catalog.Loading
             , query = ""
             , provider = ""
             , providerOpen = False
@@ -128,7 +106,7 @@ init flags =
             , reasoning = False
             , sort = Logic.Unsorted
             , layoutTabs = Ui.Tabs.init "layout-tabs" 0 Logic.List
-            , themeButton = theme
+            , themeButton = Logic.themeFromFlag flags.theme
             , copy = Ui.CopyButton.init
             , bannerDismissed = False
             , findOpen = False
@@ -144,7 +122,12 @@ init flags =
             , sticky = 0
             }
     in
-    ( model, Cmd.none )
+    ( model
+    , Http.get
+        { url = "/v3/providers"
+        , expect = Http.expectJson GotCatalog Catalog.decoder
+        }
+    )
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
@@ -224,6 +207,18 @@ update msg model =
 
         DismissBanner ->
             ( { model | bannerDismissed = True }, Cmd.none )
+
+        GotCatalog result ->
+            let
+                catalog =
+                    case result of
+                        Ok providers ->
+                            Catalog.Loaded providers
+
+                        Err _ ->
+                            Catalog.Failed "Unable to load the catalog."
+            in
+            ( { model | catalog = catalog }, Cmd.none )
 
         IncomingFind action ->
             case action of
@@ -412,27 +407,21 @@ clampIndex n i =
 
 visibleEntries : Model -> List Catalog.Entry
 visibleEntries model =
-    case model.catalog of
-        Catalog.Loaded providers ->
-            Catalog.flatten providers
-                |> Logic.filter
-                    { query = model.query
-                    , provider = model.provider
-                    , vision = model.vision
-                    , audio = model.audio
-                    , reasoning = model.reasoning
-                    }
-                |> Logic.sortEntries model.sort
-
-        Catalog.Failed _ ->
-            []
+    Catalog.flatten (Catalog.providersOf model.catalog)
+        |> Logic.filter
+            { query = model.query
+            , provider = model.provider
+            , vision = model.vision
+            , audio = model.audio
+            , reasoning = model.reasoning
+            }
+        |> Logic.sortEntries model.sort
 
 
 view : Model -> Html Msg
 view model =
     View.Page.view
-        { logos = model.logos
-        , query = model.query
+        { query = model.query
         , provider = model.provider
         , providerOpen = model.providerOpen
         , providerFlip = model.providerFlip

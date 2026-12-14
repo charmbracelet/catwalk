@@ -3,7 +3,6 @@ module View.Page exposing (Config, audioIcon, view)
 import Data.Catalog as Catalog exposing (Entry)
 import Data.Model as Model
 import Data.Provider as Provider exposing (Provider)
-import Dict exposing (Dict)
 import Format
 import Html exposing (Html, a, article, code, div, h1, header, img, input, label, main_, nav, p, span, text)
 import Html.Attributes as Attr exposing (attribute, class, classList, href, id)
@@ -27,8 +26,7 @@ import View.ThemeToggle as ThemeToggle
 
 
 type alias Config msg =
-    { logos : Dict String String
-    , query : String
+    { query : String
     , provider : String
     , providerOpen : Bool
     , providerFlip : Bool
@@ -153,12 +151,7 @@ hero : Config msg -> Html msg
 hero config =
     let
         stats =
-            case config.catalog of
-                Catalog.Loaded providers ->
-                    Catalog.counts providers
-
-                Catalog.Failed _ ->
-                    { providers = 0, models = 0, vision = 0, reasoning = 0, audio = 0 }
+            Catalog.counts (Catalog.providersOf config.catalog)
     in
     div [ class "hero" ]
         [ h1 [] [ text "Crush-compatible models" ]
@@ -299,6 +292,9 @@ banner config =
                     , attributes = []
                     }
 
+        Catalog.Loading ->
+            text ""
+
         Catalog.Loaded _ ->
             text ""
 
@@ -308,6 +304,9 @@ catalogView config =
     case config.catalog of
         Catalog.Failed _ ->
             div [ class "catalog-empty" ] [ Ui.Empty.text "Unable to load the catalog." ]
+
+        Catalog.Loading ->
+            div [ class "catalog-empty" ] [ Ui.Empty.text "Loading the catalog..." ]
 
         Catalog.Loaded _ ->
             let
@@ -659,7 +658,7 @@ card config hitKey entry =
             ]
         ]
         [ div [ class "model-head" ]
-            [ mark config entry.provider
+            [ mark entry.provider
             , div [ class "model-body" ]
                 [ p [ class "model-name" ] (hl config model.name)
                 , p [ class "model-provider" ] (hl config entry.provider.name)
@@ -763,7 +762,7 @@ listRow config hitKey entry =
         ]
         [ Html.td []
             [ div [ class "model-cell" ]
-                [ mark config entry.provider
+                [ mark entry.provider
                 , div [ class "heading" ]
                     [ span [ class "name" ] (hl config model.name)
                     , span [ class "lab" ] (hl config entry.provider.name)
@@ -1060,16 +1059,10 @@ copyControl config modelId =
         ]
 
 
-mark : Config msg -> Provider -> Html msg
-mark config provider =
+mark : Provider -> Html msg
+mark provider =
     div [ class "mark" ]
-        [ case Dict.get (Provider.logoSlug provider.id) config.logos of
-            Just url ->
-                img [ Attr.src url, Attr.alt "" ] []
-
-            Nothing ->
-                text ""
-        ]
+        [ img [ Attr.src ("/producer/" ++ Provider.logoFile provider.id), Attr.alt "" ] [] ]
 
 
 nonEmpty : String -> Maybe String
@@ -1110,27 +1103,17 @@ audioIcon =
 
 visible : Config msg -> List Entry
 visible config =
-    case config.catalog of
-        Catalog.Loaded providers ->
-            Catalog.flatten providers
-                |> Logic.filter
-                    { query = config.query
-                    , provider = config.provider
-                    , vision = config.vision
-                    , audio = config.audio
-                    , reasoning = config.reasoning
-                    }
-                |> Logic.sortEntries config.sort
-
-        Catalog.Failed _ ->
-            []
+    Catalog.flatten (Catalog.providersOf config.catalog)
+        |> Logic.filter
+            { query = config.query
+            , provider = config.provider
+            , vision = config.vision
+            , audio = config.audio
+            , reasoning = config.reasoning
+            }
+        |> Logic.sortEntries config.sort
 
 
 loadedProviders : Config msg -> List Provider
 loadedProviders config =
-    case config.catalog of
-        Catalog.Loaded providers ->
-            providers
-
-        Catalog.Failed _ ->
-            []
+    Catalog.providersOf config.catalog
