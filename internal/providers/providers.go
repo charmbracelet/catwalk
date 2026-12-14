@@ -76,6 +76,9 @@ var geminiConfig []byte
 //go:embed configs/groq.json
 var groqConfig []byte
 
+//go:embed configs/hopscotch.json
+var hopscotchConfig []byte
+
 //go:embed configs/huggingface.json
 var huggingFaceConfig []byte
 
@@ -188,6 +191,7 @@ var providerRegistry = []ProviderFunc{
 	fastinoProvider,
 	fireworksProvider,
 	groqProvider,
+	hopscotchProvider,
 	huggingFaceProvider,
 	ioNetProvider,
 	mistralProvider,
@@ -317,6 +321,10 @@ func geminiProvider() catwalk.Provider {
 
 func groqProvider() catwalk.Provider {
 	return loadProviderFromConfig(groqConfig)
+}
+
+func hopscotchProvider() catwalk.Provider {
+	return loadProviderFromConfig(hopscotchConfig)
 }
 
 func huggingFaceProvider() catwalk.Provider {
