@@ -133,6 +133,9 @@ var vertexAIConfig []byte
 //go:embed configs/xai.json
 var xAIConfig []byte
 
+//go:embed configs/xiaomi-mimo.json
+var xiaomiMimoConfig []byte
+
 //go:embed configs/zai.json
 var zAIConfig []byte
 
@@ -191,6 +194,7 @@ var providerRegistry = []ProviderFunc{
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
+	xiaomiMimoProvider,
 	zhipuProvider,
 	zhipuCodingProvider,
 }
@@ -381,6 +385,10 @@ func vertexAIProvider() catwalk.Provider {
 
 func xAIProvider() catwalk.Provider {
 	return loadProviderFromConfig(xAIConfig)
+}
+
+func xiaomiMimoProvider() catwalk.Provider {
+	return loadProviderFromConfig(xiaomiMimoConfig)
 }
 
 func zAIProvider() catwalk.Provider {
