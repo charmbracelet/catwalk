@@ -48,6 +48,9 @@ decoder =
 logoSlug : String -> String
 logoSlug id =
     case id of
+        "hyper" ->
+            "charm"
+
         "gemini" ->
             "google"
 
