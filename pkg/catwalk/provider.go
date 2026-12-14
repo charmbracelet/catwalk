@@ -46,6 +46,7 @@ const (
 	InferenceProviderBedrockEurope    InferenceProvider = "bedrock-europe"
 	InferenceProviderVertexAI         InferenceProvider = "vertexai"
 	InferenceProviderXAI              InferenceProvider = "xai"
+	InferenceProviderXiaomiMimo       InferenceProvider = "xiaomi-mimo"
 	InferenceProviderZAI              InferenceProvider = "zai"
 	InferenceProviderDeepSeek         InferenceProvider = "deepseek"
 	InferenceProviderZhipu            InferenceProvider = "zhipu"
@@ -261,6 +262,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderScaleway,
 		InferenceProviderPareto,
 		InferenceProviderAMDTokenLab,
+		InferenceProviderXiaomiMimo,
 	}
 }
 
