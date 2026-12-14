@@ -1,0 +1,49 @@
+{
+  "name": "Abliterator",
+  "id": "abliterator",
+  "api_key": "$ABLITERATOR_API_KEY",
+  "api_endpoint": "https://abliterator.ai/v1",
+  "type": "completions",
+  "default_large_model_id": "kimi-k3.1-pro-abliterated",
+  "default_small_model_id": "deepseek-v4.1-flash-abliterated",
+  "models": [
+    {
+      "id": "kimi-k3.1-pro-abliterated",
+      "name": "Kimi K3.1 Pro Abliterated",
+      "pricing": { "input": 4, "output": 15, "cache_hit": 0.4 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-v4.1-flash-abliterated",
+      "name": "DeepSeek V4.1 Flash Abliterated",
+      "pricing": { "input": 0.12, "output": 0.45, "cache_hit": 0.019 },
+      "context_window": 1048576,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
