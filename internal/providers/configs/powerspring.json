@@ -85,6 +85,28 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "pricing": {
+        "input": 0.05686254,
+        "output": 0.34697754,
+        "cache_hit": 0.00348138
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "qwen3.8-27b",
       "name": "Qwen3.8-27B",
       "pricing": {
