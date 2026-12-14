@@ -2,10 +2,8 @@ module View.ThemeToggle exposing (view)
 
 {-| The theme button, ported from Gem's `Shell.themeToggle` button variant.
 
-One control, one set of strokes: the same nine paths carry every
-preference, so a change morphs each path from its current outline into
-the next instead of hiding one glyph and drawing another. The morph
-itself is `web/src/theme-toggle.ts`, driven by `data-theme-state`.
+One control, three stacked glyphs, one per preference. The active glyph
+fades and turns into place with CSS, keyed off `data-theme-state`.
 
 -}
 
@@ -44,7 +42,7 @@ view onTheme theme =
         , wide = False
         , disabled = False
         , busy = Nothing
-        , icon = Just (Html.div [ A.class "theme-toggle-glyph" ] [ glyph state ])
+        , icon = Just (Html.div [ A.class "theme-toggle-glyph" ] (List.map glyph values))
         , onClick = onTheme next
         , attributes =
             [ A.class "theme-toggle"
@@ -78,49 +76,57 @@ themeIndexIn theme themes =
         |> Maybe.withDefault 0
 
 
-{-| Three draws on one set of paths: `sun`, `sun-moon` and `moon`. A path
-carries the outline for each preference it belongs to and the preferences
-it belongs to (`show`), so a change morphs what stays and draws out or in
-what does not.
+{-| Three draws: `sun`, `sun-moon` and `moon`. A slot carries the outline
+for each preference it belongs to, so a glyph only draws the paths its
+preference needs.
 -}
-glyph : String -> Html Never
-glyph state =
+glyph : Theme -> Html Never
+glyph theme =
     Svg.svg
         [ S.viewBox "0 0 24 24"
         , S.class "theme-glyph"
+        , A.attribute "data-glyph" (stateName theme)
+        , A.attribute "aria-hidden" "true"
         , S.fill "none"
         , S.stroke "currentColor"
         , S.strokeWidth "2.25"
         , S.strokeLinecap "round"
         , S.strokeLinejoin "round"
         ]
-        (List.map (glyphPath state) glyphSlots)
+        (glyphSlots
+            |> List.filter (shows theme)
+            |> List.map (glyphPath theme)
+        )
 
 
-glyphPath : String -> GlyphSlot -> Html Never
-glyphPath state slot =
+shows : Theme -> GlyphSlot -> Bool
+shows theme slot =
+    List.member (stateName theme) slot.show
+
+
+glyphPath : Theme -> GlyphSlot -> Html Never
+glyphPath theme slot =
     Svg.path
-        [ S.d
-            (case state of
-                "light" ->
-                    slot.light
-
-                "dark" ->
-                    slot.dark
-
-                _ ->
-                    slot.system
-            )
+        [ S.d (outline theme slot)
         , S.stroke "currentColor"
         , S.strokeWidth "2.25"
         , S.strokeLinecap "round"
         , S.strokeLinejoin "round"
-        , A.attribute "data-light" slot.light
-        , A.attribute "data-system" slot.system
-        , A.attribute "data-dark" slot.dark
-        , A.attribute "data-show" (String.join " " slot.show)
         ]
         []
+
+
+outline : Theme -> GlyphSlot -> String
+outline theme slot =
+    case theme of
+        Light ->
+            slot.light
+
+        System ->
+            slot.system
+
+        Dark ->
+            slot.dark
 
 
 type alias GlyphSlot =

@@ -105,9 +105,9 @@
   }
 }
 
-// The one-button theme switcher: the kit's ghost button carrying one set of
-// paths that morph between preferences. The chrome is the library's; only the
-// glyph's box lives here.
+// The one-button theme switcher: the kit's ghost button stacking three
+// glyphs. The chrome is the library's; only the glyph's box and the
+// crossfade live here.
 .theme-toggle-glyph {
   display: grid;
   place-items: center;
@@ -116,10 +116,23 @@
 }
 
 .theme-glyph {
+  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
   color: currentColor;
+  opacity: 0;
   pointer-events: none;
+  transform: rotate(-25deg) scale(0.85);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.theme-toggle[data-theme-state="light"] .theme-glyph[data-glyph="light"],
+.theme-toggle[data-theme-state="system"] .theme-glyph[data-glyph="system"],
+.theme-toggle[data-theme-state="dark"] .theme-glyph[data-glyph="dark"] {
+  opacity: 1;
+  transform: none;
 }
 
 // The brand is the lockup artwork, so one asset carries mark and wordmark.
