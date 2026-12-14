@@ -174,15 +174,19 @@ measure toMsg dropdownId =
                         menuHeight =
                             menu.element.height
 
+                        buttonTop : Float
+                        buttonTop =
+                            button.element.y - viewport.viewport.y
+
                         spaceBelow : Float
                         spaceBelow =
                             viewport.viewport.height
-                                - button.element.y
+                                - buttonTop
                                 - button.element.height
 
                         shouldFlip : Bool
                         shouldFlip =
-                            spaceBelow < menuHeight && button.element.y > menuHeight
+                            spaceBelow < menuHeight && buttonTop > menuHeight
                     in
                     toMsg shouldFlip
 
