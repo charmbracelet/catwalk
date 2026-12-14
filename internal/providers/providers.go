@@ -10,6 +10,9 @@ import (
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
+//go:embed configs/hyper.json
+var hyperConfig []byte
+
 //go:embed configs/aihubmix.json
 var aiHubMixConfig []byte
 
@@ -144,6 +147,7 @@ type ProviderFunc func() catwalk.Provider
 
 var providerRegistry = []ProviderFunc{
 	// Let's keep the main providers at the top.
+	hyperProvider,
 	anthropicProvider,
 	openAIProvider,
 	geminiProvider,
@@ -213,6 +217,10 @@ func loadProviderFromConfig(configData []byte) catwalk.Provider {
 		return catwalk.Provider{}
 	}
 	return p
+}
+
+func hyperProvider() catwalk.Provider {
+	return loadProviderFromConfig(hyperConfig)
 }
 
 func aiHubMixProvider() catwalk.Provider {
