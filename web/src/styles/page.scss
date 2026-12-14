@@ -1017,17 +1017,13 @@
   height: 2.25rem;
   flex: none;
   border-radius: $radius-sm;
-  background: transparent;
+  background: charmtone.$butter;
   overflow: hidden;
 
   img {
     width: 1.35rem;
     height: 1.35rem;
     object-fit: contain;
-  }
-
-  &:has(img) {
-    background: charmtone.$sash;
   }
 }
 
