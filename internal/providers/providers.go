@@ -10,6 +10,9 @@ import (
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
+//go:embed configs/hyper.json
+var hyperConfig []byte
+
 //go:embed configs/aihubmix.json
 var aiHubMixConfig []byte
 
@@ -133,6 +136,9 @@ var vertexAIConfig []byte
 //go:embed configs/xai.json
 var xAIConfig []byte
 
+//go:embed configs/xiaomi-mimo.json
+var xiaomiMimoConfig []byte
+
 //go:embed configs/zai.json
 var zAIConfig []byte
 
@@ -147,6 +153,7 @@ type ProviderFunc func() catwalk.Provider
 
 var providerRegistry = []ProviderFunc{
 	// Let's keep the main providers at the top.
+	hyperProvider,
 	anthropicProvider,
 	openAIProvider,
 	geminiProvider,
@@ -191,6 +198,7 @@ var providerRegistry = []ProviderFunc{
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
+	xiaomiMimoProvider,
 	zhipuProvider,
 	zhipuCodingProvider,
 }
@@ -217,6 +225,10 @@ func loadProviderFromConfig(configData []byte) catwalk.Provider {
 		return catwalk.Provider{}
 	}
 	return p
+}
+
+func hyperProvider() catwalk.Provider {
+	return loadProviderFromConfig(hyperConfig)
 }
 
 func aiHubMixProvider() catwalk.Provider {
@@ -381,6 +393,10 @@ func vertexAIProvider() catwalk.Provider {
 
 func xAIProvider() catwalk.Provider {
 	return loadProviderFromConfig(xAIConfig)
+}
+
+func xiaomiMimoProvider() catwalk.Provider {
+	return loadProviderFromConfig(xiaomiMimoConfig)
 }
 
 func zAIProvider() catwalk.Provider {
