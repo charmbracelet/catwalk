@@ -49,6 +49,9 @@ var bedrockEuropeConfig []byte
 //go:embed configs/cerebras.json
 var cerebrasConfig []byte
 
+//go:embed configs/chaselux.json
+var chaseLuxConfig []byte
+
 //go:embed configs/chutes.json
 var chutesConfig []byte
 
@@ -174,6 +177,7 @@ var providerRegistry = []ProviderFunc{
 	bedrockUnitedStatesProvider,
 	bedrockEuropeProvider,
 	cerebrasProvider,
+	chaseLuxProvider,
 	chutesProvider,
 	coralBricksProvider,
 	copilotProvider,
@@ -273,6 +277,10 @@ func bedrockEuropeProvider() catwalk.Provider {
 
 func cerebrasProvider() catwalk.Provider {
 	return loadProviderFromConfig(cerebrasConfig)
+}
+
+func chaseLuxProvider() catwalk.Provider {
+	return loadProviderFromConfig(chaseLuxConfig)
 }
 
 func chutesProvider() catwalk.Provider {
