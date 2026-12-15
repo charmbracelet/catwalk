@@ -93,6 +93,10 @@ jobs:
         env:
           NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
 
+      - name: Lazu
+        run: go run ./cmd/lazu/main.go
+        continue-on-error: true
+
       - name: OpenCode Go
         run: go run ./cmd/opencode-go/main.go
         if: ${{ !cancelled() }}
