@@ -193,15 +193,7 @@ heroLink name url =
         , attribute "target" "_blank"
         , attribute "rel" "noopener noreferrer"
         ]
-        [ text name
-        , Html.map never externalLinkGlyph
-        ]
-
-
-externalLinkGlyph : Html Never
-externalLinkGlyph =
-    Html.span [ class "hero-link-icon", attribute "aria-hidden" "true" ]
-        [ Ui.Icon.view Ui.Icon.ExternalLink ]
+        [ text name ]
 
 
 toolbars : Config msg -> Html msg

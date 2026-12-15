@@ -85,18 +85,6 @@
     color: var(--primary);
     text-decoration-color: color-mix(in oklab, var(--primary) 55%, transparent);
   }
-
-  .hero-link-icon {
-    display: inline-flex;
-    align-items: center;
-    margin-inline-start: 0.15em;
-    vertical-align: -0.08em;
-
-    svg {
-      width: 0.72em;
-      height: 0.72em;
-    }
-  }
 }
 
 @include down(phone) {
