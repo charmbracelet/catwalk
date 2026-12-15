@@ -112,6 +112,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.007 },
+      "context_window": 1048576,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-Fast",
       "name": "DeepSeek V4.1 Flash Fast",
       "pricing": { "input": 0.6, "output": 2.4, "cache_hit": 0.014 },

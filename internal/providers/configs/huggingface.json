@@ -62,6 +62,15 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214:fireworks-ai",
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214 (fireworks-ai)",
+      "pricing": { "input": 0.15, "output": 0.6 },
+      "context_window": 1048576,
+      "default_max_tokens": 8192,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "meta-llama/Llama-3.1-8B-Instruct:groq",
       "name": "meta-llama/Llama-3.1-8B-Instruct (groq)",
       "pricing": { "input": 0.05, "output": 0.08 },
@@ -109,7 +118,7 @@
     {
       "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16:fireworks-ai",
       "name": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 (fireworks-ai)",
-      "pricing": { "input": 0.3, "output": 1.2 },
+      "pricing": { "input": 0.6, "output": 2.4 },
       "context_window": 262144,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
@@ -165,15 +174,6 @@
       "name": "tencent/Hy4-flash (fireworks-ai)",
       "pricing": { "input": 0.035, "output": 0.1405 },
       "context_window": 524288,
-      "default_max_tokens": 8192,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "thinkingmachines/Inkling-2-Small:fireworks-ai",
-      "name": "thinkingmachines/Inkling-2-Small (fireworks-ai)",
-      "pricing": { "input": 0.3, "output": 1 },
-      "context_window": 1048576,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
