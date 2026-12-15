@@ -5,7 +5,7 @@
   "api_endpoint": "https://api.koicompute.co/v1",
   "type": "completions",
   "default_large_model_id": "moonshotai/kimi-k3.1-pro",
-  "default_small_model_id": "deepseek/deepseek-v4.1-flash-1017",
+  "default_small_model_id": "deepseek/deepseek-v4.1-flash-1214",
   "models": [
     {
       "id": "moonshotai/kimi-k3.1-pro",
@@ -59,26 +59,9 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "deepseek/deepseek-v4.1-flash-1017",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "pricing": { "input": 0.02, "output": 0.12, "cache_hit": 0.001 },
-      "context_window": 1048576,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214",
-      "pricing": { "input": 0.08, "output": 0.32, "cache_hit": 0.003 },
+      "pricing": { "input": 0.02, "output": 0.12, "cache_hit": 0.001 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
