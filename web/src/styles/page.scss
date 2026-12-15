@@ -522,7 +522,7 @@
 // scroll container, so the header sticks at every width. Only when the
 // table is wider than the page (below its min-width) does the shell also
 // scroll sideways; `overflow-y` stays `clip`, so the header keeps pinning.
-@media (max-width: 1240px) {
+@include down(wide) {
   .table-shell {
     overflow-x: auto;
   }
@@ -583,6 +583,14 @@
     position: sticky;
     top: var(--sticky-h, 0px);
     z-index: $z-raised;
+
+    // Safari pins the header inside the sideways-scrolling shell, onto a row.
+    @supports (-webkit-touch-callout: none) {
+      @include down(wide) {
+        position: relative;
+        top: auto;
+      }
+    }
   }
 
   thead::before {
