@@ -154,29 +154,13 @@ hero config =
     div [ class "hero" ]
         [ h1 [] [ text "Crush-compatible models" ]
         , p [ class "lede" ]
-            [ heroLink "Catwalk" "https://charm.land/catwalk"
-            , text " is the model catalog behind "
+            [ text "A database of models vetted for compatibility with "
             , heroLink "Crush" "https://charm.land/crush"
-            , text " and "
-            , span [ class "nowrap" ]
-                [ heroLink "Hyper Inference" "https://hyper.charm.land"
-                , text ","
-                ]
-            , text " built by "
-            , span [ class "nowrap" ]
-                [ heroLink "Charm" "https://charm.land"
-                , text "."
-                ]
-            , text " Explore all available models below or on the "
-            , span [ class "nowrap" ]
-                [ heroLink "API" "/v3/providers"
-                , text ","
-                ]
-            , text " or check its "
-            , span [ class "nowrap" ]
-                [ heroLink "source code on GitHub" "https://github.com/charmbracelet/catwalk"
-                , text "."
-                ]
+            , text ". Also available as "
+            , heroLink "JSON" "/v3/providers"
+            , text ". "
+            , heroLink "Source Code" "https://github.com/charmbracelet/catwalk"
+            , text "."
             ]
         , div [ class "stats" ]
             [ Ui.Stat.view { value = Format.count stats.providers, caption = Just "providers", attributes = [] }
