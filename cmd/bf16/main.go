@@ -75,15 +75,15 @@ func parsePrice(raw string) float64 {
 	if err != nil || math.IsNaN(v) || math.IsInf(v, 0) || v < 0 {
 		return 0
 	}
-	return roundCost(v)
+	return v
 }
 
 func extractPricing(m bf16Model) catwalk.Pricing {
 	if m.BF16 != nil && m.BF16.PricingUSDPer1M != nil {
 		return catwalk.Pricing{
-			Input:    parsePrice(m.BF16.PricingUSDPer1M.Input),
-			Output:   parsePrice(m.BF16.PricingUSDPer1M.Output),
-			CacheHit: parsePrice(m.BF16.PricingUSDPer1M.CachedInput),
+			Input:    roundCost(parsePrice(m.BF16.PricingUSDPer1M.Input)),
+			Output:   roundCost(parsePrice(m.BF16.PricingUSDPer1M.Output)),
+			CacheHit: roundCost(parsePrice(m.BF16.PricingUSDPer1M.CachedInput)),
 		}
 	}
 	if m.Pricing != nil {
