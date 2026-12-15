@@ -292,15 +292,7 @@ providerMenu config =
 
 allProvidersIcon : Html Never
 allProvidersIcon =
-    svg
-        [ SvgAttr.viewBox "0 0 24 24"
-        , SvgAttr.fill "none"
-        , SvgAttr.stroke "currentColor"
-        , SvgAttr.strokeWidth "2"
-        , SvgAttr.strokeLinecap "round"
-        , SvgAttr.strokeLinejoin "round"
-        ]
-        [ path [ SvgAttr.d "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" ] [] ]
+    Html.map never (Ui.Icon.view Ui.Icon.Table)
 
 
 providerIcon : Provider -> Html Never
