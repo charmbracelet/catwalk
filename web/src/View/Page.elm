@@ -127,7 +127,7 @@ siteHeader config =
                 , externalLink "Hyper" "https://hyper.charm.land"
                 , externalLink "Catwalk" "https://charm.land/catwalk"
                 , externalLink "Charm" "https://charm.land"
-                , externalLink "API" "/v3/providers"
+                , externalLink "JSON" "/v3/providers"
                 ]
             , ThemeToggle.view config.onThemeButton config.themeButton
             ]
