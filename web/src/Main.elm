@@ -140,7 +140,10 @@ update msg model =
             in
             ( { model | providerOpen = open }
             , if open then
-                Ui.Dropdown.measure ProviderFlip "provider-menu"
+                Cmd.batch
+                    [ Ui.Dropdown.measure ProviderFlip "provider-menu"
+                    , Ui.Dropdown.focusSearch NoOp "provider-menu"
+                    ]
 
               else
                 Cmd.none

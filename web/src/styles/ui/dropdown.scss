@@ -274,6 +274,9 @@
 .dropdown.open .menu {
   opacity: 1;
   visibility: visible;
+  transition:
+    opacity $dur-base ease,
+    visibility 0s;
 }
 
 // The highlight paints a rounded inset box rather than the full row;

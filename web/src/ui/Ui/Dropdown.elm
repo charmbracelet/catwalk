@@ -5,6 +5,7 @@ module Ui.Dropdown exposing
     , Option
     , Search
     , choiceValue
+    , focusSearch
     , measure
     , option
     , optionWithIcon
@@ -201,6 +202,14 @@ measure toMsg dropdownId =
         )
 
 
+{-| Focus the menu's filter field, so opening it is enough to start typing.
+-}
+focusSearch : msg -> String -> Cmd msg
+focusSearch fallback dropdownId =
+    Browser.Dom.focus (dropdownId ++ "-search")
+        |> Task.attempt (always fallback)
+
+
 {-| Dropdown configuration. `open` and `flip` live in the parent's
 model; see the module docs for the `measure`/`subscriptions` dance
 that keeps them truthful.
@@ -393,7 +402,7 @@ view config =
             [ class "menu"
             , Attr.id (config.id ++ "-menu")
             ]
-            (searchNodes config.search
+            (searchNodes config.id config.search
                 ++ [ div [ class "menu-list" ]
                         (optionNodes filtered config.onSelect query hasAction config.selected)
                    ]
@@ -412,8 +421,8 @@ matchesQuery needle o =
 
 {-| Renders the optional search field at the top of the open menu.
 -}
-searchNodes : Maybe (Search msg) -> List (Html msg)
-searchNodes maybeSearch =
+searchNodes : String -> Maybe (Search msg) -> List (Html msg)
+searchNodes dropdownId maybeSearch =
     case maybeSearch of
         Nothing ->
             []
@@ -425,7 +434,8 @@ searchNodes maybeSearch =
             in
             [ div [ class "search" ]
                 [ input
-                    [ type_ "search"
+                    [ Attr.id (dropdownId ++ "-search")
+                    , type_ "search"
                     , class "query"
                     , placeholder cfg.placeholder
                     , value cfg.query
