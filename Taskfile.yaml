@@ -1,6 +1,13 @@
 version: '3'
 
 tasks:
+  ci:
+    desc: Run format + lint + test
+    cmds:
+      - task: format
+      - task: lint
+      - task: test
+
   lint:
     desc: Run linters
     cmds:
@@ -59,6 +66,7 @@ tasks:
     desc: Generate all provider configurations
     aliases: [generate, gen]
     cmds:
+      - task: gen:hyper
       - task: gen:aihubmix
       - task: gen:atlascloud
       - task: gen:avian
@@ -77,6 +85,11 @@ tasks:
       - task: gen:venice
       - task: gen:vercel
       - task: gen:xai
+
+  gen:hyper:
+    desc: Generate Hyper provider configurations
+    cmds:
+      - go run cmd/hyper/main.go
 
   gen:aihubmix:
     desc: Generate aihubmix provider configurations
@@ -112,6 +125,11 @@ tasks:
     desc: Generate cortecs provider configurations
     cmds:
       - go run cmd/cortecs/main.go
+
+  gen:groq:
+    desc: Generate groq provider configurations
+    cmds:
+      - go run cmd/groq/main.go
 
   gen:huggingface:
     desc: Generate huggingface provider configurations

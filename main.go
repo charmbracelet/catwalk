@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"charm.land/catwalk/v3/internal/providers"
+	"charm.land/catwalk/v3/pkg/jsonfmt"
 	"github.com/charmbracelet/x/etag"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
@@ -37,13 +38,13 @@ var (
 
 func init() {
 	var err error
-	providersJSON, err = json.MarshalIndent(providers.GetAll(), "", "  ")
+	providersJSON, err = jsonfmt.Marshal(providers.GetAll())
 	if err != nil {
 		log.Fatal("Failed to marshal providers:", err)
 	}
 	providersETag = etag.Of(providersJSON)
 
-	providersV2JSON, err = json.MarshalIndent(providers.GetAllV2(), "", "  ")
+	providersV2JSON, err = jsonfmt.Marshal(providers.GetAllV2())
 	if err != nil {
 		log.Fatal("Failed to marshal v2 providers:", err)
 	}
