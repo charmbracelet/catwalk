@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"charm.land/catwalk/v3/internal/providers"
+	"charm.land/catwalk/v3/internal/web"
 	"charm.land/catwalk/v3/pkg/jsonfmt"
 	"github.com/charmbracelet/x/etag"
 	"github.com/prometheus/client_golang/prometheus"
@@ -102,17 +103,9 @@ func main() {
 		address = ":" + address
 	}
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("/v3/providers", providersHandler(providersJSON, providersETag))
-	mux.HandleFunc("/v2/providers", providersHandler(providersV2JSON, providersV2ETag))
-	mux.HandleFunc("/providers", providersHandlerDeprecated)
-	mux.HandleFunc("/health", health)
-	mux.HandleFunc("/healthz", health)
-	mux.Handle("/metrics", promhttp.Handler())
-
 	server := &http.Server{
 		Addr:         address,
-		Handler:      mux,
+		Handler:      newMux(),
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 15 * time.Second,
 		IdleTimeout:  60 * time.Second,
@@ -122,6 +115,18 @@ func main() {
 	if err := server.ListenAndServe(); err != nil {
 		log.Fatal("Server failed to start: ", err)
 	}
+}
+
+func newMux() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/v3/providers", providersHandler(providersJSON, providersETag))
+	mux.HandleFunc("/v2/providers", providersHandler(providersV2JSON, providersV2ETag))
+	mux.HandleFunc("/providers", providersHandlerDeprecated)
+	mux.HandleFunc("/health", health)
+	mux.HandleFunc("/healthz", health)
+	mux.Handle("/metrics", promhttp.Handler())
+	mux.Handle("/", web.Handler())
+	return mux
 }
 
 func health(w http.ResponseWriter, _ *http.Request) {

@@ -1,0 +1,83 @@
+@use "tokens" as *;
+$control-border: 2px;
+// Shared height for toolbar controls so inputs and tab switchers
+// line up when they sit side by side.
+$control-height: 2.75rem;
+// The dense size used in tables, pagers, and in-row editors.
+$control-height-sm: 2.25rem;
+// The extra-small size for in-row controls that sit beside text, like
+// the profile's Edit button.
+$control-height-xs: 1.75rem;
+// The radius every toolbar control matches.
+$control-radius: 0.75rem;
+// One-line fields and dropdown triggers read as surfaces: the recessed
+// step below the page color, the same channel the tab switcher's track
+// and the search box use.
+$control-fill: var(--well);
+// Short aliases for component code.
+$mono: $font-mono;
+
+$sans: $font-sans;
+
+/// A Charmform heading or display figure: its size and its tracking set
+/// together, so a size change can't leave the tracking behind. OPTK is
+/// a custom axis with no CSS property of its own, so it rides
+/// font-variation-settings — which replaces an inherited value
+/// wholesale, so a child at body size resets it with
+/// `font-variation-settings: "OPTK" 0`.
+@mixin display-type($size) {
+  font-size: $size;
+  font-variation-settings: "OPTK" optk($size);
+}
+
+/// Numerals that matter — balances, prices, counts, table figures — in
+/// the forms that can't misread: ss04 is Charmform's unambiguous 1 (the
+/// default reads close to a 7), ss05 its 6 and 9. Never set either on
+/// the page root: the setting inherits into every key and code sample.
+@mixin figures {
+  font-feature-settings:
+    "ss04" on,
+    "ss05" on;
+}
+
+/// Keyboard focus, two flavours, following shadcn. A control with a
+/// border of its own warms it to the ring token under a 3px glow, so
+/// focus reads as one hue; a filled control carries no border — none of
+/// shadcn's filled variants do — and takes the glow alone, because a
+/// warm border there would read as a second color inside the glow. The
+/// glow hugs the border either way, so the control never shifts the
+/// layout. Attach only to `:focus-visible`: a pointer press should not
+/// ring a control.
+@mixin control-focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px tint(var(--ring), 20%);
+}
+
+/// `control-focus` for a control with no border to warm.
+@mixin control-focus-flat {
+  outline: none;
+  border-color: transparent;
+  box-shadow: 0 0 0 3px tint(var(--ring), 20%);
+}
+
+/// The destructive twin, glow alone in the danger token.
+@mixin control-focus-danger {
+  outline: none;
+  border-color: transparent;
+  box-shadow: 0 0 0 3px tint(var(--danger), 20%);
+}
+
+/// Selection: the chosen control wears the primary token on its border
+/// and in a matching glow. Deliberately not the focus ring — the two
+/// states are different facts and may both be true.
+@mixin control-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px tint(var(--primary), 20%);
+}
+
+/// Pins a control to one of the two shared heights.
+@mixin control-size($height) {
+  height: $height;
+  padding-block: 0;
+}

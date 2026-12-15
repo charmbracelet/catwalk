@@ -82,11 +82,28 @@ func TestProvidersV2ETag(t *testing.T) {
 }
 
 func newTestMux() http.Handler {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/v3/providers", providersHandler(providersJSON, providersETag))
-	mux.HandleFunc("/v2/providers", providersHandler(providersV2JSON, providersV2ETag))
-	mux.HandleFunc("/providers", providersHandlerDeprecated)
-	return mux
+	return newMux()
+}
+
+func TestIndexServesHTML(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "/", nil)
+	rec := httptest.NewRecorder()
+	newMux().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("unexpected status: %d", rec.Code)
+	}
+	body := rec.Body.String()
+	if !strings.Contains(strings.ToLower(body), "<!doctype html") {
+		t.Errorf("index should serve HTML, got %q", trimForTest(body))
+	}
+}
+
+func trimForTest(body string) string {
+	if len(body) > 120 {
+		return body[:120]
+	}
+	return body
 }
 
 func TestProvidersV2NeverReturnsV3Types(t *testing.T) {
