@@ -8,12 +8,11 @@ Is there a provider you’d like to see in Crush? Is there an existing model tha
 
 We’d love to hear your thoughts on this project. Need help? We gotchu. You can find us on:
 
-- [Twitter](https://twitter.com/charmcli)
-- [Discord][discord]
-- [Slack](https://charm.land/slack)
+- [X](https://x.com/charmcli)
+- [Bluesky](https://bsky.app/profile/charm.land)
 - [The Fediverse](https://mastodon.social/@charmcli)
-
-[discord]: https://charm.land/discord
+- [Discord](https://bsky.app/profile/charm.land)
+- [Slack](https://charm.land/slack)
 
 ## License
 
