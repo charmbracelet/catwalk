@@ -25,6 +25,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "hf:Amazon-FMR/Ergo",
+      "name": "Ergo",
+      "pricing": { "input": 1, "output": 3, "cache_hit": 0.03 },
+      "context_window": 524288,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "hf:zai-org/GLM-4.7-Flash",
       "name": "GLM 4.7 Flash",
       "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.02 },
