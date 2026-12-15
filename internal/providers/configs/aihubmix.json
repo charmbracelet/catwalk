@@ -1583,6 +1583,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.1617, "output": 0.6468, "cache_hit": 0.0032 },
+      "context_window": 1000000,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "dots-3-note-preview-free",
       "name": "Dots 3 Note Preview (free)",
       "pricing": { "input": 0, "output": 0 },
@@ -4264,6 +4281,23 @@
       "default_max_tokens": 20480,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "pricing": { "input": 0.077, "output": 0.385, "cache_hit": 0.0022 },
+      "context_window": 1048576,
+      "default_max_tokens": 524288,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "muse-ember-1.1-free",

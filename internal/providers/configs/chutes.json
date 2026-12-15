@@ -59,6 +59,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE",
+      "name": "DeepSeek-V4.1-Flash-1214-TEE",
+      "pricing": { "input": 0.35, "output": 1.4, "cache_hit": 0.049 },
+      "context_window": 1048576,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "Amazon-FMR/Ergo-TEE",
       "name": "Ergo-TEE",
       "pricing": { "input": 0.85, "output": 2.65, "cache_hit": 0.02847 },
