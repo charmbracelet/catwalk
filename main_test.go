@@ -1,11 +1,17 @@
 package main
 
 import (
+	"bytes"
+	"compress/gzip"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/molecule-man/go-brrr"
 )
 
 func TestProvidersV3Schema(t *testing.T) {
@@ -126,5 +132,154 @@ func TestProvidersV2NeverReturnsV3Types(t *testing.T) {
 		case "completions", "responses", "messages":
 			t.Errorf("provider %q has v3-only type %q", p.ID, p.Type)
 		}
+	}
+}
+
+func TestProvidersCompression(t *testing.T) {
+	mux := newTestMux()
+	bodies := make(map[string][]byte)
+
+	for _, enc := range []string{"", "gzip", "br"} {
+		req := httptest.NewRequest(http.MethodGet, "/v3/providers", nil)
+		if enc != "" {
+			req.Header.Set("Accept-Encoding", enc)
+		}
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%q: status = %d, want 200", enc, rec.Code)
+		}
+		if got := rec.Header().Get("Vary"); got != "Accept-Encoding" {
+			t.Errorf("%q: Vary = %q, want Accept-Encoding", enc, got)
+		}
+		if got := rec.Header().Get("Cache-Control"); !strings.Contains(got, "s-maxage=300") {
+			t.Errorf("%q: Cache-Control = %q, want shared caching", enc, got)
+		}
+		if got, want := rec.Header().Get("Content-Length"), strconv.Itoa(rec.Body.Len()); got != want {
+			t.Errorf("%q: Content-Length = %q, want %q", enc, got, want)
+		}
+
+		body := decodeBody(t, enc, rec.Body.Bytes())
+		bodies[enc] = body
+	}
+
+	if len(bodies["br"]) == 0 {
+		t.Fatal("empty response body")
+	}
+	if !bytes.Equal(bodies["gzip"], bodies[""]) {
+		t.Error("gzip response differs from identity")
+	}
+	if !bytes.Equal(bodies["br"], bodies[""]) {
+		t.Error("brotli response differs from identity")
+	}
+}
+
+func TestProvidersETagsArePerEncoding(t *testing.T) {
+	mux := newTestMux()
+	tags := make(map[string]string)
+
+	for _, enc := range []string{"", "gzip", "br"} {
+		req := httptest.NewRequest(http.MethodGet, "/v3/providers", nil)
+		if enc != "" {
+			req.Header.Set("Accept-Encoding", enc)
+		}
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+
+		tags[enc] = rec.Header().Get("ETag")
+		if tags[enc] == "" {
+			t.Fatalf("%q: missing ETag", enc)
+		}
+		if tags[enc] == tags[""] && enc != "" {
+			t.Errorf("%q: ETag collides with the identity representation", enc)
+		}
+	}
+
+	req := httptest.NewRequest(http.MethodGet, "/v3/providers", nil)
+	req.Header.Set("Accept-Encoding", "br")
+	req.Header.Set("If-None-Match", tags["br"])
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusNotModified {
+		t.Fatalf("status = %d, want 304", rec.Code)
+	}
+	if got := rec.Header().Get("Vary"); got != "Accept-Encoding" {
+		t.Errorf("304 Vary = %q, want Accept-Encoding", got)
+	}
+	if got := rec.Header().Get("Cache-Control"); !strings.Contains(got, "s-maxage=300") {
+		t.Errorf("304 Cache-Control = %q, want shared caching", got)
+	}
+}
+
+func TestProvidersHead(t *testing.T) {
+	req := httptest.NewRequest(http.MethodHead, "/v3/providers", nil)
+	req.Header.Set("Accept-Encoding", "br")
+	rec := httptest.NewRecorder()
+	newTestMux().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	if rec.Body.Len() != 0 {
+		t.Errorf("HEAD body length = %d, want 0", rec.Body.Len())
+	}
+	if rec.Header().Get("Content-Length") == "" {
+		t.Error("HEAD response is missing Content-Length")
+	}
+}
+
+func TestProvidersMethodNotAllowed(t *testing.T) {
+	req := httptest.NewRequest(http.MethodPost, "/v3/providers", nil)
+	rec := httptest.NewRecorder()
+	newTestMux().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("status = %d, want 405", rec.Code)
+	}
+	if got := rec.Header().Get("Allow"); got != "GET, HEAD" {
+		t.Errorf("Allow = %q, want GET, HEAD", got)
+	}
+}
+
+func TestProvidersNotAcceptable(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "/v3/providers", nil)
+	req.Header.Set("Accept-Encoding", "identity;q=0, br;q=0, gzip;q=0")
+	rec := httptest.NewRecorder()
+	newTestMux().ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusNotAcceptable {
+		t.Fatalf("status = %d, want 406", rec.Code)
+	}
+	if got := rec.Header().Get("Vary"); got != "Accept-Encoding" {
+		t.Errorf("Vary = %q, want Accept-Encoding", got)
+	}
+}
+
+func decodeBody(t *testing.T, enc string, data []byte) []byte {
+	t.Helper()
+
+	switch enc {
+	case "br":
+		body, err := brrr.Decompress(data)
+		if err != nil {
+			t.Fatalf("brotli decompress: %v", err)
+		}
+		return body
+	case "gzip":
+		reader, err := gzip.NewReader(bytes.NewReader(data))
+		if err != nil {
+			t.Fatalf("gzip reader: %v", err)
+		}
+		defer reader.Close()
+
+		body, err := io.ReadAll(reader)
+		if err != nil {
+			t.Fatalf("gzip read: %v", err)
+		}
+		return body
+	default:
+		return data
 	}
 }
