@@ -30,7 +30,7 @@ tasks:
     cmds:
       - gofumpt -w .
       - go run ./cmd/format
-      - web:format
+      - task: web:format
 
   test:
     desc: Run tests
