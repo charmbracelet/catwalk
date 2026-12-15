@@ -20,6 +20,13 @@ tasks:
     deps: [install]
     cmds:
       - bun run build
+    sources:
+      - package.json
+      - bun.lock
+      - elm.json
+      - index.html
+      - public/**/*
+      - src/**/*
 
   format:
     desc: Format Elm sources
