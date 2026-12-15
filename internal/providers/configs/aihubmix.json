@@ -1583,6 +1583,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.1617, "output": 0.6468, "cache_hit": 0.0032 },
+      "context_window": 1000000,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "dots-3-note-preview-free",
       "name": "Dots 3 Note Preview (free)",
       "pricing": { "input": 0, "output": 0 },
@@ -2307,6 +2324,23 @@
       "context_window": 65536,
       "default_max_tokens": 6553,
       "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gemini-nano-banana-3",
+      "name": "Gemini Nano Banana 3",
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
+      "context_window": 131072,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": true, "audio": false }
     },
     {
@@ -3391,6 +3425,28 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "gpt-6.3-astra",
+      "name": "GPT 6.3 Astra",
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cache_create": 10,
+        "cache_hit": 0.4
+      },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "gpt-chat-latest",
       "name": "GPT Chat",
       "pricing": { "input": 5, "output": 30, "cache_hit": 0.5 },
@@ -4183,6 +4239,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "pricing": { "input": 0.88, "output": 3.41, "cache_hit": 0.055 },
+      "context_window": 1000000,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "mistral-large-3",
       "name": "Mistral Large 3",
       "pricing": { "input": 0.5, "output": 1.5 },
@@ -4208,6 +4281,40 @@
       "default_max_tokens": 20480,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "pricing": { "input": 0.077, "output": 0.385, "cache_hit": 0.0022 },
+      "context_window": 1048576,
+      "default_max_tokens": 524288,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 524288,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "muse-spark-1.1",

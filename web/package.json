@@ -1,0 +1,20 @@
+{
+  "name": "catwalk-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "elm-format src/Main.elm src/View src/Data src/Logic.elm src/Ports.elm src/Format.elm --yes",
+    "typecheck": "elm make src/Main.elm --output=/dev/null"
+  },
+  "devDependencies": {
+    "elm": "0.19.1-6",
+    "elm-format": "^0.8.8",
+    "sass": "^1.101.0",
+    "vite": "^8.3.4",
+    "vite-plugin-elm": "^4.0.0"
+  }
+}

@@ -62,6 +62,15 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214:fireworks-ai",
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214 (fireworks-ai)",
+      "pricing": { "input": 0.15, "output": 0.6 },
+      "context_window": 1048576,
+      "default_max_tokens": 8192,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "meta-llama/Llama-3.1-8B-Instruct:groq",
       "name": "meta-llama/Llama-3.1-8B-Instruct (groq)",
       "pricing": { "input": 0.05, "output": 0.08 },
@@ -91,7 +100,7 @@
     {
       "id": "moonshotai/Kimi-K3:fireworks-ai",
       "name": "moonshotai/Kimi-K3 (fireworks-ai)",
-      "pricing": { "input": 2.1, "output": 10.5 },
+      "pricing": { "input": 1.5, "output": 7.5 },
       "context_window": 1048576,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
@@ -100,7 +109,7 @@
     {
       "id": "moonshotai/Kimi-K3.1-Pro:fireworks-ai",
       "name": "moonshotai/Kimi-K3.1-Pro (fireworks-ai)",
-      "pricing": { "input": 2, "output": 10 },
+      "pricing": { "input": 1, "output": 5 },
       "context_window": 1048576,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
@@ -118,7 +127,7 @@
     {
       "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:fireworks-ai",
       "name": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 (fireworks-ai)",
-      "pricing": { "input": 0.05, "output": 0.2 },
+      "pricing": { "input": 0.025, "output": 0.1 },
       "context_window": 262144,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
@@ -163,17 +172,8 @@
     {
       "id": "tencent/Hy4-flash:fireworks-ai",
       "name": "tencent/Hy4-flash (fireworks-ai)",
-      "pricing": { "input": 0.07, "output": 0.281 },
+      "pricing": { "input": 0.035, "output": 0.1405 },
       "context_window": 524288,
-      "default_max_tokens": 8192,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "thinkingmachines/Inkling-2-Small:fireworks-ai",
-      "name": "thinkingmachines/Inkling-2-Small (fireworks-ai)",
-      "pricing": { "input": 0.3, "output": 1 },
-      "context_window": 1048576,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
@@ -190,7 +190,7 @@
     {
       "id": "zai-org/GLM-5.3-Flash:fireworks-ai",
       "name": "zai-org/GLM-5.3-Flash (fireworks-ai)",
-      "pricing": { "input": 0.15, "output": 0.5 },
+      "pricing": { "input": 0.075, "output": 0.25 },
       "context_window": 1048576,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },

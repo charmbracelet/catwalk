@@ -1,0 +1,361 @@
+// The toast (src/Toast.elm): six docks, decked, hover fans the stack.
+
+@use "tokens" as *;
+
+@use "charmtone";
+@use "controls" as *;
+
+// A soft spring for stack movement: a little overshoot, no wobble.
+$toast-spring: $ease-spring-soft;
+
+// The deck's tinted shadow; the neutral elevations live in the tokens.
+$toast-shadow:
+  inset 0 1px 0 rgba(255, 255, 255, 0.08),
+  0 0.125rem 0.25rem rgba(charmtone.$pepper, 0.2),
+  0 0.5rem 1rem rgba(charmtone.$pepper, 0.26),
+  0 1rem 2rem rgba(charmtone.$pepper, 0.18);
+
+// The dock half sets the leave direction.
+
+// The deck: child 1 is newest; cards 4+ hide fully until hover
+// fans the stack.
+
+// Behind cards clamp to the front height and hide their content until
+// the stack fans, so collapsed peeks stay even.
+
+// column-reverse puts the overlap on every card's margin-top,
+// front card included.
+
+// Frames drive the transform; keep it out of the transition so CSS
+// doesn't lag the spring.
+
+@keyframes toast-leave {
+  to {
+    opacity: 0;
+    scale: 0.92;
+    translate: 0 var(--leave, -0.7rem);
+  }
+}
+
+// Deck count chip on the front card.
+
+.toast-count.visible {
+  opacity: 1;
+  animation: toast-count-in $dur-spring $toast-spring backwards;
+}
+
+@keyframes toast-count-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+// Icon-first entrance: one icon wide, then open to full width.
+@keyframes toast-grow-x {
+  from {
+    max-width: 2.75rem;
+  }
+
+  to {
+    max-width: 18rem;
+  }
+}
+
+@keyframes toast-pill-center {
+  from {
+    padding-inline-start: calc(50% - 0.5rem);
+  }
+
+  to {
+    padding-inline-start: 1.05rem;
+  }
+}
+
+// The center start only makes sense over a center dock.
+
+.toast {
+  position: relative;
+  border-radius: $radius-lg;
+  background: var(--card, #{charmtone.$charple});
+  color: var(--card-fg, #{charmtone.$salt});
+  box-shadow: $toast-shadow;
+  overflow: hidden;
+  margin-inline: auto;
+  animation:
+    toast-grow-x 340ms $toast-spring 180ms backwards,
+    toast-appear 360ms $toast-spring 180ms backwards;
+
+  &.is-success {
+    --sev: #{charmtone.$guac};
+    --sev-fg: #{charmtone.$salt};
+  }
+
+  &.is-error {
+    --sev: #{charmtone.$cherry};
+    --sev-fg: #{charmtone.$salt};
+  }
+
+  &.is-info {
+    --sev: #{charmtone.$dolly};
+    --sev-fg: #{charmtone.$salt};
+  }
+
+  &.is-warn {
+    --sev: #{charmtone.$zest};
+    // Lime needs dark text; every other kind reads on white.
+    --sev-fg: #{charmtone.$pepper};
+  }
+
+  .toast-pill {
+    display: flex;
+    align-items: stretch;
+    padding: 0.85rem 0.9rem 0.65rem 1.05rem;
+
+    // Keyed so a state change remounts it.
+    .toast-pill-inner {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    // A patch replays the entrance; the card keeps its size.
+    .toast-pill-row.morph {
+      animation: toast-header-in 300ms $ease-out both;
+    }
+
+    .toast-icon {
+      display: flex;
+      flex: 0 0 auto;
+      color: var(--sev, #{charmtone.$guac});
+
+      svg {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    .toast-title {
+      flex: 1;
+      margin: 0;
+      font-weight: 640;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    // Mobile only; the desktop dismisses by swiping.
+    .toast-close {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 1.5rem;
+      height: 1.5rem;
+      margin-left: auto;
+      margin-right: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      color: color-mix(
+        in srgb,
+        var(--card-fg, #{charmtone.$salt}) 65%,
+        transparent
+      );
+      cursor: pointer;
+      transition:
+        color $dur-fast ease,
+        background $dur-fast ease;
+
+      svg {
+        width: 1rem;
+        height: 1rem;
+      }
+
+      @include hover {
+        &:hover {
+          color: var(--card-fg, #{charmtone.$salt});
+          background: tint(var(--card-fg, #{charmtone.$salt}), 12%);
+        }
+      }
+
+      &:active {
+        background: color-mix(
+          in srgb,
+          var(--card-fg, #{charmtone.$salt}) 18%,
+          transparent
+        );
+      }
+
+      &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px
+          color-mix(
+            in srgb,
+            var(--card-fg, #{charmtone.$salt}) 30%,
+            transparent
+          );
+      }
+    }
+  }
+
+  .toast-desc {
+    max-height: 8rem;
+    opacity: 1;
+    overflow: hidden;
+    margin: 0;
+    padding: 0.15rem 1.05rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--card-fg, #{charmtone.$salt});
+    line-height: 1.35;
+    box-sizing: border-box;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // The catalogue's secondary compact button, recolored to the card
+  // the way modal.scss recolors it to its surface.
+  .toast-desc button.toast-action {
+    margin-top: 1rem;
+    color: var(--card-fg, #{charmtone.$salt});
+    border-color: color-mix(
+      in srgb,
+      var(--card-fg, #{charmtone.$salt}) 40%,
+      transparent
+    );
+  }
+
+  @include hover {
+    .toast-desc button.toast-action:hover {
+      border-color: #{charmtone.$julep};
+      color: #{charmtone.$julep};
+    }
+  }
+
+  // Without a description the title carries the whole message, so it
+  // wraps instead of clipping to the pill's single line.
+  &:not(.has-description) .toast-title {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  // Every pill starts the same height on the desktop, so a title-only
+  // toast stands as tall as a described one's header. Even block padding
+  // centers the row in the extra room rather than hanging it off the
+  // described pill's top-heavy padding.
+  @include up(compact) {
+    .toast-pill {
+      padding-block: 0.5rem;
+      min-height: 3.25rem;
+    }
+  }
+}
+
+// The description stays collapsed until the pill's entrance finishes
+// (180ms delay + 340ms animation), then unfurls; the fill holds the
+// collapsed state through the delay so nothing reflows mid-growth.
+.toast.has-description .toast-desc {
+  animation: toast-desc-open $dur-spring $toast-spring 520ms both;
+}
+
+@keyframes toast-desc-open {
+  from {
+    max-height: 0;
+    opacity: 0;
+    padding-bottom: 0;
+  }
+
+  to {
+    max-height: 8rem;
+    opacity: 1;
+    padding-top: 0.15rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+// Mobile: a slimmer card on the narrow viewport; --card-h moves with
+// the tightened pill padding (0.55rem around the icon, 0.65rem here).
+@include down(compact) {
+  // The API's dock survives; the geometry is responsive.
+
+  // The icon-width card hugs the dock.
+  .pos-top-left .toast,
+  .pos-bottom-left .toast {
+    margin-inline: 0 auto;
+  }
+
+  .pos-top-right .toast,
+  .pos-bottom-right .toast {
+    margin-inline: auto 0;
+  }
+
+  .toast .toast-pill {
+    padding: 0.55rem 0.45rem 0.55rem 0.9rem;
+  }
+
+  // The title holds one clipped line through the entrance, then wraps.
+  .toast .toast-pill .toast-title {
+    white-space: normal;
+    animation: toast-unwrap 1ms linear 530ms both;
+  }
+
+  .toast .toast-pill .toast-close {
+    display: flex;
+    height: 1.5rem;
+    margin-top: 0;
+  }
+
+  // The row stays centered as the title unwraps.
+  .toast .toast-pill .toast-pill-row {
+    align-items: center;
+  }
+
+  .toast .toast-desc {
+    font-size: 0.75rem;
+    padding-inline: 0.9rem;
+  }
+}
+
+@keyframes toast-unwrap {
+  from {
+    white-space: nowrap;
+  }
+
+  to {
+    white-space: normal;
+  }
+}
+
+@keyframes toast-appear {
+  from {
+    opacity: 0;
+    translate: 0 var(--leave, 0.7rem);
+  }
+}
+
+@keyframes toast-header-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
