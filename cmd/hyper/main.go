@@ -102,7 +102,7 @@ func main() {
 	}
 
 	for _, model := range modelsResp.Data {
-		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingAlways}
 		if len(model.Reasoning.EffortLevels) > 0 {
 			effortLevels := make([]catwalk.EffortLevel, 0, len(model.Reasoning.EffortLevels))
 			for _, level := range model.Reasoning.EffortLevels {
