@@ -159,7 +159,7 @@ hero config =
             , text ". Also available as "
             , heroLink "JSON" "/v3/providers"
             , text ". "
-            , heroLink "Source Code" "https://github.com/charmbracelet/catwalk"
+            , heroLink "Source code" "https://charm.land/catwalk"
             , text "."
             ]
         , div [ class "stats" ]
