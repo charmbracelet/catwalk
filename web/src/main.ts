@@ -58,7 +58,12 @@ document.addEventListener(
   true,
 );
 
-function syncHeadScroll() {
+const hasScrollTimeline = CSS.supports("timeline-scope", "--table-x");
+
+function syncHeadFallback() {
+  if (hasScrollTimeline) {
+    return;
+  }
   const body = document.querySelector(".catalog-table-body-wrap");
   const headTable = document.querySelector(
     ".catalog-table-head-wrap .catalog-table",
@@ -68,26 +73,28 @@ function syncHeadScroll() {
   }
 }
 
-document.addEventListener(
-  "scroll",
-  (event) => {
-    const target = event.target;
-    if (
-      target instanceof HTMLElement &&
-      target.classList.contains("catalog-table-body-wrap")
-    ) {
-      syncHeadScroll();
-    }
-  },
-  { capture: true, passive: true },
-);
+if (!hasScrollTimeline) {
+  document.addEventListener(
+    "scroll",
+    (event) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.classList.contains("catalog-table-body-wrap")
+      ) {
+        syncHeadFallback();
+      }
+    },
+    { capture: true, passive: true },
+  );
+}
 
 let viewportRaf = 0;
 let lastKey = "";
 
 function sendViewport() {
   viewportRaf = 0;
-  syncHeadScroll();
+  syncHeadFallback();
   const catalog = document.getElementById("catalog");
   const scrollY = Math.round(window.scrollY);
   const width = catalog ? catalog.clientWidth : window.innerWidth;
