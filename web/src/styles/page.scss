@@ -209,8 +209,12 @@
   top: 0;
   z-index: $z-bar;
   margin-inline: -0.5rem;
-  padding: 0.75rem 0.5rem 0;
+  padding: 0.75rem 0.5rem 0.75rem;
   background: var(--bg);
+
+  &:has(.catalog-table-head-wrap) {
+    padding-bottom: 0;
+  }
 }
 
 .toolbar {
@@ -219,7 +223,7 @@
   justify-content: space-between;
   gap: 0.65rem 1rem;
   flex-wrap: wrap;
-  margin-block-end: 0.85rem;
+  margin-bottom: 0;
 }
 
 .toggles {
@@ -518,6 +522,7 @@ html,
 }
 
 .catalog-table-head-wrap {
+  margin-top: 0.75rem;
   border: 1px solid var(--frame);
   border-radius: calc(0.75rem * var(--squircle-scale, 1))
     calc(0.75rem * var(--squircle-scale, 1)) 0 0;
