@@ -21,9 +21,20 @@ function applyTheme(pref: string) {
   document.documentElement.dataset.theme = resolvedTheme(pref);
 }
 
+function readFilters() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    provider: params.get("provider") ?? "",
+    search: params.get("search") ?? "",
+    vision: params.get("vision") === "1",
+    audio: params.get("audio") === "1",
+    view: params.get("view") === "card" ? "card" : "",
+  };
+}
+
 const app = Elm.Main.init({
   node: document.getElementById("app"),
-  flags: { theme: readTheme() },
+  flags: { theme: readTheme(), ...readFilters() },
 });
 
 app.ports.saveTheme.subscribe((theme: string) => {
@@ -42,6 +53,27 @@ app.ports.saveTheme.subscribe((theme: string) => {
 
 app.ports.copyToClipboard.subscribe((text: string) => {
   void navigator.clipboard.writeText(text);
+});
+
+let filtersTimer = 0;
+
+app.ports.syncFilters.subscribe((filters) => {
+  window.clearTimeout(filtersTimer);
+  filtersTimer = window.setTimeout(() => {
+    const params = new URLSearchParams();
+    if (filters.provider) params.set("provider", filters.provider);
+    if (filters.search) params.set("search", filters.search);
+    if (filters.vision) params.set("vision", "1");
+    if (filters.audio) params.set("audio", "1");
+    if (filters.card) params.set("view", "card");
+    const query = params.toString();
+    const search = query ? `?${query}` : "";
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + search + window.location.hash,
+    );
+  }, 50);
 });
 
 document.addEventListener(

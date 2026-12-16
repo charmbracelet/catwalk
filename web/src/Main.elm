@@ -25,6 +25,11 @@ main =
 
 type alias Flags =
     { theme : String
+    , provider : String
+    , search : String
+    , vision : Bool
+    , audio : Bool
+    , view : String
     }
 
 
@@ -72,18 +77,33 @@ type Msg
 init : Flags -> ( Model, Cmd Msg )
 init flags =
     let
+        initialLayout =
+            if flags.view == "card" then
+                Logic.Grid
+
+            else
+                Logic.List
+
         model =
             { catalog = Catalog.Loading
             , filtered = Array.empty
             , slice = Logic.emptySlice
-            , query = ""
-            , provider = ""
+            , query = flags.search
+            , provider = flags.provider
             , providerOpen = False
             , providerFlip = False
             , providerSearch = ""
-            , vision = False
-            , audio = False
-            , layoutTabs = Ui.Tabs.init "layout-tabs" 0 Logic.List
+            , vision = flags.vision
+            , audio = flags.audio
+            , layoutTabs =
+                Ui.Tabs.init "layout-tabs"
+                    (if initialLayout == Logic.Grid then
+                        1
+
+                     else
+                        0
+                    )
+                    initialLayout
             , themeButton = Logic.themeFromFlag flags.theme
             , copy = Ui.CopyButton.init
             , hoveredCap = Nothing
@@ -130,14 +150,32 @@ refilter model =
     syncSlice { model | filtered = filtered }
 
 
+syncFiltersOf : Model -> Ports.SyncFilters
+syncFiltersOf model =
+    { provider = model.provider
+    , search = model.query
+    , vision = model.vision
+    , audio = model.audio
+    , card = model.layoutTabs.active == Logic.Grid
+    }
+
+
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
     case msg of
         QueryChanged query ->
-            ( refilter { model | query = query }, Cmd.none )
+            let
+                next =
+                    refilter { model | query = query }
+            in
+            ( next, Ports.syncFilters (syncFiltersOf next) )
 
         ClearQuery ->
-            ( refilter { model | query = "" }, Cmd.none )
+            let
+                next =
+                    refilter { model | query = "" }
+            in
+            ( next, Ports.syncFilters (syncFiltersOf next) )
 
         ToggleProviderMenu ->
             let
@@ -156,14 +194,16 @@ update msg model =
             )
 
         SelectProvider provider ->
-            ( refilter
-                { model
-                    | provider = provider
-                    , providerOpen = False
-                    , providerSearch = ""
-                }
-            , Cmd.none
-            )
+            let
+                next =
+                    refilter
+                        { model
+                            | provider = provider
+                            , providerOpen = False
+                            , providerSearch = ""
+                        }
+            in
+            ( next, Ports.syncFilters (syncFiltersOf next) )
 
         ProviderSearch query ->
             ( { model | providerSearch = query }, Cmd.none )
@@ -178,17 +218,38 @@ update msg model =
             ( { model | providerFlip = flip }, Cmd.none )
 
         ToggleVision ->
-            ( refilter { model | vision = not model.vision }, Cmd.none )
+            let
+                next =
+                    refilter { model | vision = not model.vision }
+            in
+            ( next, Ports.syncFilters (syncFiltersOf next) )
 
         ToggleAudio ->
-            ( refilter { model | audio = not model.audio }, Cmd.none )
+            let
+                next =
+                    refilter { model | audio = not model.audio }
+            in
+            ( next, Ports.syncFilters (syncFiltersOf next) )
 
         LayoutTabsMsg sub ->
             let
                 ( tabs, cmd ) =
                     Ui.Tabs.update sub model.layoutTabs
             in
-            ( syncSlice { model | layoutTabs = tabs }, Cmd.map LayoutTabsMsg cmd )
+            if tabs.active /= model.layoutTabs.active then
+                let
+                    next =
+                        syncSlice { model | layoutTabs = tabs }
+                in
+                ( next
+                , Cmd.batch
+                    [ Cmd.map LayoutTabsMsg cmd
+                    , Ports.syncFilters (syncFiltersOf next)
+                    ]
+                )
+
+            else
+                ( syncSlice { model | layoutTabs = tabs }, Cmd.map LayoutTabsMsg cmd )
 
         ThemeSelected theme ->
             ( { model | themeButton = theme }
