@@ -1,4 +1,16 @@
-port module Ports exposing (Viewport, copyToClipboard, onViewport, saveTheme)
+port module Ports exposing (SyncFilters, Viewport, copyToClipboard, onViewport, saveTheme, syncFilters)
+
+
+type alias SyncFilters =
+    { provider : String
+    , search : String
+    , vision : Bool
+    , audio : Bool
+    , card : Bool
+    }
+
+
+port syncFilters : SyncFilters -> Cmd msg
 
 
 type alias Viewport =
