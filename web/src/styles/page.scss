@@ -318,14 +318,10 @@
   z-index: $z-local;
 
   &.top {
-    top: 0;
+    position: absolute;
+    top: 100%;
     background: linear-gradient(to bottom, var(--bg), transparent);
     opacity: 0;
-    transition: opacity 150ms ease;
-
-    &.visible {
-      opacity: 1;
-    }
   }
 
   &.bottom {
@@ -501,9 +497,29 @@ body,
   }
 }
 
+@keyframes edge-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @supports (timeline-scope: --table-x) {
   .home-landing {
-    timeline-scope: --table-x;
+    timeline-scope: --table-x, --hero;
+  }
+
+  .hero {
+    view-timeline: --hero block;
+  }
+
+  .edge-fade.top {
+    animation: edge-fade-in linear both;
+    animation-timeline: --hero;
+    animation-range: exit 85% exit 100%;
   }
 
   .catalog-table-body-wrap {

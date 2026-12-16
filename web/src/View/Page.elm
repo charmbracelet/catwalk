@@ -84,6 +84,11 @@ view config =
 
               else
                 text ""
+            , if config.layoutTabs.active == Logic.Grid then
+                div [ class "edge-fade top", attribute "aria-hidden" "true" ] []
+
+              else
+                text ""
             ]
         , main_ [ id "catalog" ]
             [ catalogView config ]
