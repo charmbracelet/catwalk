@@ -149,7 +149,7 @@ rowStride : Layout -> Float
 rowStride layout =
     case layout of
         List ->
-            rem 3.5
+            rem 3.75
 
         Grid ->
             rem (20.25 + 0.85)

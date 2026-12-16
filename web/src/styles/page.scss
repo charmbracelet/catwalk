@@ -344,7 +344,9 @@
 }
 
 html,
-#catalog {
+body,
+#catalog,
+.catalog-table-body-wrap {
   overflow-anchor: none;
 }
 
@@ -564,7 +566,7 @@ html,
 
     &:not(.is-head) {
       box-sizing: border-box;
-      height: 3.5rem;
+      height: 3.75rem;
       transition: background 125ms ease;
 
       &:last-child {
