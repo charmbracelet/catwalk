@@ -493,11 +493,10 @@ html,
   border-radius: calc(0.75rem * var(--squircle-scale, 1))
     calc(0.75rem * var(--squircle-scale, 1)) 0 0;
   background: var(--bg);
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow: hidden;
 
-  &::-webkit-scrollbar {
-    display: none;
+  .catalog-table {
+    will-change: transform;
   }
 }
 
@@ -510,6 +509,7 @@ html,
 
   @include down(wide) {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
   }
 }

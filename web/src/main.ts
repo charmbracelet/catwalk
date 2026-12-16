@@ -58,48 +58,28 @@ document.addEventListener(
   true,
 );
 
-let syncSource: "head" | "body" | null = null;
-let syncRaf = 0;
-
-function mirrorScroll(
-  source: "head" | "body",
-  from: HTMLElement,
-  to: HTMLElement,
-) {
-  if (syncSource && syncSource !== source) {
-    return;
+function syncHeadScroll() {
+  const body = document.querySelector(".catalog-table-body-wrap");
+  const headTable = document.querySelector(
+    ".catalog-table-head-wrap .catalog-table",
+  );
+  if (body instanceof HTMLElement && headTable instanceof HTMLElement) {
+    headTable.style.transform = `translate3d(${-body.scrollLeft}px, 0, 0)`;
   }
-  if (Math.abs(to.scrollLeft - from.scrollLeft) < 1) {
-    return;
-  }
-  syncSource = source;
-  to.scrollLeft = from.scrollLeft;
-  cancelAnimationFrame(syncRaf);
-  syncRaf = requestAnimationFrame(() => {
-    syncSource = null;
-  });
 }
 
 document.addEventListener(
   "scroll",
   (event) => {
     const target = event.target;
-    if (!(target instanceof HTMLElement)) {
-      return;
-    }
-    if (target.classList.contains("catalog-table-body-wrap")) {
-      const head = document.querySelector(".catalog-table-head-wrap");
-      if (head instanceof HTMLElement) {
-        mirrorScroll("body", target, head);
-      }
-    } else if (target.classList.contains("catalog-table-head-wrap")) {
-      const body = document.querySelector(".catalog-table-body-wrap");
-      if (body instanceof HTMLElement) {
-        mirrorScroll("head", target, body);
-      }
+    if (
+      target instanceof HTMLElement &&
+      target.classList.contains("catalog-table-body-wrap")
+    ) {
+      syncHeadScroll();
     }
   },
-  true,
+  { capture: true, passive: true },
 );
 
 let viewportRaf = 0;
@@ -107,6 +87,7 @@ let lastKey = "";
 
 function sendViewport() {
   viewportRaf = 0;
+  syncHeadScroll();
   const catalog = document.getElementById("catalog");
   const scrollY = Math.round(window.scrollY);
   const width = catalog ? catalog.clientWidth : window.innerWidth;
