@@ -58,80 +58,25 @@ document.addEventListener(
   true,
 );
 
-function isTypingTarget(el: Element | null): boolean {
-  if (!(el instanceof HTMLElement)) {
-    return false;
-  }
-  const tag = el.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    el.isContentEditable
-  );
-}
+let syncSource: "head" | "body" | null = null;
+let syncRaf = 0;
 
-document.addEventListener(
-  "keydown",
-  (e) => {
-    const incomingFind = app.ports.incomingFind;
-    if (!incomingFind) {
-      return;
-    }
-
-    const key = e.key.toLowerCase();
-    const mod = e.ctrlKey || e.metaKey;
-
-    if (mod && key === "f") {
-      e.preventDefault();
-      incomingFind.send("open");
-      return;
-    }
-
-    if (e.key === "/" && !isTypingTarget(document.activeElement)) {
-      e.preventDefault();
-      incomingFind.send("open");
-      return;
-    }
-
-    if (e.key === "F3" || (mod && key === "g")) {
-      e.preventDefault();
-      incomingFind.send(e.shiftKey ? "prev" : "next");
-    }
-  },
-  true,
-);
-
-function sendScroll() {
-  const incoming = app.ports.incomingScroll;
-  if (!incoming) {
+function mirrorScroll(
+  source: "head" | "body",
+  from: HTMLElement,
+  to: HTMLElement,
+) {
+  if (syncSource && syncSource !== source) {
     return;
   }
-  const catalog = document.getElementById("catalog");
-  const sticky = document.querySelector(".catalog-sticky");
-  const wrap = document.getElementById("models-scroll");
-  incoming.send({
-    y: window.scrollY,
-    width: catalog ? catalog.clientWidth : window.innerWidth,
-    height: window.innerHeight,
-    catalogTop: catalog
-      ? catalog.getBoundingClientRect().top + window.scrollY
-      : 0,
-    sticky: sticky ? sticky.getBoundingClientRect().height : 0,
-    tableY: wrap instanceof HTMLElement ? wrap.scrollTop : 0,
-    tableH: wrap instanceof HTMLElement ? wrap.clientHeight : 0,
-  });
-}
-
-let scrollFrame = 0;
-
-function scheduleScroll() {
-  if (scrollFrame !== 0) {
+  if (Math.abs(to.scrollLeft - from.scrollLeft) < 1) {
     return;
   }
-  scrollFrame = requestAnimationFrame(() => {
-    scrollFrame = 0;
-    sendScroll();
+  syncSource = source;
+  to.scrollLeft = from.scrollLeft;
+  cancelAnimationFrame(syncRaf);
+  syncRaf = requestAnimationFrame(() => {
+    syncSource = null;
   });
 }
 
@@ -139,16 +84,54 @@ document.addEventListener(
   "scroll",
   (event) => {
     const target = event.target;
-    if (target instanceof Element && target.closest(".dropdown")) {
+    if (!(target instanceof HTMLElement)) {
       return;
     }
-    scheduleScroll();
+    if (target.classList.contains("catalog-table-body-wrap")) {
+      const head = document.querySelector(".catalog-table-head-wrap");
+      if (head instanceof HTMLElement) {
+        mirrorScroll("body", target, head);
+      }
+    } else if (target.classList.contains("catalog-table-head-wrap")) {
+      const body = document.querySelector(".catalog-table-body-wrap");
+      if (body instanceof HTMLElement) {
+        mirrorScroll("head", target, body);
+      }
+    }
   },
   true,
 );
 
-window.addEventListener("resize", scheduleScroll);
-scheduleScroll();
+let viewportRaf = 0;
+let lastKey = "";
+
+function sendViewport() {
+  viewportRaf = 0;
+  const catalog = document.getElementById("catalog");
+  const scrollY = Math.round(window.scrollY);
+  const width = catalog ? catalog.clientWidth : window.innerWidth;
+  const height = window.innerHeight;
+  const catalogTop = catalog
+    ? Math.round(catalog.getBoundingClientRect().top + window.scrollY)
+    : 0;
+  const key = `${scrollY}:${width}:${height}:${catalogTop}`;
+  if (key === lastKey) {
+    return;
+  }
+  lastKey = key;
+  app.ports.onViewport.send({ scrollY, width, height, catalogTop });
+}
+
+function scheduleViewport() {
+  if (viewportRaf !== 0) {
+    return;
+  }
+  viewportRaf = requestAnimationFrame(sendViewport);
+}
+
+window.addEventListener("scroll", scheduleViewport, { passive: true });
+window.addEventListener("resize", scheduleViewport, { passive: true });
+scheduleViewport();
 
 window
   .matchMedia("(prefers-color-scheme: dark)")

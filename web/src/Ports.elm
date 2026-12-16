@@ -1,4 +1,12 @@
-port module Ports exposing (copyToClipboard, incomingFind, incomingScroll, saveTheme)
+port module Ports exposing (Viewport, copyToClipboard, onViewport, saveTheme)
+
+
+type alias Viewport =
+    { scrollY : Float
+    , width : Float
+    , height : Float
+    , catalogTop : Float
+    }
 
 
 port copyToClipboard : String -> Cmd msg
@@ -7,7 +15,4 @@ port copyToClipboard : String -> Cmd msg
 port saveTheme : String -> Cmd msg
 
 
-port incomingFind : (String -> msg) -> Sub msg
-
-
-port incomingScroll : ({ y : Float, width : Float, height : Float, catalogTop : Float, sticky : Float, tableY : Float, tableH : Float } -> msg) -> Sub msg
+port onViewport : (Viewport -> msg) -> Sub msg
