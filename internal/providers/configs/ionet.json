@@ -13,7 +13,17 @@
       "pricing": { "input": 1.176, "output": 3.528, "cache_hit": 0.588 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -22,7 +32,15 @@
       "pricing": { "input": 0.42475, "output": 0.8, "cache_hit": 0.21237 },
       "context_window": 163840,
       "default_max_tokens": 16384,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -31,7 +49,15 @@
       "pricing": { "input": 0.129, "output": 0.286, "cache_hit": 0.0645 },
       "context_window": 32768,
       "default_max_tokens": 3276,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -40,7 +66,15 @@
       "pricing": { "input": 0.6, "output": 1.8, "cache_hit": 0.3 },
       "context_window": 262100,
       "default_max_tokens": 65536,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -49,7 +83,16 @@
       "pricing": { "input": 0.1198, "output": 0.2356, "cache_hit": 0.0599 },
       "context_window": 262100,
       "default_max_tokens": 65536,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -58,7 +101,15 @@
       "pricing": { "input": 1.33482, "output": 2.72338, "cache_hit": 0.66741 },
       "context_window": 1048576,
       "default_max_tokens": 600000,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -67,7 +118,16 @@
       "pricing": { "input": 1.268, "output": 4.492, "cache_hit": 0.634 },
       "context_window": 1048576,
       "default_max_tokens": 393216,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -76,7 +136,15 @@
       "pricing": { "input": 0.322, "output": 1.318, "cache_hit": 0.161 },
       "context_window": 1048320,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -85,7 +153,15 @@
       "pricing": { "input": 0.517, "output": 2.068, "cache_hit": 0.2585 },
       "context_window": 262124,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -94,7 +170,15 @@
       "pricing": { "input": 0.1033, "output": 0.3099, "cache_hit": 0.05165 },
       "context_window": 256000,
       "default_max_tokens": 25600,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -103,7 +187,15 @@
       "pricing": { "input": 0.193, "output": 0.376, "cache_hit": 0.0965 },
       "context_window": 262144,
       "default_max_tokens": 16384,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -121,7 +213,7 @@
       "pricing": { "input": 0.35, "output": 1, "cache_hit": 0.175 },
       "context_window": 430000,
       "default_max_tokens": 43000,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -130,7 +222,7 @@
       "pricing": { "input": 0.5066, "output": 0.9946, "cache_hit": 0.2533 },
       "context_window": 128000,
       "default_max_tokens": 12800,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -139,7 +231,15 @@
       "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.15 },
       "context_window": 196600,
       "default_max_tokens": 19660,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -148,7 +248,15 @@
       "pricing": { "input": 0.55, "output": 2.75, "cache_hit": 0.275 },
       "context_window": 262144,
       "default_max_tokens": 26214,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -157,7 +265,15 @@
       "pricing": { "input": 0.7696, "output": 3.582, "cache_hit": 0.3848 },
       "context_window": 262142,
       "default_max_tokens": 26214,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -166,7 +282,7 @@
       "pricing": { "input": 1.006, "output": 4.5, "cache_hit": 0.503 },
       "context_window": 262144,
       "default_max_tokens": 26214,
-      "reasoning": { "thinking": "never" },
+      "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -175,7 +291,15 @@
       "pricing": { "input": 2.284, "output": 16.35, "cache_hit": 1.142 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -184,7 +308,15 @@
       "pricing": { "input": 2.6506, "output": 12.8676, "cache_hit": 1.3253 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -193,7 +325,15 @@
       "pricing": { "input": 0.042, "output": 0.1532, "cache_hit": 0.021 },
       "context_window": 262144,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -202,7 +342,15 @@
       "pricing": { "input": 0.16, "output": 0.494, "cache_hit": 0.08 },
       "context_window": 262144,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -214,9 +362,13 @@
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "minimal", "display": "Minimal" },
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
       },
@@ -231,9 +383,13 @@
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "minimal", "display": "Minimal" },
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
       },
@@ -254,7 +410,15 @@
       "pricing": { "input": 0.4, "output": 3.42, "cache_hit": 0.2 },
       "context_window": 32768,
       "default_max_tokens": 3276,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -263,7 +427,15 @@
       "pricing": { "input": 0.124, "output": 0.984, "cache_hit": 0.062 },
       "context_window": 262144,
       "default_max_tokens": 26214,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -272,7 +444,15 @@
       "pricing": { "input": 0.5036, "output": 2.5968, "cache_hit": 0.2518 },
       "context_window": 65536,
       "default_max_tokens": 6553,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -281,7 +461,16 @@
       "pricing": { "input": 0.072, "output": 0.428, "cache_hit": 0.036 },
       "context_window": 262144,
       "default_max_tokens": 65536,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -290,7 +479,15 @@
       "pricing": { "input": 0.35, "output": 1.12, "cache_hit": 0.175 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -299,7 +496,15 @@
       "pricing": { "input": 0.117, "output": 0.428, "cache_hit": 0.0585 },
       "context_window": 262144,
       "default_max_tokens": 65536,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -308,7 +513,15 @@
       "pricing": { "input": 0.2075, "output": 0.41, "cache_hit": 0.10375 },
       "context_window": 1048320,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -317,7 +530,15 @@
       "pricing": { "input": 0.5, "output": 1.93333, "cache_hit": 0.25 },
       "context_window": 131072,
       "default_max_tokens": 13107,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -326,7 +547,15 @@
       "pricing": { "input": 0.44, "output": 1.78333, "cache_hit": 0.22 },
       "context_window": 202752,
       "default_max_tokens": 20275,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -335,7 +564,15 @@
       "pricing": { "input": 0.0605, "output": 0.4, "cache_hit": 0.03025 },
       "context_window": 200000,
       "default_max_tokens": 20000,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -344,7 +581,15 @@
       "pricing": { "input": 0.85, "output": 2.622, "cache_hit": 0.425 },
       "context_window": 202752,
       "default_max_tokens": 20275,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -353,7 +598,15 @@
       "pricing": { "input": 1.15988, "output": 3.64448, "cache_hit": 0.57994 },
       "context_window": 202750,
       "default_max_tokens": 32768,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -362,7 +615,14 @@
       "pricing": { "input": 1.438, "output": 6, "cache_hit": 0.719 },
       "context_window": 262144,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "xhigh"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -371,7 +631,15 @@
       "pricing": { "input": 1.827, "output": 5.742, "cache_hit": 0.9135 },
       "context_window": 262144,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -380,7 +648,15 @@
       "pricing": { "input": 0.264, "output": 0.869, "cache_hit": 0.132 },
       "context_window": 262144,
       "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -389,7 +665,15 @@
       "pricing": { "input": 0.17, "output": 0.98, "cache_hit": 0.085 },
       "context_window": 131070,
       "default_max_tokens": 13107,
-      "reasoning": { "thinking": "toggleable" },
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     }
   ]
