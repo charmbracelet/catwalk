@@ -85,18 +85,6 @@
     color: var(--primary);
     text-decoration-color: color-mix(in oklab, var(--primary) 55%, transparent);
   }
-
-  .hero-link-icon {
-    display: inline-flex;
-    align-items: center;
-    margin-inline-start: 0.15em;
-    vertical-align: -0.08em;
-
-    svg {
-      width: 0.72em;
-      height: 0.72em;
-    }
-  }
 }
 
 @include down(phone) {
@@ -173,14 +161,14 @@
 .hero {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.85rem;
   padding-block: 2rem;
   margin-block-end: 1.5rem;
-  text-align: center;
+  text-align: left;
 
   h1 {
-    margin: 0 auto;
+    margin: 0;
     max-width: 18ch;
     font-size: 2.75rem;
     font-weight: 760;
@@ -198,24 +186,20 @@
   }
 
   .lede {
-    margin: 0 auto;
+    margin: 0;
     max-width: 42rem;
     color: var(--muted);
     font-size: 1.0625rem;
     line-height: 1.3;
     text-wrap: pretty;
-    text-align: center;
-  }
-
-  .lede .nowrap {
-    white-space: nowrap;
+    text-align: left;
   }
 }
 
 .stats {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1.25rem 1.75rem;
   margin-block-start: 0.5rem;
 }
@@ -225,8 +209,12 @@
   top: 0;
   z-index: $z-bar;
   margin-inline: -0.5rem;
-  padding: 0.75rem 0.5rem 0.5rem;
+  padding: 0.75rem 0.5rem 0.75rem;
   background: var(--bg);
+
+  &:has(.catalog-table-head-wrap) {
+    padding-bottom: 0;
+  }
 }
 
 .toolbar {
@@ -235,7 +223,7 @@
   justify-content: space-between;
   gap: 0.65rem 1rem;
   flex-wrap: wrap;
-  margin-block-end: 0.65rem;
+  margin-bottom: 0;
 }
 
 .toggles {
@@ -330,14 +318,10 @@
   z-index: $z-local;
 
   &.top {
-    top: 0;
+    position: absolute;
+    top: 100%;
     background: linear-gradient(to bottom, var(--bg), transparent);
     opacity: 0;
-    transition: opacity 150ms ease;
-
-    &.visible {
-      opacity: 1;
-    }
   }
 
   &.bottom {
@@ -355,7 +339,10 @@
   overflow: hidden;
 }
 
-.catalog-scroll {
+html,
+body,
+#catalog,
+.catalog-table-body-wrap {
   overflow-anchor: none;
 }
 
@@ -407,11 +394,7 @@
   flex-direction: column;
   gap: 0.7rem;
   width: 100%;
-  // Uniform height so the virtualized row stride stays exact. Tall
-  // enough for the longest card (four cost rows + a wrapped ladder);
-  // shorter cards breathe in the slack.
-  height: 20.25rem;
-  contain: content;
+  height: 20.5rem;
   margin: 0;
   padding: 1.05rem 1.15rem;
   border: 0;
@@ -420,7 +403,6 @@
   color: inherit;
   text-align: start;
   font: inherit;
-  overflow: hidden;
 
   .model-head,
   .model-id,
@@ -490,6 +472,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.3rem 0.7rem;
+  margin-block-start: auto;
   padding-block-start: 0.6rem;
   border-top: 1px solid color-mix(in oklab, var(--fg) 8%, transparent);
   font-size: 0.875rem;
@@ -500,139 +483,136 @@
 
   .spec-value.soft {
     font-size: 0.8125rem;
+    white-space: normal;
   }
 }
 
-.table-shell {
-  border-radius: calc(0.75rem * var(--squircle-scale, 1));
+@keyframes table-head-x {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(100cqi - 100%));
+  }
+}
+
+@keyframes edge-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@supports (timeline-scope: --table-x) {
+  .home-landing {
+    timeline-scope: --table-x, --hero;
+  }
+
+  .hero {
+    view-timeline: --hero block;
+  }
+
+  .edge-fade.top {
+    animation: edge-fade-in linear both;
+    animation-timeline: --hero;
+    animation-range: exit 85% exit 100%;
+  }
+
+  .catalog-table-body-wrap {
+    scroll-timeline: --table-x x;
+  }
+
+  .catalog-table-head-wrap {
+    container-type: inline-size;
+
+    .catalog-table {
+      animation: table-head-x linear both;
+      animation-timeline: --table-x;
+    }
+  }
+}
+
+.catalog-table-head-wrap {
+  margin-top: 0.75rem;
+  border: 1px solid var(--frame);
+  border-radius: calc(0.75rem * var(--squircle-scale, 1))
+    calc(0.75rem * var(--squircle-scale, 1)) 0 0;
   background: var(--bg);
-  // The frame lives on the shell (left, right, bottom; the header paints
-  // the top). Painted here it is fixed: it never scrolls away with the
-  // virtualized rows or with a wide table's horizontal scroll, so the
-  // side rules stay continuous. `overflow: clip` rounds every corner.
-  box-shadow:
-    inset 1px 0 0 var(--frame),
-    inset -1px 0 0 var(--frame),
-    inset 0 -1px 0 var(--frame);
-  overflow: clip;
+  overflow: hidden;
 }
 
-// The header is the table's own <thead>, sticky against the page. The
-// shell's `overflow: clip` rounds the corners without creating a vertical
-// scroll container, so the header sticks at every width. Only when the
-// table is wider than the page (below its min-width) does the shell also
-// scroll sideways; `overflow-y` stays `clip`, so the header keeps pinning.
-@media (max-width: 1240px) {
-  .table-shell {
+.catalog-table-body-wrap {
+  border: 1px solid var(--frame);
+  border-top: 0;
+  border-radius: 0 0 calc(0.75rem * var(--squircle-scale, 1))
+    calc(0.75rem * var(--squircle-scale, 1));
+  background: var(--bg);
+
+  @include down(wide) {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
-.models-table {
+.catalog-table {
+  --table-cols: 21rem minmax(14rem, 1fr) 6.5rem 7rem 7rem 7rem 8rem;
   width: 100%;
   min-width: 74rem;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
   font-size: 0.9rem;
 
-  col.col-model {
-    width: 21rem;
-  }
-
-  col.col-id {
-    // Absorb the table's leftover width so the columns always fill the
-    // shell. In fixed layout an `auto` column keeps its content width
-    // and strands the slack as a dead gap on the right; 100% makes it
-    // take the remainder instead.
-    width: 100%;
-  }
-
-  col.col-context {
-    width: 6.5rem;
-  }
-
-  col.col-input,
-  col.col-output,
-  col.col-cache {
-    width: 7rem;
-  }
-
-  // The capabilities column holds the icon strip, so it gets a touch
-  // more room than the numeric columns.
-  col.col-caps {
-    width: 8rem;
-  }
-
-  th,
-  td {
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    white-space: nowrap;
-    vertical-align: middle;
-  }
-
-  // A real, sticky header row: the column names live in the table's own
-  // <thead>, so they stay aligned with the body and scroll sideways with
-  // it like any normal table head. The rounded top is drawn in two layers
-  // so it survives being pinned over scrolling rows: a square opaque mask
-  // covers the body's side rule (which would otherwise poke through the
-  // rounded corner as a stub), and a separate rounded inset shadow draws
-  // the frame, since a border on a table section is unreliable.
-  thead {
-    position: sticky;
-    top: var(--sticky-h, 0px);
-    z-index: $z-raised;
-  }
-
-  thead::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--bg);
-  }
-
-  thead::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border: 1px solid var(--frame);
-    border-bottom: 0;
-    border-radius: calc(0.75rem * var(--squircle-scale, 1))
-      calc(0.75rem * var(--squircle-scale, 1)) 0 0;
-    // The squircle scope (`.home-landing *`) can't reach pseudo-elements,
-    // so opt the header frame into the continuous corner directly. Engines
-    // without `corner-shape` ignore it and keep the circular arc, matching
-    // the rest of the kit (which only scales the radius under @supports).
-    corner-shape: squircle;
-  }
-
-  thead th {
-    background: transparent;
-    border: 0;
+  .catalog-table-row {
+    display: grid;
+    grid-template-columns: var(--table-cols);
+    align-items: center;
     border-bottom: 1px solid var(--frame);
-    font-size: inherit;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0;
-    color: var(--muted);
-  }
 
-  tbody tr {
-    transition: background 125ms ease;
+    &.is-head {
+      border-bottom: 0;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-    &:hover {
-      background: var(--wash);
+    &:not(.is-head) {
+      box-sizing: border-box;
+      height: 3.75rem;
+      transition: background 125ms ease;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &:hover,
+      &:focus-within {
+        position: relative;
+        z-index: $z-local;
+      }
+
+      @include hover {
+        &:hover {
+          background: var(--wash);
+        }
+      }
     }
   }
 
-  tbody td {
-    // A painted rule, not a border: the virtual rows are sized by the
-    // stride, and a 1px border per row drifts the whole list.
-    border-bottom: none;
-    box-shadow: inset 0 -1px 0 var(--frame);
+  .catalog-table-cell {
+    min-width: 0;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    white-space: nowrap;
+
+    &:first-child {
+      padding-right: 0.5rem;
+    }
+
+    &:nth-child(2) {
+      padding-left: 0.5rem;
+    }
   }
 
   .num {
@@ -640,16 +620,6 @@
     font-feature-settings:
       "ss04" on,
       "ss05" on;
-  }
-
-  thead th:first-child,
-  td:has(.model-cell) {
-    padding-right: 0.5rem;
-  }
-
-  thead th:nth-child(2),
-  td:has(.id-cell) {
-    padding-left: 0.5rem;
   }
 
   .model-cell {
@@ -780,7 +750,7 @@
     position: absolute;
     top: calc(100% + 0.5rem);
     right: 0;
-    display: none;
+    display: flex;
     flex-direction: column;
     gap: 0.6rem;
     min-width: 13.5rem;
@@ -895,16 +865,6 @@
   .cap-tip-sec + .cap-tip-sec {
     padding-top: 0.55rem;
     border-top: 1px solid var(--rule);
-  }
-
-  .cap-group:hover .cap-tip,
-  .cap-group:focus-visible .cap-tip {
-    display: flex;
-  }
-
-  .catalog-spacer-row td {
-    padding: 0;
-    border: 0;
   }
 
   @include down(phone) {
