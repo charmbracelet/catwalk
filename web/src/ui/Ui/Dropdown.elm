@@ -111,10 +111,26 @@ other open overlay that has that id on its root node.
 subscriptions : String -> Bool -> msg -> Sub msg
 subscriptions dropdownId open onDismiss =
     if open then
-        Browser.Events.onMouseDown (outsideDecoder dropdownId onDismiss)
+        Sub.batch
+            [ Browser.Events.onMouseDown (outsideDecoder dropdownId onDismiss)
+            , Browser.Events.onKeyDown (escapeDecoder onDismiss)
+            ]
 
     else
         Sub.none
+
+
+escapeDecoder : msg -> Decoder msg
+escapeDecoder onDismiss =
+    Decode.field "key" Decode.string
+        |> Decode.andThen
+            (\key ->
+                if key == "Escape" then
+                    Decode.succeed onDismiss
+
+                else
+                    Decode.fail "not escape"
+            )
 
 
 {-| Succeeds with `onDismiss` when the event target is not inside the
