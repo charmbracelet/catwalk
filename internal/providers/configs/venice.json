@@ -445,6 +445,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash (1214)",
+      "pricing": { "input": 0.15, "output": 0.6 },
+      "context_window": 1000000,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "e2ee-deepseek-v4-1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "pricing": { "input": 0.3, "output": 1.2 },
@@ -516,7 +533,7 @@
     {
       "id": "deepseek-v4-1-flash-1017",
       "name": "DeepSeek v4.1 Flash (1017)",
-      "pricing": { "input": 0.3, "output": 1.2 },
+      "pricing": { "input": 0.22, "output": 0.89 },
       "context_window": 1000000,
       "default_max_tokens": 262144,
       "reasoning": {
@@ -1120,6 +1137,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "openai-gpt-63-astra",
+      "name": "GPT-6.3 Astra",
+      "pricing": { "input": 8, "output": 40 },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "gemini-3-flash-preview",
       "name": "Gemini 3 Flash Preview",
       "pricing": { "input": 0.7, "output": 3.75 },
@@ -1609,7 +1643,7 @@
     {
       "id": "minimax-m3-1-flash",
       "name": "MiniMax M3.1 Flash",
-      "pricing": { "input": 0.1875, "output": 0.75 },
+      "pricing": { "input": 0.15, "output": 0.6 },
       "context_window": 1000000,
       "default_max_tokens": 131072,
       "reasoning": { "thinking": "toggleable" },
@@ -1717,6 +1751,24 @@
       "default_max_tokens": 102400,
       "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "obliteratus-kimi-k3-1-pro",
+      "name": "Obliteratus Kimi K3.1 Pro",
+      "pricing": { "input": 1, "output": 5 },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false },
+      "options": { "temperature": 0.95, "top_p": 0.95 }
     },
     {
       "id": "openai-gpt-oss-120b",
