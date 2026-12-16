@@ -131,18 +131,14 @@ columnCount layout width =
             1
 
         Grid ->
-            if width <= 768 then
-                1
+            let
+                minCol =
+                    rem 22
 
-            else
-                let
-                    minCol =
-                        rem 22
-
-                    gap =
-                        rem 0.85
-                in
-                max 1 (floor ((width + gap) / (minCol + gap)))
+                gap =
+                    rem 0.85
+            in
+            max 1 (floor ((width + gap) / (minCol + gap)))
 
 
 rowStride : Layout -> Float
@@ -152,7 +148,7 @@ rowStride layout =
             rem 3.75
 
         Grid ->
-            rem (20.25 + 0.85)
+            rem (20.5 + 0.85)
 
 
 visibleSlice : Layout -> { width : Float, height : Float, scrollY : Float, catalogTop : Float } -> Int -> Slice

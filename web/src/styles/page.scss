@@ -398,11 +398,7 @@ body,
   flex-direction: column;
   gap: 0.7rem;
   width: 100%;
-  // Uniform height so the virtualized row stride stays exact. Tall
-  // enough for the longest card (four cost rows + a wrapped ladder);
-  // shorter cards breathe in the slack.
-  height: 20.25rem;
-  contain: content;
+  height: 20.5rem;
   margin: 0;
   padding: 1.05rem 1.15rem;
   border: 0;
@@ -411,7 +407,6 @@ body,
   color: inherit;
   text-align: start;
   font: inherit;
-  overflow: hidden;
 
   .model-head,
   .model-id,
@@ -481,6 +476,7 @@ body,
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.3rem 0.7rem;
+  margin-block-start: auto;
   padding-block-start: 0.6rem;
   border-top: 1px solid color-mix(in oklab, var(--fg) 8%, transparent);
   font-size: 0.875rem;
@@ -491,6 +487,7 @@ body,
 
   .spec-value.soft {
     font-size: 0.8125rem;
+    white-space: normal;
   }
 }
 
