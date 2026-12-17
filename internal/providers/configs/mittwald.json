@@ -1,0 +1,136 @@
+{
+  "name": "mittwald AI Hosting",
+  "id": "mittwald",
+  "api_key": "$MITTWALD_API_KEY",
+  "api_endpoint": "https://llm.aihosting.mittwald.de/v1",
+  "type": "completions",
+  "default_large_model_id": "DeepSeek-V4.1-Flash-1214",
+  "default_small_model_id": "Ministral-3-14B-Instruct-2512",
+  "models": [
+    {
+      "id": "DeepSeek-V4.1-Flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "GPT-OSS 120B",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 131072,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "Kolibri-1.1",
+      "name": "Kolibri 1.1",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "Ministral-3-14B-Instruct-2512",
+      "name": "Ministral 3 14B Instruct 2512",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Qwen3.5-0.8B",
+      "name": "Qwen3.5 0.8B",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "Qwen3.5-122B-A10B-FP8",
+      "name": "Qwen3.5 122B A10B FP8",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 245760,
+      "default_max_tokens": 61440,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Qwen3.6-35B-A3B-FP8",
+      "name": "Qwen3.6 35B A3B FP8",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 256000,
+      "default_max_tokens": 64000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Qwen3.8-27B-NVFP4",
+      "name": "Qwen3.8 27B NVFP4",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 256000,
+      "default_max_tokens": 64000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "xhigh"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Qwen4-35B-A3B-NVFP4",
+      "name": "Qwen4 35B A3B NVFP4",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}

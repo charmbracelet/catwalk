@@ -79,6 +79,12 @@ jobs:
         run: go run ./cmd/ionet/main.go
         continue-on-error: true
 
+      - name: mittwald AI Hosting
+        run: go run ./cmd/mittwald/main.go
+        continue-on-error: true
+        env:
+          MITTWALD_API_KEY: ${{ secrets.MITTWALD_API_KEY }}
+
       - name: OpenCode Go
         run: go run ./cmd/opencode-go/main.go
         continue-on-error: true

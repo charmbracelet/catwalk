@@ -34,6 +34,9 @@ var atlasCloudConfig []byte
 //go:embed configs/baseten.json
 var basetenConfig []byte
 
+//go:embed configs/mittwald.json
+var mittwaldConfig []byte
+
 //go:embed configs/avian.json
 var avianConfig []byte
 
@@ -169,6 +172,7 @@ var providerRegistry = []ProviderFunc{
 	amdTokenLabProvider,
 	atlasCloudProvider,
 	basetenProvider,
+	mittwaldProvider,
 	avianProvider,
 	azureProvider,
 	bedrockUnitedStatesProvider,
@@ -249,6 +253,10 @@ func anthropicProvider() catwalk.Provider {
 
 func atlasCloudProvider() catwalk.Provider {
 	return loadProviderFromConfig(atlasCloudConfig)
+}
+
+func mittwaldProvider() catwalk.Provider {
+	return loadProviderFromConfig(mittwaldConfig)
 }
 
 func basetenProvider() catwalk.Provider {
