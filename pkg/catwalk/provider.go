@@ -81,6 +81,7 @@ const (
 	InferenceProviderScaleway         InferenceProvider = "scaleway"
 	InferenceProviderPareto           InferenceProvider = "pareto"
 	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
+	InferenceProviderIteraCompute     InferenceProvider = "iteracompute"
 )
 
 // Provider represents an AI provider configuration.
@@ -263,6 +264,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderPareto,
 		InferenceProviderAMDTokenLab,
 		InferenceProviderXiaomiMimo,
+		InferenceProviderIteraCompute,
 	}
 }
 
