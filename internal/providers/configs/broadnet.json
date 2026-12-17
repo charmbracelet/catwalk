@@ -1,0 +1,71 @@
+{
+  "name": "BroadNet Inference",
+  "id": "broadnet",
+  "api_key": "$BROADNET_API_KEY",
+  "api_endpoint": "https://inference.broadnet.ai/v1",
+  "type": "completions",
+  "default_large_model_id": "broadnet/deepseek-v4.1-flash",
+  "default_small_model_id": "broadnet/gemma-4-26b-a4b",
+  "models": [
+    {
+      "id": "broadnet/deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "pricing": { "input": 0.175, "output": 0.52, "cache_hit": 0.0055 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "broadnet/glm-5.3",
+      "name": "GLM 5.3",
+      "pricing": { "input": 0.78, "output": 3.46, "cache_hit": 0.173 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "broadnet/qwen3.8-27b",
+      "name": "Qwen3.8 27B",
+      "pricing": { "input": 0.175, "output": 2.17, "cache_hit": 0.0435 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "broadnet/gemma-4-26b-a4b",
+      "name": "BroadNet Gemma 4 VL 26B",
+      "pricing": { "input": 0.1, "output": 0.22 },
+      "context_window": 65536,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
