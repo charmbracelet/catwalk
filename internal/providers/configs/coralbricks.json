@@ -118,6 +118,28 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-v4.1-flash-abliterated-fast",
+      "name": "DeepSeek V4.1 Flash Abliterated Fast",
+      "pricing": {
+        "input": 0.6,
+        "output": 1.99,
+        "cache_create": 0.6,
+        "cache_hit": 0.06
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "amazon-ergo-1.0",
       "name": "Amazon Ergo 1.0 Standard",
       "pricing": {
