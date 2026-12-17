@@ -95,6 +95,7 @@ tasks:
       - task: gen:cortecs
       - task: gen:huggingface
       - task: gen:ionet
+      - task: gen:mittwald
       - task: gen:nebius
       - task: gen:neuralwatt
       - task: gen:opencode-go
@@ -154,6 +155,11 @@ tasks:
     desc: Generate huggingface provider configurations
     cmds:
       - go run cmd/huggingface/main.go
+
+  gen:mittwald:
+    desc: Generate mittwald provider configurations (needs MITTWALD_API_KEY)
+    cmds:
+      - go run cmd/mittwald/main.go
 
   gen:ionet:
     desc: Generate io.net provider configurations
