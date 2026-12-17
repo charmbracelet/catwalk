@@ -79,6 +79,9 @@ var huggingFaceConfig []byte
 //go:embed configs/ionet.json
 var ioNetConfig []byte
 
+//go:embed configs/koi.json
+var koiConfig []byte
+
 //go:embed configs/kimi.json
 var kimiCodingConfig []byte
 
@@ -188,6 +191,7 @@ var providerRegistry = []ProviderFunc{
 	openCodeGoProvider,
 	openCodeZenProvider,
 	openRouterProvider,
+	koiProvider,
 	paretoProvider,
 	qiniuCloudProvider,
 	scalewayProvider,
@@ -353,6 +357,10 @@ func openCodeZenProvider() catwalk.Provider {
 
 func openRouterProvider() catwalk.Provider {
 	return loadProviderFromConfig(openRouterConfig)
+}
+
+func koiProvider() catwalk.Provider {
+	return loadProviderFromConfig(koiConfig)
 }
 
 func paretoProvider() catwalk.Provider {
