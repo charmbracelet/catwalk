@@ -112,7 +112,7 @@ func main() {
 		APIEndpoint:         "https://inference.baseten.co/v1",
 		Type:                catwalk.TypeCompletions,
 		DefaultLargeModelID: "zai-org/GLM-5.3",
-		DefaultSmallModelID: "deepseek-ai/DeepSeek-V4.1-Flash",
+		DefaultSmallModelID: "deepseek-ai/DeepSeek-V4.1-Flash-1017",
 		Models:              []catwalk.Model{},
 	}
 
