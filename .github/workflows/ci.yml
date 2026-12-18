@@ -1,0 +1,37 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Mise
+        uses: jdx/mise-action@v5.3.0
+
+      - name: Cache Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: ""
+          cache: true
+
+      - name: Install
+        run: task install
+
+      - name: Test
+        run: task test
+
+      - name: Format
+        run: task format
+
+      - name: Check for diffs
+        run: |
+          git diff --exit-code

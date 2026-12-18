@@ -9,8 +9,12 @@
 version: 2
 pro: true
 
+project_name: catwalk
+
 before:
   hooks:
+    - bun install --cwd web --frozen-lockfile
+    - bun run --cwd web build
     - go mod tidy
 
 builds:
@@ -85,6 +89,9 @@ docker_manifests:
       - "ghcr.io/charmbracelet/{{ .ProjectName }}:v{{ .Version }}-arm64"
 
 release:
+  github:
+    owner: charmbracelet
+    name: catwalk
   prerelease: auto
   footer:
     from_url:

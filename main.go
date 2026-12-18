@@ -8,15 +8,22 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
-	"charm.land/catwalk/internal/providers"
-	"github.com/charmbracelet/x/etag"
+	"charm.land/catwalk/v3/internal/httpx"
+	"charm.land/catwalk/v3/internal/providers"
+	"charm.land/catwalk/v3/internal/web"
+	"charm.land/catwalk/v3/pkg/jsonfmt"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
+
+// providersCacheControl lets clients revalidate on every request while
+// allowing shared caches to absorb bursts.
+const providersCacheControl = "public, max-age=0, s-maxage=300, stale-while-revalidate=60"
 
 var counter = promauto.NewCounter(prometheus.CounterOpts{
 	Namespace: "catwalk",
@@ -26,59 +33,77 @@ var counter = promauto.NewCounter(prometheus.CounterOpts{
 })
 
 var (
-	providersJSON []byte
-	providersETag string
+	providersV3Variants *httpx.Variants
+	providersV2Variants *httpx.Variants
 
 	deprecatedJSON []byte
 )
 
 func init() {
-	var err error
-	providersJSON, err = json.MarshalIndent(providers.GetAll(), "", "  ")
+	data, err := jsonfmt.Marshal(providers.GetAll())
 	if err != nil {
-		log.Fatal("Failed to marshal providers:", err)
+		log.Fatal("Failed to marshal providers: ", err)
 	}
-	providersETag = etag.Of(providersJSON)
-
-	deprecatedJSON, err = json.Marshal(map[string]any{"error": "This endpoint was removed. Please use /v2/providers instead."})
+	providersV3Variants, err = httpx.NewVariants(data, 9)
 	if err != nil {
-		log.Fatal("Failed to marshal deprecated response:", err)
+		log.Fatal("Failed to prepare v3 providers response: ", err)
+	}
+
+	data, err = jsonfmt.Marshal(providers.GetAllV2())
+	if err != nil {
+		log.Fatal("Failed to marshal v2 providers: ", err)
+	}
+	providersV2Variants, err = httpx.NewVariants(data, 9)
+	if err != nil {
+		log.Fatal("Failed to prepare v2 providers response: ", err)
+	}
+
+	deprecatedJSON, err = json.Marshal(map[string]any{"error": "This endpoint was removed. Please use /v3/providers instead."})
+	if err != nil {
+		log.Fatal("Failed to marshal deprecated response: ", err)
 	}
 }
 
-func providersHandler(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	etag.Response(w, providersETag)
+func providersHandler(variants *httpx.Variants) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if !allowedMethod(w, r) {
+			return
+		}
 
+		if r.Method == http.MethodGet {
+			counter.Inc()
+		}
+
+		variants.Serve(w, r, "application/json", providersCacheControl)
+	}
+}
+
+func providersHandlerDeprecated(w http.ResponseWriter, r *http.Request) {
+	if !allowedMethod(w, r) {
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Content-Length", strconv.Itoa(len(deprecatedJSON)))
 	if r.Method == http.MethodHead {
 		return
 	}
 
-	if r.Method != http.MethodGet {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-
-	counter.Inc()
-
-	if etag.Matches(r, providersETag) {
-		w.WriteHeader(http.StatusNotModified)
-		return
-	}
-
-	if _, err := w.Write(providersJSON); err != nil {
+	if _, err := w.Write(deprecatedJSON); err != nil {
 		log.Printf("Error writing response: %v", err)
-		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
 }
 
-func providersHandlerDeprecated(w http.ResponseWriter, _ *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-
-	if _, err := w.Write(deprecatedJSON); err != nil {
-		log.Printf("Error writing response: %v", err)
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+// allowedMethod reports whether the request may proceed, rejecting other
+// methods with 405 before any response headers are set.
+func allowedMethod(w http.ResponseWriter, r *http.Request) bool {
+	if r.Method == http.MethodGet || r.Method == http.MethodHead {
+		return true
 	}
+	w.Header().Set("Allow", "GET, HEAD")
+	http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+	return false
 }
 
 func main() {
@@ -90,19 +115,14 @@ func main() {
 		address = ":" + address
 	}
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("/v2/providers", providersHandler)
-	mux.HandleFunc("/providers", providersHandlerDeprecated)
-	mux.HandleFunc("/health", health)
-	mux.HandleFunc("/healthz", health)
-	mux.Handle("/metrics", promhttp.Handler())
-
 	server := &http.Server{
-		Addr:         address,
-		Handler:      mux,
-		ReadTimeout:  15 * time.Second,
-		WriteTimeout: 15 * time.Second,
-		IdleTimeout:  60 * time.Second,
+		Addr:              address,
+		Handler:           newMux(),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       15 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    1 << 20, // 1 MiB
 	}
 
 	log.Printf("Server starting on %s\n", address)
@@ -111,7 +131,20 @@ func main() {
 	}
 }
 
+func newMux() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/v3/providers", providersHandler(providersV3Variants))
+	mux.HandleFunc("/v2/providers", providersHandler(providersV2Variants))
+	mux.HandleFunc("/providers", providersHandlerDeprecated)
+	mux.HandleFunc("/health", health)
+	mux.HandleFunc("/healthz", health)
+	mux.Handle("/metrics", promhttp.Handler())
+	mux.Handle("/", web.Handler())
+	return mux
+}
+
 func health(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write([]byte("OK"))
 }

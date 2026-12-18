@@ -7,22 +7,66 @@ on:
 
 jobs:
   goreleaser:
-    uses: charmbracelet/meta/.github/workflows/nightly.yml@main
-    with:
-      go_version: stable
-      upload_artifacts: false
-      gcp_enabled: true
-    secrets:
-      docker_username: ${{ secrets.DOCKERHUB_USERNAME }}
-      docker_token: ${{ secrets.DOCKERHUB_TOKEN }}
-      goreleaser_key: ${{ secrets.GORELEASER_KEY }}
-      gh_pat: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
-      gcp_wif_provider: ${{ secrets.GCP_WIF_PROVIDER }}
-      gcp_service_account: ${{ secrets.GCP_DEPLOYER_SA }}
+    name: nightly
+    runs-on: blacksmith-16vcpu-ubuntu-2404
+    if: ${{ github.actor != 'dependabot[bot]' }}
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        name: checkout
+        with:
+          fetch-depth: 0
+
+      - name: Setup Mise
+        uses: jdx/mise-action@v5.3.0
+
+      - name: Cache Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: ''
+          cache: true
+
+      - name: docker setup qemu
+        uses: docker/setup-qemu-action@v4.4.0
+
+      - name: docker setup buildx
+        uses: docker/setup-buildx-action@v4.4.1
+
+      - name: ghcr.io login
+        uses: docker/login-action@v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: gcp auth
+        uses: google-github-actions/auth@v3.0.0
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SA }}
+
+      - name: setup gcloud
+        uses: google-github-actions/setup-gcloud@v3.0.1
+
+      - name: configure docker for artifact registry
+        run: gcloud auth configure-docker us-east1-docker.pkg.dev --quiet
+
+      - name: goreleaser
+        uses: goreleaser/goreleaser-action@v7.3.0
+        with:
+          version: latest
+          distribution: goreleaser-pro
+          args: release --clean --nightly
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_KEY: ${{ secrets.GORELEASER_KEY }}
 
   deploy:
     name: Run deploy workflow
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404-arm
     needs: [goreleaser]
     permissions:
       id-token: write
@@ -42,23 +86,12 @@ jobs:
           | curl -sS -X POST https://slack.com/api/chat.postMessage \
               -H "Authorization: Bearer $SLACK_TOKEN" \
               -H "Content-Type: application/json" -d @-
-      - uses: benc-uk/workflow-dispatch@v1
-        with:
-          workflow: Update
-          repo: charmbracelet/infra-dev
-          ref: main
-          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
-          inputs: |
-            {
-              "app": "catwalk",
-              "image": "ghcr.io/charmbracelet/catwalk:${{ github.sha }}-devel"
-            }
-      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+      - uses: google-github-actions/auth@v3.0.0
         name: gcp auth
         with:
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_DEPLOYER_SA }}
-      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - uses: google-github-actions/setup-gcloud@v3.0.1
         name: setup gcloud
       - run: |
           gcloud run deploy catwalk \
@@ -70,7 +103,7 @@ jobs:
 
   notify:
     name: Notify deploy result
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404-arm
     needs: [goreleaser, deploy]
     if: always()
     steps:

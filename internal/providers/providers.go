@@ -6,8 +6,12 @@ import (
 	"encoding/json"
 	"log"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/v2compat"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
+
+//go:embed configs/hyper.json
+var hyperConfig []byte
 
 //go:embed configs/aihubmix.json
 var aiHubMixConfig []byte
@@ -17,6 +21,9 @@ var alibabaSingaporeConfig []byte
 
 //go:embed configs/alibaba-united-states.json
 var alibabaUnitedStatesConfig []byte
+
+//go:embed configs/amd-tokenlab.json
+var amdTokenLabConfig []byte
 
 //go:embed configs/anthropic.json
 var anthropicConfig []byte
@@ -105,6 +112,9 @@ var openCodeZenConfig []byte
 //go:embed configs/openrouter.json
 var openRouterConfig []byte
 
+//go:embed configs/pareto.json
+var paretoConfig []byte
+
 //go:embed configs/qiniucloud.json
 var qiniuCloudConfig []byte
 
@@ -126,6 +136,9 @@ var vertexAIConfig []byte
 //go:embed configs/xai.json
 var xAIConfig []byte
 
+//go:embed configs/xiaomi-mimo.json
+var xiaomiMimoConfig []byte
+
 //go:embed configs/zai.json
 var zAIConfig []byte
 
@@ -140,6 +153,7 @@ type ProviderFunc func() catwalk.Provider
 
 var providerRegistry = []ProviderFunc{
 	// Let's keep the main providers at the top.
+	hyperProvider,
 	anthropicProvider,
 	openAIProvider,
 	geminiProvider,
@@ -155,6 +169,7 @@ var providerRegistry = []ProviderFunc{
 	aiHubMixProvider,
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
+	amdTokenLabProvider,
 	atlasCloudProvider,
 	basetenProvider,
 	avianProvider,
@@ -177,11 +192,13 @@ var providerRegistry = []ProviderFunc{
 	openCodeZenProvider,
 	openRouterProvider,
 	openZooProvider,
+	paretoProvider,
 	qiniuCloudProvider,
 	scalewayProvider,
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
+	xiaomiMimoProvider,
 	zhipuProvider,
 	zhipuCodingProvider,
 }
@@ -195,6 +212,12 @@ func GetAll() []catwalk.Provider {
 	return providers
 }
 
+// GetAllV2 returns all registered providers in the legacy v2 schema,
+// derived automatically from the v3 data.
+func GetAllV2() []v2compat.Provider {
+	return v2compat.FromProviders(GetAll())
+}
+
 func loadProviderFromConfig(configData []byte) catwalk.Provider {
 	var p catwalk.Provider
 	if err := json.Unmarshal(configData, &p); err != nil {
@@ -202,6 +225,10 @@ func loadProviderFromConfig(configData []byte) catwalk.Provider {
 		return catwalk.Provider{}
 	}
 	return p
+}
+
+func hyperProvider() catwalk.Provider {
+	return loadProviderFromConfig(hyperConfig)
 }
 
 func aiHubMixProvider() catwalk.Provider {
@@ -214,6 +241,10 @@ func alibabaSingaporeProvider() catwalk.Provider {
 
 func alibabaUnitedStatesProvider() catwalk.Provider {
 	return loadProviderFromConfig(alibabaUnitedStatesConfig)
+}
+
+func amdTokenLabProvider() catwalk.Provider {
+	return loadProviderFromConfig(amdTokenLabConfig)
 }
 
 func anthropicProvider() catwalk.Provider {
@@ -332,6 +363,10 @@ func openRouterProvider() catwalk.Provider {
 	return loadProviderFromConfig(openRouterConfig)
 }
 
+func paretoProvider() catwalk.Provider {
+	return loadProviderFromConfig(paretoConfig)
+}
+
 func qiniuCloudProvider() catwalk.Provider {
 	return loadProviderFromConfig(qiniuCloudConfig)
 }
@@ -358,6 +393,10 @@ func vertexAIProvider() catwalk.Provider {
 
 func xAIProvider() catwalk.Provider {
 	return loadProviderFromConfig(xAIConfig)
+}
+
+func xiaomiMimoProvider() catwalk.Provider {
+	return loadProviderFromConfig(xiaomiMimoConfig)
 }
 
 func zAIProvider() catwalk.Provider {
