@@ -4991,13 +4991,8 @@
     {
       "id": "alibaba/qwen4-35b-a3b",
       "name": "Qwen 4 35B A3B",
-      "pricing": {
-        "input": 0.06,
-        "output": 0.36,
-        "cache_create": 0.075,
-        "cache_hit": 0.003
-      },
-      "context_window": 1000000,
+      "pricing": { "input": 0.06, "output": 0.36, "cache_hit": 0.003 },
+      "context_window": 1048576,
       "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
