@@ -365,49 +365,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "qwen3.6-35b",
-      "name": "Qwen3.6 35B",
-      "pricing": { "input": 0.29, "output": 1.15, "cache_hit": 0.029 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "qwen3.6-35b-flex",
-      "name": "Qwen3.6 35B (flex)",
-      "pricing": { "input": 0.1885, "output": 0.7475, "cache_hit": 0.01885 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "qwen3.6-35b-fast",
-      "name": "Qwen3.6 35B Fast",
-      "pricing": { "input": 0.29, "output": 1.15, "cache_hit": 0.029 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "qwen4-35b",
       "name": "Qwen4 35B",
       "pricing": { "input": 0.06, "output": 0.36, "cache_hit": 0.003 },
@@ -428,6 +385,23 @@
       "id": "qwen4-35b-flex",
       "name": "Qwen4 35B (flex)",
       "pricing": { "input": 0.039, "output": 0.234, "cache_hit": 0.00195 },
+      "context_window": 1048560,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-fast",
+      "name": "Qwen4 35B Fast",
+      "pricing": { "input": 0.06, "output": 0.36, "cache_hit": 0.003 },
       "context_window": 1048560,
       "default_max_tokens": 262144,
       "reasoning": {

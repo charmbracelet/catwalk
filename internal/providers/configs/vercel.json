@@ -88,7 +88,12 @@
     {
       "id": "quiverai/arrow-2.5",
       "name": "Arrow 2.5",
-      "pricing": { "input": 0, "output": 0 },
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cache_create": 5,
+        "cache_hit": 0.4
+      },
       "context_window": 131072,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -3381,6 +3386,23 @@
       "pricing": { "input": 5.4, "output": 27, "cache_hit": 0.27 },
       "context_window": 1000000,
       "default_max_tokens": 1000000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "google/gemini-helium",
+      "name": "Gemini Helium",
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.075 },
+      "context_window": 1048576,
+      "default_max_tokens": 1048576,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
