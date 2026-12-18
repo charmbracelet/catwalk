@@ -1185,7 +1185,24 @@
     {
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214",
-      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.007 },
+      "pricing": { "input": 0.25, "output": 1, "cache_hit": 0.005 },
+      "context_window": 1048576,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214-fast",
+      "name": "DeepSeek V4.1 Flash 1214 Fast",
+      "pricing": { "input": 0.5, "output": 2, "cache_hit": 0.01 },
       "context_window": 1048576,
       "default_max_tokens": 262144,
       "reasoning": {
@@ -4255,6 +4272,38 @@
       "context_window": 262144,
       "default_max_tokens": 4000,
       "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "mistral/mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "pricing": { "input": 0.21, "output": 0.6, "cache_hit": 0.025 },
+      "context_window": 1048576,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "mistral/mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "pricing": { "input": 0.105, "output": 0.3, "cache_hit": 0.0125 },
+      "context_window": 1048576,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": true, "audio": false }
     },
     {
