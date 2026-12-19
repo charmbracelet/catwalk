@@ -8,65 +8,19 @@ permissions:
   contents: read
 
 jobs:
-  lint:
+  ci:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Mise
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: jdx/mise-action@v5.3.0
 
       - name: Cache Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@v7.1.0
         with:
-          go-version: ''
-          cache: true
-
-      - name: Install
-        run: task install
-
-      - name: Test
-        run: task lint
-
-  format:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Mise
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
-
-      - name: Cache Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: ''
-          cache: true
-
-      - name: Install
-        run: task install
-
-      - name: Format
-        run: task format
-
-      - name: Check for diffs
-        run: |
-          git diff --exit-code
-
-  test:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Mise
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
-
-      - name: Cache Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: ''
+          go-version: ""
           cache: true
 
       - name: Install
@@ -74,3 +28,10 @@ jobs:
 
       - name: Test
         run: task test
+
+      - name: Format
+        run: task format
+
+      - name: Check for diffs
+        run: |
+          git diff --exit-code

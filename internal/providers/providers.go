@@ -91,6 +91,9 @@ var moonshotConfig []byte
 //go:embed configs/minimax-china.json
 var miniMaxChinaConfig []byte
 
+//go:embed configs/mistral.json
+var mistralConfig []byte
+
 //go:embed configs/nebius.json
 var nebiusConfig []byte
 
@@ -186,6 +189,7 @@ var providerRegistry = []ProviderFunc{
 	groqProvider,
 	huggingFaceProvider,
 	ioNetProvider,
+	mistralProvider,
 	nebiusProvider,
 	neuralwattProvider,
 	oathbreakerProvider,
@@ -329,6 +333,10 @@ func miniMaxProvider() catwalk.Provider {
 
 func miniMaxChinaProvider() catwalk.Provider {
 	return loadProviderFromConfig(miniMaxChinaConfig)
+}
+
+func mistralProvider() catwalk.Provider {
+	return loadProviderFromConfig(mistralConfig)
 }
 
 func moonshotProvider() catwalk.Provider {
