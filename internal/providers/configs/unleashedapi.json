@@ -1,0 +1,171 @@
+{
+  "name": "UnleashedAPI",
+  "id": "unleashedapi",
+  "api_key": "$UNLEASHED_API_KEY",
+  "api_endpoint": "https://api.unleashedapi.com/v1",
+  "type": "completions",
+  "default_large_model_id": "deepseek-v4.1-flash-fast",
+  "default_small_model_id": "deepseek-v4.1-flash-fast",
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-fast",
+      "name": "DeepSeek V4.1 Flash Fast",
+      "pricing": { "input": 0.04, "output": 0.25, "cache_hit": 0.006 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "name": "MiniMax M3.1 Flash",
+      "pricing": { "input": 0.05, "output": 0.2, "cache_hit": 0.005 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-v4.1-flash-abliterated",
+      "name": "DeepSeek V4.1 Flash Uncensored",
+      "pricing": { "input": 0.3, "output": 1.13, "cache_hit": 0.048 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-v4.1-flash-abliterated-fast",
+      "name": "DeepSeek V4.1 Flash Fast Uncensored",
+      "pricing": { "input": 0.3, "output": 1.13, "cache_hit": 0.063 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "glm-5.3-flash-abliterated",
+      "name": "GLM 5.3 Flash Uncensored",
+      "pricing": { "input": 0.3, "output": 1.25, "cache_hit": 0.063 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-abliterated",
+      "name": "Qwen4 35B Uncensored",
+      "pricing": { "input": 0.13, "output": 0.4, "cache_hit": 0.019 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "glm-5.3-abliterated",
+      "name": "GLM 5.3 Uncensored",
+      "pricing": { "input": 2.5, "output": 5, "cache_hit": 0.38 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "pricing": { "input": 0.88, "output": 6.25, "cache_hit": 0.38 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "kimi-k3.1-pro-abliterated",
+      "name": "Kimi K3.1 Pro Uncensored",
+      "pricing": { "input": 3.5, "output": 7, "cache_hit": 0.35 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "ergo-1.0",
+      "name": "Ergo 1.0",
+      "pricing": { "input": 2.5, "output": 7.5, "cache_hit": 0.1 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ]
+      },
+      "capabilities": { "vision": false, "audio": false }
+    }
+  ]
+}

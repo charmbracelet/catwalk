@@ -124,6 +124,9 @@ var scalewayConfig []byte
 //go:embed configs/synthetic.json
 var syntheticConfig []byte
 
+//go:embed configs/unleashedapi.json
+var unleashedAPIConfig []byte
+
 //go:embed configs/vercel.json
 var vercelConfig []byte
 
@@ -195,6 +198,7 @@ var providerRegistry = []ProviderFunc{
 	paretoProvider,
 	qiniuCloudProvider,
 	scalewayProvider,
+	unleashedAPIProvider,
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
@@ -377,6 +381,10 @@ func scalewayProvider() catwalk.Provider {
 
 func syntheticProvider() catwalk.Provider {
 	return loadProviderFromConfig(syntheticConfig)
+}
+
+func unleashedAPIProvider() catwalk.Provider {
+	return loadProviderFromConfig(unleashedAPIConfig)
 }
 
 func vercelProvider() catwalk.Provider {
