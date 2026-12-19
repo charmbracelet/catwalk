@@ -57,6 +57,10 @@ jobs:
         run: go run ./cmd/neuralwatt/main.go
         continue-on-error: true
 
+      - name: Oathbreaker
+        run: go run ./cmd/oathbreaker/main.go
+        continue-on-error: true
+
       - name: Chutes
         run: go run ./cmd/chutes/main.go
         continue-on-error: true
