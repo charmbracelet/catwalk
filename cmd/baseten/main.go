@@ -137,7 +137,7 @@ func main() {
 			case "deepseek-ai/DeepSeek-V4-Flash-0731", "deepseek-ai/DeepSeek-V4-Pro-0813":
 				reasoningLevels = []string{"none", "low", "high", "max"}
 				defaultReasoning = "high" //nolint:goconst
-			case "deepseek-ai/DeepSeek-V4.1-Flash", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast":
+			case "deepseek-ai/DeepSeek-V4.1-Flash", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast", "deepseek-ai/DeepSeek-V4.1-Flash-1214":
 				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoning = "high" //nolint:goconst
 			case "openai/gpt-oss-120b":
@@ -146,7 +146,7 @@ func main() {
 			case "zai-org/GLM-5.2":
 				reasoningLevels = []string{"none", "high", "max"}
 				defaultReasoning = "max"
-			case "zai-org/GLM-5.3", "zai-org/GLM-5.3-Flash":
+			case "zai-org/GLM-5.3", "zai-org/GLM-5.3-Flash", "zai-org/GLM-5.4":
 				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoning = "high"
 			case "moonshotai/Kimi-K2.7-Code":

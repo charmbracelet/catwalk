@@ -8,19 +8,40 @@
   "default_small_model_id": "syn:small:text",
   "models": [
     {
-      "id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "pricing": { "input": 0.6, "output": 1.2, "cache_hit": 0.03 },
+      "id": "hf:Amazon-FMR/Ergo",
+      "name": "Amazon Ergo",
+      "pricing": { "input": 1, "output": 3, "cache_hit": 0.03 },
       "context_window": 524288,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "DeepSeek V4.1 Flash 12/14",
+      "pricing": { "input": 0.6, "output": 1.2, "cache_hit": 0.03 },
+      "context_window": 524288,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -29,10 +50,11 @@
       "name": "GLM 4.7 Flash",
       "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.02 },
       "context_window": 196608,
-      "default_max_tokens": 19660,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
+          { "value": "none", "display": "None" },
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
@@ -46,10 +68,45 @@
       "name": "GLM 5.3",
       "pricing": { "input": 1.4, "output": 4.4, "cache_hit": 0.26 },
       "context_window": 524288,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "hf:zai-org/GLM-5.3-Flash",
+      "name": "GLM 5.3 Flash",
+      "pricing": { "input": 0.15, "output": 0.5, "cache_hit": 0.04 },
+      "context_window": 524288,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "hf:openai/gpt-oss-120b",
+      "name": "GPT-OSS-120B",
+      "pricing": { "input": 0.1, "output": 0.1, "cache_hit": 0.02 },
+      "context_window": 131072,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
@@ -59,34 +116,17 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "hf:zai-org/GLM-5.3-Flash",
-      "name": "GLM 5.3 Flash",
-      "pricing": { "input": 0.15, "output": 0.5, "cache_hit": 0.04 },
-      "context_window": 524288,
-      "default_max_tokens": 32768,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "hf:thinkingmachines/Inkling-2-Mini",
       "name": "Inkling 2 Mini",
       "pricing": { "input": 0.08, "output": 0.4, "cache_hit": 0.02 },
       "context_window": 1024000,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "xhigh", "display": "X-High" }
         ],
         "default_effort_level": "medium"
       },
@@ -97,58 +137,51 @@
       "name": "Kimi K3.1 Pro",
       "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
       "context_window": 524288,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "medium"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "hf:Qwen/Qwen3.8-27B",
-      "name": "Qwen3.8 27B",
+      "name": "Qwen 3.8 27B",
       "pricing": { "input": 0.45, "output": 2.2, "cache_hit": 0.09 },
       "context_window": 262144,
-      "default_max_tokens": 32768,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "hf:openai/gpt-oss-120b",
-      "name": "gpt oss 120b",
-      "pricing": { "input": 0.1, "output": 0.1, "cache_hit": 0.02 },
-      "context_window": 131072,
-      "default_max_tokens": 13107,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "xhigh", "display": "X-High" }
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false, "audio": false }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "infinite:small:vision",
       "name": "infinite:small:vision",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 524288,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
+          { "value": "none", "display": "None" },
           { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "medium"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -157,15 +190,17 @@
       "name": "syn:large:text",
       "pricing": { "input": 0.6, "output": 1.2, "cache_hit": 0.03 },
       "context_window": 524288,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
+          { "value": "none", "display": "None" },
           { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "medium"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -174,15 +209,15 @@
       "name": "syn:large:vision",
       "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
       "context_window": 524288,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "medium"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -191,10 +226,11 @@
       "name": "syn:small:text",
       "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.02 },
       "context_window": 196608,
-      "default_max_tokens": 19660,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
+          { "value": "none", "display": "None" },
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
@@ -208,13 +244,13 @@
       "name": "syn:small:vision",
       "pricing": { "input": 0.08, "output": 0.4, "cache_hit": 0.02 },
       "context_window": 1024000,
-      "default_max_tokens": 32768,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
+          { "value": "xhigh", "display": "X-High" }
         ],
         "default_effort_level": "medium"
       },
