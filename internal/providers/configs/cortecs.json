@@ -144,23 +144,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "orion-plus",
-      "name": "orion-plus",
-      "pricing": { "input": 0.096, "output": 0.571 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "orion-pro",
       "name": "orion-pro",
       "pricing": { "input": 0.137, "output": 1.428 },
@@ -317,8 +300,8 @@
       "id": "minimax-m3.1-flash",
       "name": "minimax-m3.1-flash",
       "pricing": { "input": 0.137, "output": 0.55 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -569,23 +552,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "deepseek-v4-pro-0813",
-      "name": "deepseek-v4-pro-0813",
-      "pricing": { "input": 1.795, "output": 3.59 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "glm-5.3",
       "name": "glm-5.3",
       "pricing": { "input": 0.476, "output": 1.905 },
@@ -659,23 +625,6 @@
       "pricing": { "input": 0.673, "output": 3.366 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen3.8-2.4t-a95b",
-      "name": "qwen3.8-2.4t-a95b",
-      "pricing": { "input": 2.244, "output": 5.386 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -962,9 +911,9 @@
     {
       "id": "qwen3.6-35b-a3b",
       "name": "qwen3.6-35b-a3b",
-      "pricing": { "input": 0.096, "output": 0.571 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
+      "pricing": { "input": 0.17, "output": 1.15 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2044,8 +1993,8 @@
       "id": "minimax-m3-flash:latest",
       "name": "minimax-m3-flash:latest",
       "pricing": { "input": 0.137, "output": 0.55 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2228,23 +2177,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "deepseek-v4-pro:latest",
-      "name": "deepseek-v4-pro:latest",
-      "pricing": { "input": 1.795, "output": 3.59 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "glm-5-flash:latest",
       "name": "glm-5-flash:latest",
       "pricing": { "input": 0.095, "output": 0.333 },
@@ -2267,23 +2199,6 @@
       "pricing": { "input": 0.095, "output": 0.381 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen-3-2.4t:latest",
-      "name": "qwen-3-2.4t:latest",
-      "pricing": { "input": 2.244, "output": 5.386 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2451,9 +2366,9 @@
     {
       "id": "qwen-3-35b:latest",
       "name": "qwen-3-35b:latest",
-      "pricing": { "input": 0.096, "output": 0.571 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
+      "pricing": { "input": 0.17, "output": 1.15 },
+      "context_window": 262000,
+      "default_max_tokens": 26200,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2471,6 +2386,23 @@
       "pricing": { "input": 0.09, "output": 0.35 },
       "context_window": 262000,
       "default_max_tokens": 26200,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-pro:latest",
+      "name": "deepseek-v4-pro:latest",
+      "pricing": { "input": 1.526, "output": 3.052 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
