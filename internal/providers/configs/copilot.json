@@ -17,15 +17,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "claude-fable-5",
-      "name": "Claude Fable 5",
-      "pricing": { "input": 0, "output": 0 },
-      "context_window": 264000,
-      "default_max_tokens": 64000,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "claude-fable-5.1",
       "name": "Claude Fable 5.1",
       "pricing": { "input": 0, "output": 0 },
@@ -98,20 +89,12 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "gemini-3.8-flash",
-      "name": "Gemini 3.8 Flash",
+      "id": "eagle-bald",
+      "type": "responses",
+      "name": "Eagle",
       "pricing": { "input": 0, "output": 0 },
-      "context_window": 265536,
-      "default_max_tokens": 65536,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
-      "pricing": { "input": 0, "output": 0 },
-      "context_window": 265536,
-      "default_max_tokens": 65536,
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -138,6 +121,15 @@
       "name": "Gemini 4 Neon",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 265536,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
@@ -316,11 +308,11 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "grok-4.6",
+      "id": "gpt-6.3-astra",
       "type": "responses",
-      "name": "Grok 4.6",
+      "name": "GPT-6.3 Astra",
       "pricing": { "input": 0, "output": 0 },
-      "context_window": 328000,
+      "context_window": 400000,
       "default_max_tokens": 128000,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
@@ -356,8 +348,8 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "kimi-k3",
-      "name": "Kimi K3",
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 1048576,
       "default_max_tokens": 131072,

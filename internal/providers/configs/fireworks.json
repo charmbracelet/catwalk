@@ -283,6 +283,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.006 },
+      "context_window": 1048576,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "accounts/fireworks/models/gpt-oss-120b",
       "name": "gpt-oss-120b",
       "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.014 },
