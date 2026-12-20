@@ -8,9 +8,9 @@
   "default_small_model_id": "deepseek/deepseek-v4.1-flash-uncensored",
   "models": [
     {
-      "id": "deepseek/deepseek-v4.1-flash-uncensored-fast",
-      "name": "DeepSeek V4.1 Flash (Uncensored Fast)",
-      "pricing": { "input": 0.28, "output": 1.12, "cache_hit": 0.055 },
+      "id": "deepseek/deepseek-v4.1-flash-uncensored",
+      "name": "DeepSeek V4.1 Flash 1214 (Uncensored)",
+      "pricing": { "input": 0.24, "output": 0.9, "cache_hit": 0.045 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -26,27 +26,9 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw",
-      "name": "DeepSeek V4.1 Flash 1017 EXL3 2.5bpw (bf16)",
-      "pricing": { "input": 0.2548, "output": 0.98, "cache_hit": 0.0441 },
-      "context_window": 1048576,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-uncensored",
-      "name": "DeepSeek V4.1 Flash 1214 (Uncensored)",
-      "pricing": { "input": 0.24, "output": 0.9, "cache_hit": 0.045 },
+      "id": "deepseek/deepseek-v4.1-flash-uncensored-fast",
+      "name": "DeepSeek V4.1 Flash 1214 Fast (Uncensored)",
+      "pricing": { "input": 0.28, "output": 1.12, "cache_hit": 0.055 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
