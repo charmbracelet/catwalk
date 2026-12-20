@@ -1,5 +1,11 @@
 version: '3'
 
+includes:
+  web:
+    aliases: [w]
+    taskfile: ./web
+    dir: ./web
+
 tasks:
   ci:
     desc: Run format + lint + test
@@ -24,6 +30,7 @@ tasks:
     cmds:
       - gofumpt -w .
       - go run ./cmd/format
+      - task: web:format
 
   test:
     desc: Run tests
@@ -35,16 +42,28 @@ tasks:
     cmds:
       - modernize ./...
 
+  mise:install:
+    desc: Install Mise dependencies
+    cmds:
+      - mise install
+    sources:
+      - mise.toml
+      - mise.lock
+
   install:
-    desc: Install catwalk locally
+    desc: Install Catwalk locally
+    deps: [web:install]
     cmds:
       - go install -v .
 
   run:
-    desc: Run catwalk
+    desc: Run Catwalk
     aliases: [default]
     cmds:
+      - task: web:install
+      - task: web:build
       - go run .
+
   release:
     desc: Create and push a new tag following semver
     vars:

@@ -1,0 +1,329 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+@use "sass:color";
+
+// The button: five variants, three sizes, the two-step purchase state.
+
+button {
+  padding: 0.6rem 1.5rem;
+  gap: 0.4rem;
+  // Button labels are controls, not copy: dragging across one should
+  // never select its text.
+  user-select: none;
+  border: $control-border solid transparent;
+  // Every variant shares the control radius of fields and dropdown
+  // triggers, so a flat ghost next to a filled primary lines
+  // up instead of reading as a different shape.
+  border-radius: squircle($control-radius);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 620;
+  cursor: pointer;
+  transition:
+    background $dur-fast ease,
+    color $dur-fast ease,
+    border-color $dur-fast ease,
+    // The press feedback rides a spring curve: the pill dips under the
+    // pointer and overshoots back on release, so the click reads as
+    // physical rather than a state swap.
+    transform $dur-spring $ease-spring;
+}
+
+button.primary,
+button.secondary,
+button.ghost,
+button.danger {
+  @include control-size($control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.5rem;
+  // Charmform's em box rides high in the line, so a centered pill's ink
+  // floats with more air under it than over it. The extra top padding
+  // drops the centered label by half of itself, giving the bottom gap
+  // back to the top.
+  padding-top: 0.2rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+// The dense button: table rows, pagers, and in-row editors.
+button.compact {
+  @include control-size($control-height-sm);
+  padding-inline: 0.9rem;
+  font-size: 0.875rem;
+}
+
+// The extra-small button: a control beside content rather than a tool
+// in a toolbar, so it shares the line height of the copy around it.
+button.xs {
+  @include control-size($control-height-xs);
+  padding-inline: 0.5rem;
+  font-size: 0.75rem;
+}
+
+// The wide button: checkout and empty-card CTAs stretch to the row.
+button.wide {
+  width: 100%;
+}
+
+button.primary {
+  background: charmtone.$charple;
+  color: charmtone.$salt;
+  border-color: transparent;
+
+  // The hover steps down a rung of the purple ladder rather than
+  // swapping in an accent, so the salt label keeps its contrast:
+  // salt on blush is 1.95:1, on jelly it is 7.2:1.
+  @include hover {
+    &:hover {
+      background: charmtone.$jelly;
+    }
+  }
+}
+
+button.secondary {
+  background: transparent;
+  // Text follows the theme's foreground and the border is the frame
+  // hairline, one step off the background in either direction. The old
+  // iron-on-char pairing read as disabled in dark mode.
+  color: var(--fg);
+  border-color: var(--frame);
+
+  @include hover {
+    &:hover {
+      // Blush in dark mode: charple text there reads as noise.
+      border-color: charmtone.$blush;
+      color: charmtone.$blush;
+    }
+  }
+}
+
+@include hover {
+  :root[data-theme="light"] button.secondary:hover {
+    border-color: charmtone.$charple;
+    color: charmtone.$charple;
+  }
+}
+
+button.ghost {
+  background: transparent;
+  // The quiet variant: the muted foreground, which dims with the light
+  // theme instead of washing out on the dark one.
+  color: var(--muted);
+  border-color: transparent;
+
+  @include hover {
+    &:hover {
+      background: charmtone.$julep;
+      color: charmtone.$pepper;
+    }
+  }
+}
+
+button.danger {
+  background: transparent;
+  // Danger keeps the salt label too, so its fill has to reach the deep
+  // end of the pink ladder: salt on tuna is 2.44:1, on pom it is 6.3:1.
+  color: charmtone.$pom;
+  border-color: transparent;
+
+  @include hover {
+    &:hover {
+      background: charmtone.$pom;
+      color: charmtone.$salt;
+    }
+  }
+}
+
+button.danger.solid {
+  background: charmtone.$pom;
+  color: charmtone.$salt;
+  border-color: transparent;
+
+  @include hover {
+    &:hover {
+      background: color.adjust(charmtone.$pom, $lightness: -8%);
+      color: charmtone.$salt;
+    }
+  }
+}
+
+// Raised buttons: the filled and outlined variants share the press
+// treatment. Flat variants (ghost, plain danger), glyph and segmented
+// controls, and the dropdown openers stay out of it.
+button.primary,
+button.secondary,
+button.danger.solid {
+  transition:
+    background $dur-fast ease,
+    color $dur-fast ease,
+    border-color $dur-fast ease,
+    box-shadow $dur-fast ease;
+}
+
+// Keyboard focus: the same ring the fields wear, so tabbing through a
+// toolbar reads as one system. Danger controls ring in coral.
+button:focus-visible {
+  @include control-focus;
+}
+
+// Filled and flat variants hold no border of their own, so they ring
+// without warming one: primary and ghost under the ring token, the
+// danger pair under the danger token.
+button.primary:focus-visible,
+button.ghost:focus-visible {
+  @include control-focus-flat;
+}
+
+button.danger:focus-visible,
+button.danger.solid:focus-visible {
+  @include control-focus-danger;
+}
+
+button:is(.primary, .secondary, .ghost, .danger):active:not(:disabled),
+a:is(.primary, .secondary, .ghost, .danger):active:not([aria-disabled="true"]) {
+  transform: scale(0.96);
+}
+
+// Two-step purchase button: the first click arms it, the second
+// confirms. Arming swaps the visible label and turns the fill julep.
+// The labels grid-stack in one cell and switch with visibility rather
+// than display, so the wider one sets the width and the button never
+// resizes mid-interaction.
+
+button:disabled,
+a[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+// Link buttons wear the same shapes as real buttons: the base
+// `button` rule's radius, border, weight, and selectability don't
+// reach anchors, so the variants repeat here.
+a.primary,
+a.secondary,
+a.ghost,
+a.danger {
+  @include control-size($control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding-inline: 1.5rem;
+  // Optical centering, same as the buttons: Charmform rides high.
+  padding-top: 0.2rem;
+  line-height: 1.2;
+  border: $control-border solid transparent;
+  border-radius: squircle($control-radius);
+  font-size: 1rem;
+  font-weight: 620;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+a.primary {
+  background: charmtone.$charple;
+  color: charmtone.$salt;
+
+  @include hover {
+    &:hover {
+      background: charmtone.$jelly;
+    }
+  }
+}
+
+a.secondary {
+  // Anchors need the base `button` rule's family, weight, and
+  // selectability carried over (see the shared shape rule above). The
+  // border is declared as width/style, not the shorthand, so it
+  // doesn't reset the frame border-color the variant rule above set.
+  font-family: inherit;
+  user-select: none;
+  border-width: $control-border;
+  border-style: solid;
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--frame);
+
+  @include hover {
+    &:hover {
+      border-color: charmtone.$blush;
+      color: charmtone.$blush;
+    }
+  }
+}
+
+@include hover {
+  :root[data-theme="light"] a.secondary:hover {
+    border-color: charmtone.$charple;
+    color: charmtone.$charple;
+  }
+}
+
+a.ghost {
+  background: transparent;
+  color: var(--muted);
+
+  @include hover {
+    &:hover {
+      background: charmtone.$julep;
+      color: charmtone.$pepper;
+    }
+  }
+}
+
+a.danger {
+  background: transparent;
+  color: charmtone.$pom;
+
+  @include hover {
+    &:hover {
+      background: charmtone.$pom;
+      color: charmtone.$salt;
+    }
+  }
+}
+
+a.danger.solid {
+  background: charmtone.$pom;
+  color: charmtone.$salt;
+  border-color: transparent;
+
+  @include hover {
+    &:hover {
+      background: color.adjust(charmtone.$pom, $lightness: -8%);
+      color: charmtone.$salt;
+    }
+  }
+}
+
+// The dense anchor: table rows and pagers that lead to another page.
+a.compact {
+  @include control-size($control-height-sm);
+  padding-inline: 0.9rem;
+  font-size: 0.875rem;
+}
+
+a.xs {
+  @include control-size($control-height-xs);
+  padding-inline: 0.5rem;
+  font-size: 0.75rem;
+}
+
+a.wide {
+  width: 100%;
+}
+
+a.primary:focus-visible,
+a.secondary:focus-visible,
+a.ghost:focus-visible {
+  @include control-focus-flat;
+}
+
+a.danger:focus-visible,
+a.danger.solid:focus-visible {
+  @include control-focus-danger;
+}
