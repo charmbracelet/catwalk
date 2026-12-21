@@ -5,7 +5,7 @@
   "api_endpoint": "https://api.upstage.ai/v1",
   "type": "completions",
   "default_large_model_id": "solar-pro4",
-  "default_small_model_id": "solar-mini4",
+  "default_small_model_id": "solar-mini-4-5",
   "models": [
     {
       "id": "solar-pro4",
@@ -28,8 +28,8 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "solar-mini4",
-      "name": "Solar Mini 4",
+      "id": "solar-mini-4-5",
+      "name": "Solar Mini 4.5",
       "pricing": { "input": 0.1, "output": 0.4, "cache_hit": 0.01 },
       "context_window": 524288,
       "default_max_tokens": 131072,
