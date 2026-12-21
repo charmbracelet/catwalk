@@ -4,20 +4,15 @@
   "api_key": "$GROQ_API_KEY",
   "api_endpoint": "https://api.groq.com/openai/v1",
   "type": "completions",
-  "default_large_model_id": "moonshotai/kimi-k2-instruct-0905",
-  "default_small_model_id": "qwen/qwen3-32b",
+  "default_large_model_id": "qwen/qwen3.8-27b",
+  "default_small_model_id": "qwen/qwen3.8-27b",
   "models": [
     {
-      "id": "moonshotai/kimi-k2-instruct-0905",
-      "name": "Kimi K2 0905",
-      "pricing": {
-        "input": 1,
-        "output": 3,
-        "cache_create": 0.5,
-        "cache_hit": 0.5
-      },
+      "id": "openai/gpt-oss-120b",
+      "name": "GPT OSS 120B",
+      "pricing": { "input": 0.33, "output": 0.71, "cache_hit": 0.17 },
       "context_window": 131072,
-      "default_max_tokens": 10000,
+      "default_max_tokens": 65536,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -27,16 +22,93 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "qwen/qwen3-32b",
-      "name": "Qwen3 32B",
-      "pricing": { "input": 0.29, "output": 0.59 },
+      "id": "openai/gpt-oss-20b",
+      "name": "GPT OSS 20B",
+      "pricing": { "input": 0.17, "output": 0.36, "cache_hit": 0.09 },
       "context_window": 131072,
-      "default_max_tokens": 10000,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "meta-llama/llama-prompt-guard-2-22m",
+      "name": "Llama Prompt Guard 2 22M",
+      "pricing": { "input": 0.03, "output": 0.03, "cache_hit": 0.015 },
+      "context_window": 512,
+      "default_max_tokens": 512,
       "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "meta-llama/llama-prompt-guard-2-86m",
+      "name": "Prompt Guard 2 86M",
+      "pricing": { "input": 0.04, "output": 0.04, "cache_hit": 0.02 },
+      "context_window": 512,
+      "default_max_tokens": 512,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen/qwen3.6-27b",
+      "name": "Qwen/Qwen3.6-27B",
+      "pricing": { "input": 0.6, "output": 3, "cache_hit": 0.3 },
+      "context_window": 131072,
+      "default_max_tokens": 16384,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen/qwen3.8-27b",
+      "name": "Qwen/Qwen3.8-27B",
+      "pricing": { "input": 0.8, "output": 4, "cache_hit": 0.4 },
+      "context_window": 131072,
+      "default_max_tokens": 16384,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openai/gpt-oss-safeguard-20b",
+      "name": "Safety GPT OSS 20B",
+      "pricing": { "input": 0.17, "output": 0.36, "cache_hit": 0.09 },
+      "context_window": 131072,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
     }
   ]
 }

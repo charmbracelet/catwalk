@@ -10,6 +10,9 @@ import (
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
+//go:embed configs/hyper.json
+var hyperConfig []byte
+
 //go:embed configs/aihubmix.json
 var aiHubMixConfig []byte
 
@@ -18,6 +21,9 @@ var alibabaSingaporeConfig []byte
 
 //go:embed configs/alibaba-united-states.json
 var alibabaUnitedStatesConfig []byte
+
+//go:embed configs/amd-tokenlab.json
+var amdTokenLabConfig []byte
 
 //go:embed configs/anthropic.json
 var anthropicConfig []byte
@@ -93,6 +99,9 @@ var moonshotConfig []byte
 //go:embed configs/minimax-china.json
 var miniMaxChinaConfig []byte
 
+//go:embed configs/mistral.json
+var mistralConfig []byte
+
 //go:embed configs/nebius.json
 var nebiusConfig []byte
 
@@ -135,6 +144,9 @@ var vertexAIConfig []byte
 //go:embed configs/xai.json
 var xAIConfig []byte
 
+//go:embed configs/xiaomi-mimo.json
+var xiaomiMimoConfig []byte
+
 //go:embed configs/zai.json
 var zAIConfig []byte
 
@@ -149,6 +161,7 @@ type ProviderFunc func() catwalk.Provider
 
 var providerRegistry = []ProviderFunc{
 	// Let's keep the main providers at the top.
+	hyperProvider,
 	anthropicProvider,
 	openAIProvider,
 	geminiProvider,
@@ -164,6 +177,7 @@ var providerRegistry = []ProviderFunc{
 	aiHubMixProvider,
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
+	amdTokenLabProvider,
 	atlasCloudProvider,
 	basetenProvider,
 	avianProvider,
@@ -180,6 +194,7 @@ var providerRegistry = []ProviderFunc{
 	groqProvider,
 	huggingFaceProvider,
 	ioNetProvider,
+	mistralProvider,
 	modellixProvider,
 	nebiusProvider,
 	neuralwattProvider,
@@ -192,6 +207,7 @@ var providerRegistry = []ProviderFunc{
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
+	xiaomiMimoProvider,
 	zhipuProvider,
 	zhipuCodingProvider,
 }
@@ -220,6 +236,10 @@ func loadProviderFromConfig(configData []byte) catwalk.Provider {
 	return p
 }
 
+func hyperProvider() catwalk.Provider {
+	return loadProviderFromConfig(hyperConfig)
+}
+
 func aiHubMixProvider() catwalk.Provider {
 	return loadProviderFromConfig(aiHubMixConfig)
 }
@@ -230,6 +250,10 @@ func alibabaSingaporeProvider() catwalk.Provider {
 
 func alibabaUnitedStatesProvider() catwalk.Provider {
 	return loadProviderFromConfig(alibabaUnitedStatesConfig)
+}
+
+func amdTokenLabProvider() catwalk.Provider {
+	return loadProviderFromConfig(amdTokenLabConfig)
 }
 
 func anthropicProvider() catwalk.Provider {
@@ -316,6 +340,10 @@ func miniMaxChinaProvider() catwalk.Provider {
 	return loadProviderFromConfig(miniMaxChinaConfig)
 }
 
+func mistralProvider() catwalk.Provider {
+	return loadProviderFromConfig(mistralConfig)
+}
+
 func modellixProvider() catwalk.Provider {
 	return loadProviderFromConfig(modellixConfig)
 }
@@ -378,6 +406,10 @@ func vertexAIProvider() catwalk.Provider {
 
 func xAIProvider() catwalk.Provider {
 	return loadProviderFromConfig(xAIConfig)
+}
+
+func xiaomiMimoProvider() catwalk.Provider {
+	return loadProviderFromConfig(xiaomiMimoConfig)
 }
 
 func zAIProvider() catwalk.Provider {
