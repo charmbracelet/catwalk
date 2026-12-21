@@ -274,6 +274,9 @@
 .dropdown.open .menu {
   opacity: 1;
   visibility: visible;
+  transition:
+    opacity $dur-base ease,
+    visibility 0s;
 }
 
 // The highlight paints a rounded inset box rather than the full row;
@@ -392,7 +395,7 @@
   // The page's bg as the recess, so the field tracks the active
   // theme's depth instead of pinning to the char swatch.
   background: var(--bg);
-  color: charmtone.$salt;
+  color: var(--fg);
   font-family: inherit;
   font-size: 0.875rem;
   transition:

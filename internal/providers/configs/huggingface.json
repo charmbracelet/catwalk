@@ -109,7 +109,7 @@
     {
       "id": "moonshotai/Kimi-K3.1-Pro:fireworks-ai",
       "name": "moonshotai/Kimi-K3.1-Pro (fireworks-ai)",
-      "pricing": { "input": 1, "output": 5 },
+      "pricing": { "input": 1.25, "output": 6.25 },
       "context_window": 1048576,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },
@@ -179,9 +179,27 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "thinkingmachines/Inkling-2-Small:cerebras",
+      "name": "thinkingmachines/Inkling-2-Small (cerebras)",
+      "pricing": { "input": 0.19, "output": 1.5 },
+      "context_window": 262144,
+      "default_max_tokens": 8192,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "thinkingmachines/Inkling-2-Small:fireworks-ai",
+      "name": "thinkingmachines/Inkling-2-Small (fireworks-ai)",
+      "pricing": { "input": 0.3, "output": 1 },
+      "context_window": 1048576,
+      "default_max_tokens": 8192,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "zai-org/GLM-5.3:fireworks-ai",
       "name": "zai-org/GLM-5.3 (fireworks-ai)",
-      "pricing": { "input": 1.05, "output": 3.3 },
+      "pricing": { "input": 0.7, "output": 2.2 },
       "context_window": 1048576,
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "never" },

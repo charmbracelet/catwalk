@@ -89,6 +89,9 @@ docker_manifests:
       - "ghcr.io/charmbracelet/{{ .ProjectName }}:v{{ .Version }}-arm64"
 
 release:
+  github:
+    owner: charmbracelet
+    name: catwalk
   prerelease: auto
   footer:
     from_url:

@@ -89,6 +89,16 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "eagle-bald",
+      "type": "responses",
+      "name": "Eagle",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
       "pricing": { "input": 0, "output": 0 },
@@ -111,6 +121,15 @@
       "name": "Gemini 4 Neon",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 265536,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
@@ -329,8 +348,8 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "kimi-k3",
-      "name": "Kimi K3",
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 1048576,
       "default_max_tokens": 131072,

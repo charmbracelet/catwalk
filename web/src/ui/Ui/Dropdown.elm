@@ -5,6 +5,7 @@ module Ui.Dropdown exposing
     , Option
     , Search
     , choiceValue
+    , focusSearch
     , measure
     , option
     , optionWithIcon
@@ -110,10 +111,26 @@ other open overlay that has that id on its root node.
 subscriptions : String -> Bool -> msg -> Sub msg
 subscriptions dropdownId open onDismiss =
     if open then
-        Browser.Events.onMouseDown (outsideDecoder dropdownId onDismiss)
+        Sub.batch
+            [ Browser.Events.onMouseDown (outsideDecoder dropdownId onDismiss)
+            , Browser.Events.onKeyDown (escapeDecoder onDismiss)
+            ]
 
     else
         Sub.none
+
+
+escapeDecoder : msg -> Decoder msg
+escapeDecoder onDismiss =
+    Decode.field "key" Decode.string
+        |> Decode.andThen
+            (\key ->
+                if key == "Escape" then
+                    Decode.succeed onDismiss
+
+                else
+                    Decode.fail "not escape"
+            )
 
 
 {-| Succeeds with `onDismiss` when the event target is not inside the
@@ -199,6 +216,14 @@ measure toMsg dropdownId =
             (Browser.Dom.getElement menuId)
             Browser.Dom.getViewport
         )
+
+
+{-| Focus the menu's filter field, so opening it is enough to start typing.
+-}
+focusSearch : msg -> String -> Cmd msg
+focusSearch fallback dropdownId =
+    Browser.Dom.focus (dropdownId ++ "-search")
+        |> Task.attempt (always fallback)
 
 
 {-| Dropdown configuration. `open` and `flip` live in the parent's
@@ -393,7 +418,7 @@ view config =
             [ class "menu"
             , Attr.id (config.id ++ "-menu")
             ]
-            (searchNodes config.search
+            (searchNodes config.id config.search
                 ++ [ div [ class "menu-list" ]
                         (optionNodes filtered config.onSelect query hasAction config.selected)
                    ]
@@ -412,8 +437,8 @@ matchesQuery needle o =
 
 {-| Renders the optional search field at the top of the open menu.
 -}
-searchNodes : Maybe (Search msg) -> List (Html msg)
-searchNodes maybeSearch =
+searchNodes : String -> Maybe (Search msg) -> List (Html msg)
+searchNodes dropdownId maybeSearch =
     case maybeSearch of
         Nothing ->
             []
@@ -425,7 +450,8 @@ searchNodes maybeSearch =
             in
             [ div [ class "search" ]
                 [ input
-                    [ type_ "search"
+                    [ Attr.id (dropdownId ++ "-search")
+                    , type_ "search"
                     , class "query"
                     , placeholder cfg.placeholder
                     , value cfg.query

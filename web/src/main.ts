@@ -21,9 +21,20 @@ function applyTheme(pref: string) {
   document.documentElement.dataset.theme = resolvedTheme(pref);
 }
 
+function readFilters() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    provider: params.get("provider") ?? "",
+    search: params.get("search") ?? "",
+    vision: params.get("vision") === "1",
+    audio: params.get("audio") === "1",
+    view: params.get("view") === "card" ? "card" : "",
+  };
+}
+
 const app = Elm.Main.init({
   node: document.getElementById("app"),
-  flags: { theme: readTheme() },
+  flags: { theme: readTheme(), ...readFilters() },
 });
 
 app.ports.saveTheme.subscribe((theme: string) => {
@@ -44,6 +55,27 @@ app.ports.copyToClipboard.subscribe((text: string) => {
   void navigator.clipboard.writeText(text);
 });
 
+let filtersTimer = 0;
+
+app.ports.syncFilters.subscribe((filters) => {
+  window.clearTimeout(filtersTimer);
+  filtersTimer = window.setTimeout(() => {
+    const params = new URLSearchParams();
+    if (filters.provider) params.set("provider", filters.provider);
+    if (filters.search) params.set("search", filters.search);
+    if (filters.vision) params.set("vision", "1");
+    if (filters.audio) params.set("audio", "1");
+    if (filters.card) params.set("view", "card");
+    const query = params.toString();
+    const search = query ? `?${query}` : "";
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + search + window.location.hash,
+    );
+  }, 50);
+});
+
 document.addEventListener(
   "error",
   (event) => {
@@ -58,97 +90,68 @@ document.addEventListener(
   true,
 );
 
-function isTypingTarget(el: Element | null): boolean {
-  if (!(el instanceof HTMLElement)) {
-    return false;
+const hasScrollTimeline = CSS.supports("timeline-scope", "--table-x");
+
+function syncHeadFallback() {
+  if (hasScrollTimeline) {
+    return;
   }
-  const tag = el.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    el.isContentEditable
+  const body = document.querySelector(".catalog-table-body-wrap");
+  const headTable = document.querySelector(
+    ".catalog-table-head-wrap .catalog-table",
+  );
+  if (body instanceof HTMLElement && headTable instanceof HTMLElement) {
+    headTable.style.transform = `translate3d(${-body.scrollLeft}px, 0, 0)`;
+  }
+}
+
+if (!hasScrollTimeline) {
+  document.addEventListener(
+    "scroll",
+    (event) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.classList.contains("catalog-table-body-wrap")
+      ) {
+        syncHeadFallback();
+      }
+    },
+    { capture: true, passive: true },
   );
 }
 
-document.addEventListener(
-  "keydown",
-  (e) => {
-    const incomingFind = app.ports.incomingFind;
-    if (!incomingFind) {
-      return;
-    }
+let viewportRaf = 0;
+let lastKey = "";
 
-    const key = e.key.toLowerCase();
-    const mod = e.ctrlKey || e.metaKey;
-
-    if (mod && key === "f") {
-      e.preventDefault();
-      incomingFind.send("open");
-      return;
-    }
-
-    if (e.key === "/" && !isTypingTarget(document.activeElement)) {
-      e.preventDefault();
-      incomingFind.send("open");
-      return;
-    }
-
-    if (e.key === "F3" || (mod && key === "g")) {
-      e.preventDefault();
-      incomingFind.send(e.shiftKey ? "prev" : "next");
-    }
-  },
-  true,
-);
-
-function sendScroll() {
-  const incoming = app.ports.incomingScroll;
-  if (!incoming) {
-    return;
-  }
+function sendViewport() {
+  viewportRaf = 0;
+  syncHeadFallback();
   const catalog = document.getElementById("catalog");
-  const sticky = document.querySelector(".catalog-sticky");
-  const wrap = document.getElementById("models-scroll");
-  incoming.send({
-    y: window.scrollY,
-    width: catalog ? catalog.clientWidth : window.innerWidth,
-    height: window.innerHeight,
-    catalogTop: catalog
-      ? catalog.getBoundingClientRect().top + window.scrollY
-      : 0,
-    sticky: sticky ? sticky.getBoundingClientRect().height : 0,
-    tableY: wrap instanceof HTMLElement ? wrap.scrollTop : 0,
-    tableH: wrap instanceof HTMLElement ? wrap.clientHeight : 0,
-  });
-}
-
-let scrollFrame = 0;
-
-function scheduleScroll() {
-  if (scrollFrame !== 0) {
+  const scrollY = Math.round(window.scrollY);
+  const width = catalog ? catalog.clientWidth : window.innerWidth;
+  const height = window.innerHeight;
+  const catalogTop = catalog
+    ? Math.round(catalog.getBoundingClientRect().top + window.scrollY)
+    : 0;
+  const key = `${scrollY}:${width}:${height}:${catalogTop}`;
+  if (key === lastKey) {
     return;
   }
-  scrollFrame = requestAnimationFrame(() => {
-    scrollFrame = 0;
-    sendScroll();
-  });
+  lastKey = key;
+  app.ports.onViewport.send({ scrollY, width, height, catalogTop });
 }
 
-document.addEventListener(
-  "scroll",
-  (event) => {
-    const target = event.target;
-    if (target instanceof Element && target.closest(".dropdown")) {
-      return;
-    }
-    scheduleScroll();
-  },
-  true,
-);
+function scheduleViewport() {
+  if (viewportRaf !== 0) {
+    return;
+  }
+  viewportRaf = requestAnimationFrame(sendViewport);
+}
 
-window.addEventListener("resize", scheduleScroll);
-scheduleScroll();
+window.addEventListener("scroll", scheduleViewport, { passive: true });
+window.addEventListener("resize", scheduleViewport, { passive: true });
+scheduleViewport();
 
 window
   .matchMedia("(prefers-color-scheme: dark)")

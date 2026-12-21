@@ -1142,6 +1142,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.08 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "grok-4.5",
       "type": "responses",
       "name": "Grok 4.5",
@@ -1329,6 +1346,23 @@
       "id": "muse-ember-1.0",
       "name": "Muse Ember 1.0",
       "pricing": { "input": 0.1, "output": 0.5 },
+      "context_window": 1048576,
+      "default_max_tokens": 270000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "pricing": { "input": 0.07, "output": 0.35 },
       "context_window": 1048576,
       "default_max_tokens": 270000,
       "reasoning": {
@@ -1574,6 +1608,15 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "gemini-decision-2",
+      "name": "gemini-decision-2",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gemini-embedding-001",
       "name": "gemini-embedding-001",
       "pricing": { "input": 0, "output": 0 },
@@ -1746,6 +1789,15 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "jev-1.16",
+      "name": "jev-1.16",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "kokoro-82m",
       "name": "kokoro-82m",
       "pricing": { "input": 0, "output": 0 },
@@ -1757,6 +1809,24 @@
     {
       "id": "mistral-embed",
       "name": "mistral-embed",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "muse-image-2.0",
+      "name": "muse-image-2.0",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 200000,
+      "default_max_tokens": 20000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "muse-video-2.0",
+      "name": "muse-video-2.0",
       "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 20000,
