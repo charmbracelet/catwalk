@@ -1,0 +1,48 @@
+// One scrollbar recipe for every engine: a thin, flat thumb on an invisible
+// track, the shape Firefox draws, mirrored into Chromium and Safari through
+// the WebKit pseudo-elements. The thumb stays invisible until the pointer is
+// over the scrolling element, so a page or a rail never wears a permanent bar.
+
+@use "tokens" as *;
+
+$thumb: tint(var(--fg), 28%);
+$thumb-hover: tint(var(--fg), 45%);
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: $thumb transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: $radius-pill;
+  background: transparent;
+  background-clip: content-box;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background: $thumb;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: $thumb-hover;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

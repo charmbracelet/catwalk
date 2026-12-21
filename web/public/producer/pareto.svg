@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Pareto</title>
+  <desc>Arizona Serif P on the dashboard's dark textured background.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="3" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="tile"><rect width="128" height="128" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="#11110f"/>
+    <rect width="128" height="128" fill="none" filter="url(#grain)" opacity="0.06"/>
+  </g>
+  <path fill="#f2f1ed" transform="translate(26.3125 107.4375) scale(0.125)" d="M133 -572V-123C133 -38 110 -20 20 -14V0H377V-14C273 -20 245 -38 245 -123V-305H316C473 -305 583 -378 583 -501C583 -623 473 -695 316 -695H20V-681C110 -675 133 -656 133 -572ZM245 -676H289C390 -676 462 -613 462 -500C462 -389 390 -324 289 -324H245Z"/>
+</svg>

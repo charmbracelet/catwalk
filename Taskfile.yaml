@@ -1,6 +1,19 @@
 version: '3'
 
+includes:
+  web:
+    aliases: [w]
+    taskfile: ./web
+    dir: ./web
+
 tasks:
+  ci:
+    desc: Run format + lint + test
+    cmds:
+      - task: format
+      - task: lint
+      - task: test
+
   lint:
     desc: Run linters
     cmds:
@@ -17,6 +30,7 @@ tasks:
     cmds:
       - gofumpt -w .
       - go run ./cmd/format
+      - task: web:format
 
   test:
     desc: Run tests
@@ -28,16 +42,28 @@ tasks:
     cmds:
       - modernize ./...
 
+  mise:install:
+    desc: Install Mise dependencies
+    cmds:
+      - mise install
+    sources:
+      - mise.toml
+      - mise.lock
+
   install:
-    desc: Install catwalk locally
+    desc: Install Catwalk locally
+    deps: [web:install]
     cmds:
       - go install -v .
 
   run:
-    desc: Run catwalk
+    desc: Run Catwalk
     aliases: [default]
     cmds:
+      - task: web:install
+      - task: web:build
       - go run .
+
   release:
     desc: Create and push a new tag following semver
     vars:
@@ -59,6 +85,7 @@ tasks:
     desc: Generate all provider configurations
     aliases: [generate, gen]
     cmds:
+      - task: gen:hyper
       - task: gen:aihubmix
       - task: gen:atlascloud
       - task: gen:avian
@@ -77,6 +104,11 @@ tasks:
       - task: gen:venice
       - task: gen:vercel
       - task: gen:xai
+
+  gen:hyper:
+    desc: Generate Hyper provider configurations
+    cmds:
+      - go run cmd/hyper/main.go
 
   gen:aihubmix:
     desc: Generate aihubmix provider configurations

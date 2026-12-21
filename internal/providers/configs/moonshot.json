@@ -8,9 +8,43 @@
   "default_small_model_id": "kimi-k2.7-code",
   "models": [
     {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro High Speed",
+      "pricing": { "input": 4, "output": 20, "cache_hit": 0.2 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
       "id": "kimi-k3",
       "name": "Kimi K3",
-      "pricing": { "input": 3, "output": 15, "cache_create": 0.3 },
+      "pricing": { "input": 3, "output": 15, "cache_hit": 0.3 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": { "thinking": "toggleable" },
@@ -19,7 +53,7 @@
     {
       "id": "kimi-k2.7-code",
       "name": "Kimi K2.7 Code",
-      "pricing": { "input": 0.95, "output": 4, "cache_create": 0.19 },
+      "pricing": { "input": 0.95, "output": 4, "cache_hit": 0.19 },
       "context_window": 262144,
       "default_max_tokens": 32768,
       "reasoning": { "thinking": "toggleable" },
@@ -28,7 +62,7 @@
     {
       "id": "kimi-k2.7-code-highspeed",
       "name": "Kimi K2.7 Code High Speed",
-      "pricing": { "input": 1.9, "output": 8, "cache_create": 0.38 },
+      "pricing": { "input": 1.9, "output": 8, "cache_hit": 0.38 },
       "context_window": 262144,
       "default_max_tokens": 32768,
       "reasoning": { "thinking": "toggleable" },
@@ -37,7 +71,7 @@
     {
       "id": "kimi-k2.6",
       "name": "Kimi K2.6",
-      "pricing": { "input": 0.95, "output": 4, "cache_create": 0.16 },
+      "pricing": { "input": 0.95, "output": 4, "cache_hit": 0.16 },
       "context_window": 262144,
       "default_max_tokens": 32768,
       "reasoning": { "thinking": "toggleable" },
