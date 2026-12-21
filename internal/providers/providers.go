@@ -121,6 +121,9 @@ var qiniuCloudConfig []byte
 //go:embed configs/scaleway.json
 var scalewayConfig []byte
 
+//go:embed configs/sealedin.json
+var sealedInConfig []byte
+
 //go:embed configs/synthetic.json
 var syntheticConfig []byte
 
@@ -195,6 +198,7 @@ var providerRegistry = []ProviderFunc{
 	paretoProvider,
 	qiniuCloudProvider,
 	scalewayProvider,
+	sealedInProvider,
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
@@ -409,4 +413,8 @@ func zhipuProvider() catwalk.Provider {
 
 func zhipuCodingProvider() catwalk.Provider {
 	return loadProviderFromConfig(zhipuCodingConfig)
+}
+
+func sealedInProvider() catwalk.Provider {
+	return loadProviderFromConfig(sealedInConfig)
 }
