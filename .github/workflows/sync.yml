@@ -103,8 +103,8 @@ jobs:
         run: go run ./cmd/synthetic/main.go
         continue-on-error: true
 
-      - name: Pioneer
-        run: go run ./cmd/pioneer/main.go
+      - name: Fastino
+        run: go run ./cmd/fastino/main.go
         continue-on-error: true
 
       - name: Venice
