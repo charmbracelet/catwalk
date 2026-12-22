@@ -4,8 +4,8 @@
   "api_key": "$ZAI_API_KEY",
   "api_endpoint": "https://api.z.ai/api/coding/paas/v4",
   "type": "completions",
-  "default_large_model_id": "glm-5.2",
-  "default_small_model_id": "glm-5-turbo",
+  "default_large_model_id": "glm-5.4",
+  "default_small_model_id": "glm-5.3-flash",
   "models": [
     {
       "id": "glm-5.4",
@@ -31,7 +31,7 @@
       "context_window": 1000000,
       "default_max_tokens": 131072,
       "reasoning": {
-        "thinking": "toggleable",
+        "thinking": "always",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "high", "display": "High" },
