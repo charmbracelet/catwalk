@@ -158,7 +158,7 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/nebius.json
-	defaultsErr := gen.SetDefaults(&nebiusProvider, []string{"moonshotai/Kimi-K2.5"}, []string{"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B"})
+	defaultsErr := gen.SetDefaults(&nebiusProvider, []string{"zai-org/GLM-5.4", "moonshotai/Kimi-K3.1-Pro"}, []string{"zai-org/GLM-5.3-Flash", "deepseek-ai/DeepSeek-V4.1-Flash-1017"})
 
 	data, err := json.MarshalIndent(nebiusProvider, "", "  ")
 	if err != nil {
