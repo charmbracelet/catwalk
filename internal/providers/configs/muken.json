@@ -64,6 +64,24 @@
       },
       "capabilities": { "vision": true, "audio": false },
       "max_attachments": 8
+    },
+    {
+      "id": "muse-glimmer-1.5-30b-abliterated",
+      "name": "Muse Glimmer 1.5 30B Abliterated (On Demand)",
+      "pricing": { "input": 0.125, "output": 1, "cache_hit": 0.025 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "xhigh"
+      },
+      "capabilities": { "vision": false, "audio": false }
     }
   ]
 }
