@@ -4,9 +4,82 @@
   "api_key": "$QINIUCLOUD_API_KEY",
   "api_endpoint": "https://api.qnaigc.com/v1",
   "type": "completions",
-  "default_large_model_id": "minimax/minimax-m2.5",
-  "default_small_model_id": "glm-4.5",
+  "default_large_model_id": "z-ai/glm-5.4",
+  "default_small_model_id": "deepseek/deepseek-v4.1-flash",
   "models": [
+    {
+      "id": "z-ai/glm-5.4",
+      "name": "Z-Ai/GLM 5.4",
+      "pricing": { "input": 1.11, "output": 3.89, "cache_hit": 0.28 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "name": "Z-Ai/GLM 5.3",
+      "pricing": { "input": 1.11, "output": 3.89, "cache_hit": 0.28 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": false }
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "pricing": {
+        "input": 1.81,
+        "output": 9.44,
+        "cache_create": 1.81,
+        "cache_hit": 0.18
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "name": "Qwen/Qwen4 Max",
+      "pricing": {
+        "input": 1.39,
+        "output": 4.17,
+        "cache_create": 1.74,
+        "cache_hit": 0.069
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "minimax/minimax-m4",
+      "name": "Minimax/Minimax-M4",
+      "pricing": { "input": 0.69, "output": 2.78, "cache_hit": 0.042 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-pro",
+      "name": "Xiaomi/MiMo V2.6 Pro",
+      "pricing": { "input": 0.42, "output": 0.83, "cache_hit": 0.0035 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek/DeepSeek-V4.1-Flash",
+      "pricing": { "input": 0.28, "output": 1.11, "cache_hit": 0.0056 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
+    },
     {
       "id": "minimax/minimax-m2.5",
       "name": "Minimax/Minimax-M2.5",
@@ -45,7 +118,7 @@
         "cache_hit": 1.17
       },
       "context_window": 204800,
-      "default_max_tokens": 4096,
+      "default_max_tokens": 128000,
       "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": false }
     },
@@ -73,7 +146,7 @@
         "cache_hit": 1.74
       },
       "context_window": 200000,
-      "default_max_tokens": 4096,
+      "default_max_tokens": 128000,
       "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": false }
     },
@@ -87,7 +160,7 @@
         "cache_hit": 1.17
       },
       "context_window": 200000,
-      "default_max_tokens": 4096,
+      "default_max_tokens": 128000,
       "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": false }
     },
@@ -101,36 +174,8 @@
         "cache_hit": 1.75
       },
       "context_window": 200000,
-      "default_max_tokens": 4096,
+      "default_max_tokens": 128000,
       "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "deepseek/deepseek-v3.1-terminus",
-      "name": "DeepSeek/DeepSeek-V3.1-Terminus",
-      "pricing": {
-        "input": 0.56,
-        "output": 1.67,
-        "cache_create": 0.56,
-        "cache_hit": 1.67
-      },
-      "context_window": 128000,
-      "default_max_tokens": 32000,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "deepseek-v3.1",
-      "name": "DeepSeek-V3.1",
-      "pricing": {
-        "input": 0.56,
-        "output": 1.67,
-        "cache_create": 0.56,
-        "cache_hit": 1.67
-      },
-      "context_window": 128000,
-      "default_max_tokens": 32000,
-      "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false }
     },
     {
@@ -187,20 +232,6 @@
       "context_window": 131072,
       "default_max_tokens": 98304,
       "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "moonshotai/kimi-k2-0905",
-      "name": "Kimi K2 0905",
-      "pricing": {
-        "input": 0.56,
-        "output": 2.22,
-        "cache_create": 0.56,
-        "cache_hit": 2.22
-      },
-      "context_window": 256000,
-      "default_max_tokens": 100000,
-      "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": false }
     }
   ]
