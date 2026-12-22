@@ -48,7 +48,7 @@
       "context_window": 1000000,
       "default_max_tokens": 131072,
       "reasoning": {
-        "thinking": "toggleable",
+        "thinking": "always",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "high", "display": "High" },
@@ -113,7 +113,7 @@
     {
       "id": "glm-4.7-flash",
       "name": "GLM-4.7 Flash",
-      "pricing": { "input": 0.07, "output": 0.4, "cache_hit": 0.01 },
+      "pricing": { "input": 0, "output": 0 },
       "context_window": 200000,
       "default_max_tokens": 65550,
       "reasoning": { "thinking": "toggleable" },
