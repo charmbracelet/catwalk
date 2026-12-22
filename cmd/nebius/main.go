@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -91,13 +92,11 @@ func main() {
 	}
 
 	nebiusProvider := catwalk.Provider{
-		Name:                "Nebius Token Factory",
-		ID:                  catwalk.InferenceProviderNebius,
-		APIKey:              "$NEBIUS_API_KEY",
-		APIEndpoint:         "https://api.tokenfactory.nebius.com/v1", // this is their default region, eu-north1
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "moonshotai/Kimi-K2.5",
-		DefaultSmallModelID: "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+		Name:        "Nebius Token Factory",
+		ID:          catwalk.InferenceProviderNebius,
+		APIKey:      "$NEBIUS_API_KEY",
+		APIEndpoint: "https://api.tokenfactory.nebius.com/v1", // this is their default region, eu-north1
+		Type:        catwalk.TypeCompletions,
 	}
 
 	for _, model := range modelsResp.Data {
@@ -159,6 +158,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/nebius.json
+	defaultsErr := gen.SetDefaults(&nebiusProvider, []string{"moonshotai/Kimi-K2.5"}, []string{"nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B"})
+
 	data, err := json.MarshalIndent(nebiusProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Nebius provider:", err)
@@ -167,6 +168,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/nebius.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Nebius provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated nebius.json with %d models\n", len(nebiusProvider.Models))

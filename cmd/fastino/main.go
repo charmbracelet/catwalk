@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -42,16 +43,6 @@ type FastinoResponse struct {
 
 func roundCost(v float64) float64 {
 	return math.Round(v*1e5) / 1e5
-}
-
-// pickDefault returns preferred if it is in models, otherwise the first model,
-// so the defaults never point at a model the config does not contain.
-func pickDefault(models []catwalk.Model, preferred string) string {
-	if slices.ContainsFunc(models, func(m catwalk.Model) bool { return m.ID == preferred }) {
-		return preferred
-	}
-	log.Printf("WARNING: default model %s not found, using %s", preferred, models[0].ID)
-	return models[0].ID
 }
 
 func main() {
@@ -150,15 +141,15 @@ func main() {
 	}
 
 	fastinoProvider := catwalk.Provider{
-		Name:                "Fastino",
-		ID:                  catwalk.InferenceProviderFastino,
-		APIKey:              "$FASTINO_API_KEY",
-		APIEndpoint:         "https://api.fastino.ai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: pickDefault(models, "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"),
-		DefaultSmallModelID: pickDefault(models, "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"),
-		Models:              models,
+		Name:        "Fastino",
+		ID:          catwalk.InferenceProviderFastino,
+		APIKey:      "$FASTINO_API_KEY",
+		APIEndpoint: "https://api.fastino.ai/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      models,
 	}
+
+	defaultsErr := gen.SetDefaults(&fastinoProvider, []string{"nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"}, []string{"nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"})
 
 	data, err := json.MarshalIndent(fastinoProvider, "", "  ")
 	if err != nil {
@@ -168,6 +159,9 @@ func main() {
 
 	if err := os.WriteFile("./internal/providers/configs/fastino.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Fastino provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Println("Fastino provider configuration generated successfully!")

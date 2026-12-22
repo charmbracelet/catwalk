@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -100,14 +101,6 @@ func fetchModels() (*ModelsResponse, error) {
 	return &mr, nil
 }
 
-func pickDefault(models []catwalk.Model, preferred string) string {
-	if slices.ContainsFunc(models, func(m catwalk.Model) bool { return m.ID == preferred }) {
-		return preferred
-	}
-	log.Printf("WARNING: default model %s not found, using %s", preferred, models[0].ID)
-	return models[0].ID
-}
-
 func main() {
 	resp, err := fetchModels()
 	if err != nil {
@@ -161,16 +154,16 @@ func main() {
 	})
 
 	provider := catwalk.Provider{
-		Name:                "Cerebras",
-		ID:                  catwalk.InferenceProviderCerebras,
-		APIKey:              "$CEREBRAS_API_KEY",
-		APIEndpoint:         "https://api.cerebras.ai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: pickDefault(models, "gpt-oss-120b"),
-		DefaultSmallModelID: pickDefault(models, "qwen-3.8-27b"),
-		DefaultHeaders:      map[string]string{"X-Cerebras-3rd-Party-Integration": "crush"},
-		Models:              models,
+		Name:           "Cerebras",
+		ID:             catwalk.InferenceProviderCerebras,
+		APIKey:         "$CEREBRAS_API_KEY",
+		APIEndpoint:    "https://api.cerebras.ai/v1",
+		Type:           catwalk.TypeCompletions,
+		DefaultHeaders: map[string]string{"X-Cerebras-3rd-Party-Integration": "crush"},
+		Models:         models,
 	}
+
+	defaultsErr := gen.SetDefaults(&provider, []string{"gpt-oss-120b"}, []string{"qwen-3.8-27b"})
 
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
@@ -180,6 +173,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/cerebras.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Cerebras provider config: ", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated cerebras.json with %d models\n", len(models))

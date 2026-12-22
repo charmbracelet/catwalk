@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -97,14 +98,6 @@ func reasoningFor(m CoralBricksModel) catwalk.Reasoning {
 	}
 }
 
-func pickDefault(models []catwalk.Model, preferred string) string {
-	if slices.ContainsFunc(models, func(m catwalk.Model) bool { return m.ID == preferred }) {
-		return preferred
-	}
-	log.Printf("WARNING: default model %s not found, using %s", preferred, models[0].ID)
-	return models[0].ID
-}
-
 func main() {
 	resp, err := fetchModels()
 	if err != nil {
@@ -147,15 +140,15 @@ func main() {
 	})
 
 	provider := catwalk.Provider{
-		Name:                "CoralBricks",
-		ID:                  catwalk.InferenceProviderCoralBricks,
-		APIKey:              "$CORALBRICKS_API_KEY",
-		APIEndpoint:         "https://inference.coralbricks.ai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: pickDefault(models, "deepseek-v4.1-flash"),
-		DefaultSmallModelID: pickDefault(models, "deepseek-v4.1-flash-value"),
-		Models:              models,
+		Name:        "CoralBricks",
+		ID:          catwalk.InferenceProviderCoralBricks,
+		APIKey:      "$CORALBRICKS_API_KEY",
+		APIEndpoint: "https://inference.coralbricks.ai/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      models,
 	}
+
+	defaultsErr := gen.SetDefaults(&provider, []string{"deepseek-v4.1-flash"}, []string{"deepseek-v4.1-flash-value"})
 
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
@@ -165,6 +158,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/coralbricks.json", data, 0o600); err != nil {
 		log.Fatal("Error writing CoralBricks provider config: ", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated coralbricks.json with %d models\n", len(models))

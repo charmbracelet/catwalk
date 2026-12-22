@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -83,14 +84,12 @@ func main() {
 	}
 
 	vercelProvider := catwalk.Provider{
-		Name:                "Vercel",
-		ID:                  catwalk.InferenceProviderVercel,
-		APIKey:              "$VERCEL_API_KEY",
-		APIEndpoint:         "https://ai-gateway.vercel.sh/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "deepseek/deepseek-v4.1-flash",
-		DefaultSmallModelID: "deepseek/deepseek-v4.1-flash",
-		Models:              []catwalk.Model{},
+		Name:        "Vercel",
+		ID:          catwalk.InferenceProviderVercel,
+		APIKey:      "$VERCEL_API_KEY",
+		APIEndpoint: "https://ai-gateway.vercel.sh/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 		DefaultHeaders: map[string]string{
 			"HTTP-Referer": "https://charm.land",
 			"X-Title":      "Crush",
@@ -228,6 +227,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/vercel.json
+	defaultsErr := gen.SetDefaults(&vercelProvider, []string{"deepseek/deepseek-v4.1-flash"}, []string{"deepseek/deepseek-v4.1-flash"})
+
 	data, err := json.MarshalIndent(vercelProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Vercel provider:", err)
@@ -236,6 +237,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/vercel.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Vercel provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated vercel.json with %d models\n", len(vercelProvider.Models))
