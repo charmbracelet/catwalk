@@ -53,6 +53,10 @@ jobs:
         env:
           BASETEN_API_KEY: ${{ secrets.BASETEN_API_KEY }}
 
+      - name: Cerebras
+        run: go run ./cmd/cerebras/main.go
+        continue-on-error: true
+
       - name: Neuralwatt
         run: go run ./cmd/neuralwatt/main.go
         continue-on-error: true
