@@ -87,6 +87,12 @@ jobs:
         run: go run ./cmd/ionet/main.go
         if: ${{ !cancelled() }}
 
+      - name: Nebius
+        run: go run ./cmd/nebius/main.go
+        if: ${{ !cancelled() }}
+        env:
+          NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
+
       - name: OpenCode Go
         run: go run ./cmd/opencode-go/main.go
         if: ${{ !cancelled() }}
