@@ -85,6 +85,14 @@ var kimiCodingConfig []byte
 //go:embed configs/minimax.json
 var miniMaxConfig []byte
 
+// Modellix models with tiered pricing use their base rates here. Longer inputs
+// can cost more. Full rates are published at https://www.modellix.ai/portal/v1/llm-model-pricing.
+// Crush forwards reasoning_effort for this provider. Models with a separate
+// thinking switch also need the client to send their on/off parameter.
+//
+//go:embed configs/modellix.json
+var modellixConfig []byte
+
 //go:embed configs/moonshot.json
 var moonshotConfig []byte
 
@@ -187,6 +195,7 @@ var providerRegistry = []ProviderFunc{
 	huggingFaceProvider,
 	ioNetProvider,
 	mistralProvider,
+	modellixProvider,
 	nebiusProvider,
 	neuralwattProvider,
 	openCodeGoProvider,
@@ -333,6 +342,10 @@ func miniMaxChinaProvider() catwalk.Provider {
 
 func mistralProvider() catwalk.Provider {
 	return loadProviderFromConfig(mistralConfig)
+}
+
+func modellixProvider() catwalk.Provider {
+	return loadProviderFromConfig(modellixConfig)
 }
 
 func moonshotProvider() catwalk.Provider {
