@@ -141,8 +141,10 @@ func main() {
 				Input:  costPerTokenIn,
 				Output: costPerTokenOut,
 			},
-			ContextWindow:    model.ContextLength,
-			DefaultMaxTokens: model.ContextLength / 10, // there is no MaxTokens exposed, so play safe
+			ContextWindow: model.ContextLength,
+			// The API exposes no output limit, so leave room for the prompt
+			// and stop at the 128K most models' own docs allow.
+			DefaultMaxTokens: min(model.ContextLength/4, 131072),
 			Reasoning:        reasoning,
 			Capabilities:     catwalk.Capabilities{Vision: supportsImages},
 		}
