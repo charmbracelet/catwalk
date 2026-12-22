@@ -59,6 +59,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-kestrel-1017",
+      "name": "DeepSeek V4.1 Flash 1017 (kestrel-1)",
+      "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.015 },
+      "context_window": 1048560,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "glm-5.3",
       "name": "GLM 5.3",
       "pricing": { "input": 1.45, "output": 4.5, "cache_hit": 0.145 },
@@ -282,9 +299,9 @@
     {
       "id": "nw-small",
       "name": "Neuralwatt Small",
-      "pricing": { "input": 0.45, "output": 3.2, "cache_hit": 0.25 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
+      "pricing": { "input": 0.06, "output": 0.36, "cache_hit": 0.003 },
+      "context_window": 1048560,
+      "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -299,9 +316,9 @@
     {
       "id": "nw-small-flex",
       "name": "Neuralwatt Small (flex)",
-      "pricing": { "input": 0.2925, "output": 2.08, "cache_hit": 0.1625 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
+      "pricing": { "input": 0.039, "output": 0.234, "cache_hit": 0.00195 },
+      "context_window": 1048560,
+      "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -348,11 +365,11 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "qwen3.6-35b",
-      "name": "Qwen3.6 35B",
-      "pricing": { "input": 0.29, "output": 1.15, "cache_hit": 0.029 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
+      "id": "qwen4-35b",
+      "name": "Qwen4 35B",
+      "pricing": { "input": 0.06, "output": 0.36, "cache_hit": 0.003 },
+      "context_window": 1048560,
+      "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -365,11 +382,11 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "qwen3.6-35b-flex",
-      "name": "Qwen3.6 35B (flex)",
-      "pricing": { "input": 0.1885, "output": 0.7475, "cache_hit": 0.01885 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
+      "id": "qwen4-35b-flex",
+      "name": "Qwen4 35B (flex)",
+      "pricing": { "input": 0.039, "output": 0.234, "cache_hit": 0.00195 },
+      "context_window": 1048560,
+      "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -382,12 +399,20 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "qwen3.6-35b-fast",
-      "name": "Qwen3.6 35B Fast",
-      "pricing": { "input": 0.29, "output": 1.15, "cache_hit": 0.029 },
-      "context_window": 262128,
-      "default_max_tokens": 131072,
-      "reasoning": { "thinking": "never" },
+      "id": "qwen4-35b-fast",
+      "name": "Qwen4 35B Fast",
+      "pricing": { "input": 0.06, "output": 0.36, "cache_hit": 0.003 },
+      "context_window": 1048560,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": true, "audio": false }
     }
   ]

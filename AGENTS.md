@@ -6,6 +6,11 @@
 - `go run ./cmd/{provider-name}` - Build and run a CLI to update the `{provider-name}.json` file
 - `go run ./cmd/format` - Reformat every file in `internal/providers/configs/` (run after updating a config, by hand or via a generator)
 - `go test ./...` - Run all tests
+- `bun install --cwd web` - Install catalog UI dependencies
+- `bun run --cwd web dev` - Vite dev server on :5173, proxying the API to :8080
+- `bun run --cwd web build` - Build the catalog UI into `internal/web/dist`
+- `bun run --cwd web format` - Format Elm sources (not the vendored `src/ui`)
+- `bun run --cwd web typecheck` - Typecheck Elm
 
 ## Code Style Guidelines
 
