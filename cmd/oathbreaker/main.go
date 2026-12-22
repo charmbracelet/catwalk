@@ -24,12 +24,18 @@ const (
 	defaultSmall = "oathbreaker-glm-5.3-flash"
 )
 
+// ModelArchitecture holds modality metadata from /v1/models.
+type ModelArchitecture struct {
+	InputModalities []string `json:"input_modalities"`
+}
+
 // Model is a model from the public /v1/models endpoint.
 type Model struct {
-	ID              string `json:"id"`
-	Name            string `json:"name"`
-	ContextLength   int64  `json:"context_length"`
-	MaxOutputTokens int64  `json:"max_output_tokens"`
+	ID              string             `json:"id"`
+	Name            string             `json:"name"`
+	ContextLength   int64              `json:"context_length"`
+	MaxOutputTokens int64              `json:"max_output_tokens"`
+	Architecture    *ModelArchitecture `json:"architecture,omitempty"`
 }
 
 // ModelsResponse is the response of the public /v1/models endpoint.
@@ -40,12 +46,13 @@ type ModelsResponse struct {
 // ModelConfig is a model entry from the public /api/config endpoint, which
 // carries the list prices per 1M tokens.
 type ModelConfig struct {
-	Model                 string  `json:"model"`
-	InferenceReady        bool    `json:"inferenceReady"`
-	InputPerMillion       float64 `json:"inputPerMillion"`
-	CachedInputPerMillion float64 `json:"cachedInputPerMillion"`
-	OutputPerMillion      float64 `json:"outputPerMillion"`
-	Reasoning             bool    `json:"reasoning"`
+	Model                 string          `json:"model"`
+	InferenceReady        bool            `json:"inferenceReady"`
+	InputPerMillion       float64         `json:"inputPerMillion"`
+	CachedInputPerMillion float64         `json:"cachedInputPerMillion"`
+	OutputPerMillion      float64         `json:"outputPerMillion"`
+	Reasoning             bool            `json:"reasoning"`
+	ImageInput            json.RawMessage `json:"imageInput,omitempty"`
 }
 
 // ConfigResponse is the response of the public /api/config endpoint.
@@ -129,6 +136,8 @@ func main() {
 		if cfg.Reasoning {
 			reasoning = catwalk.Reasoning{Thinking: catwalk.ThinkingAlways}
 		}
+		supportsVision := (model.Architecture != nil && slices.Contains(model.Architecture.InputModalities, "image")) ||
+			(len(cfg.ImageInput) > 0 && string(cfg.ImageInput) != "null")
 		provider.Models = append(provider.Models, catwalk.Model{
 			ID:   model.ID,
 			Name: displayName(model.Name),
@@ -140,7 +149,7 @@ func main() {
 			ContextWindow:    model.ContextLength,
 			DefaultMaxTokens: model.MaxOutputTokens,
 			Reasoning:        reasoning,
-			Capabilities:     catwalk.Capabilities{Vision: false, Audio: false},
+			Capabilities:     catwalk.Capabilities{Vision: supportsVision, Audio: false},
 		})
 	}
 
