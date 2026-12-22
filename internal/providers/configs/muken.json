@@ -1,0 +1,69 @@
+{
+  "name": "Muken",
+  "id": "muken",
+  "api_key": "$MUKEN_API_KEY",
+  "api_endpoint": "https://api.muken.ai/v1",
+  "type": "completions",
+  "default_large_model_id": "deepseek-v4.1-flash-base",
+  "default_small_model_id": "qwen4-35b-a3b-base",
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-base",
+      "name": "DeepSeek V4.1 Flash (Base)",
+      "pricing": { "input": 0.1, "output": 0.6, "cache_hit": 0.02 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-flash-base",
+      "name": "DeepSeek V4 Flash (Base)",
+      "pricing": { "input": 0.1, "output": 0.6, "cache_hit": 0.02 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b-base",
+      "name": "Qwen4 35B-A3B (Base)",
+      "pricing": { "input": 0.05, "output": 0.45, "cache_hit": 0.01 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false },
+      "max_attachments": 8
+    }
+  ]
+}
