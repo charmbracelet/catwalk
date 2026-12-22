@@ -76,6 +76,9 @@ var copilotConfig []byte
 //go:embed configs/cortecs.json
 var cortecsConfig []byte
 
+//go:embed configs/cysuo.json
+var cysuoConfig []byte
+
 //go:embed configs/deepseek.json
 var deepSeekConfig []byte
 
@@ -204,6 +207,7 @@ var providerRegistry = []ProviderFunc{
 	coralBricksProvider,
 	copilotProvider,
 	cortecsProvider,
+	cysuoProvider,
 	deepSeekProvider,
 	fastinoProvider,
 	fireworksProvider,
@@ -337,6 +341,10 @@ func copilotProvider() catwalk.Provider {
 
 func cortecsProvider() catwalk.Provider {
 	return loadProviderFromConfig(cortecsConfig)
+}
+
+func cysuoProvider() catwalk.Provider {
+	return loadProviderFromConfig(cysuoConfig)
 }
 
 func deepSeekProvider() catwalk.Provider {
