@@ -10,7 +10,7 @@
     {
       "id": "Amazon-FMR/Ergo",
       "name": "Amazon: Ergo",
-      "pricing": { "input": 0.96, "output": 3.26, "cache_hit": 0.48 },
+      "pricing": { "input": 0.95, "output": 2.97, "cache_hit": 0.475 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -29,7 +29,7 @@
     {
       "id": "deepseek-ai/DeepSeek-V3.2",
       "name": "DeepSeek: DeepSeek V3.2",
-      "pricing": { "input": 0.35725, "output": 0.68, "cache_hit": 0.17863 },
+      "pricing": { "input": 0.383, "output": 0.76667, "cache_hit": 0.1915 },
       "context_window": 163840,
       "default_max_tokens": 16384,
       "reasoning": {
@@ -46,7 +46,7 @@
     {
       "id": "deepseek-ai/DeepSeek-V4-Flash",
       "name": "DeepSeek: DeepSeek V4 Flash",
-      "pricing": { "input": 0.129, "output": 0.286, "cache_hit": 0.0645 },
+      "pricing": { "input": 0.113, "output": 0.23, "cache_hit": 0.0565 },
       "context_window": 32768,
       "default_max_tokens": 3276,
       "reasoning": {
@@ -80,7 +80,7 @@
     {
       "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
       "name": "DeepSeek: DeepSeek V4 Flash 0731",
-      "pricing": { "input": 0.1056, "output": 0.2088, "cache_hit": 0.0528 },
+      "pricing": { "input": 0.1548, "output": 0.4184, "cache_hit": 0.0774 },
       "context_window": 262100,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -98,7 +98,7 @@
     {
       "id": "deepseek-ai/DeepSeek-V4-Pro",
       "name": "DeepSeek: DeepSeek V4 Pro",
-      "pricing": { "input": 1.51269, "output": 2.99762, "cache_hit": 0.75635 },
+      "pricing": { "input": 1.42216, "output": 2.89808, "cache_hit": 0.71108 },
       "context_window": 1048576,
       "default_max_tokens": 600000,
       "reasoning": {
@@ -115,7 +115,7 @@
     {
       "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
       "name": "DeepSeek: DeepSeek V4 Pro 0813",
-      "pricing": { "input": 1.136, "output": 4.096, "cache_hit": 0.568 },
+      "pricing": { "input": 1.368, "output": 4.338, "cache_hit": 0.684 },
       "context_window": 1048576,
       "default_max_tokens": 393216,
       "reasoning": {
@@ -133,7 +133,7 @@
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash",
       "name": "DeepSeek: DeepSeek V4.1 Flash",
-      "pricing": { "input": 0.315, "output": 1.26, "cache_hit": 0.1575 },
+      "pricing": { "input": 0.257, "output": 1.078, "cache_hit": 0.1285 },
       "context_window": 1048320,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -150,7 +150,7 @@
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "pricing": { "input": 0.545, "output": 2.18, "cache_hit": 0.2725 },
+      "pricing": { "input": 0.637, "output": 2.563, "cache_hit": 0.3185 },
       "context_window": 262124,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -167,7 +167,7 @@
     {
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Google: Gemma 4 26B A4B",
-      "pricing": { "input": 0.0913, "output": 0.2779, "cache_hit": 0.04565 },
+      "pricing": { "input": 0.0899, "output": 0.2898, "cache_hit": 0.04495 },
       "context_window": 256000,
       "default_max_tokens": 25600,
       "reasoning": {
@@ -184,7 +184,7 @@
     {
       "id": "google/gemma-4-31b-it",
       "name": "Google: Gemma 4 31B Instruct",
-      "pricing": { "input": 0.201, "output": 0.444, "cache_hit": 0.1005 },
+      "pricing": { "input": 0.23, "output": 0.504, "cache_hit": 0.115 },
       "context_window": 262144,
       "default_max_tokens": 16384,
       "reasoning": {
@@ -226,6 +226,23 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "meta-models/Muse-Glimmer-1.5-30B",
+      "name": "Meta: Muse Glimmer 1.5",
+      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.15 },
+      "context_window": 262144,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "MiniMaxAI/MiniMax-M2.5",
       "name": "MiniMaxAI/MiniMax-M2.5",
       "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.15 },
@@ -262,7 +279,7 @@
     {
       "id": "moonshotai/Kimi-K2.6",
       "name": "MoonshotAI: Kimi K2.6",
-      "pricing": { "input": 0.7989, "output": 3.832, "cache_hit": 0.39945 },
+      "pricing": { "input": 0.72628, "output": 3.564, "cache_hit": 0.36314 },
       "context_window": 262142,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -279,7 +296,7 @@
     {
       "id": "moonshotai/Kimi-K2.7-Code",
       "name": "MoonshotAI: Kimi K2.7 Code",
-      "pricing": { "input": 1.07, "output": 4.6, "cache_hit": 0.535 },
+      "pricing": { "input": 1.006, "output": 4.5, "cache_hit": 0.503 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": { "thinking": "toggleable" },
@@ -288,7 +305,7 @@
     {
       "id": "moonshotai/Kimi-K3",
       "name": "MoonshotAI: Kimi K3",
-      "pricing": { "input": 3.374, "output": 18.6, "cache_hit": 1.687 },
+      "pricing": { "input": 3.66, "output": 18.3, "cache_hit": 1.83 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -305,7 +322,7 @@
     {
       "id": "moonshotai/Kimi-K3.1-Pro",
       "name": "MoonshotAI: Kimi K3.1 Pro",
-      "pricing": { "input": 3.3524, "output": 16.2956, "cache_hit": 1.6762 },
+      "pricing": { "input": 3.318, "output": 16.3892, "cache_hit": 1.659 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -322,7 +339,7 @@
     {
       "id": "nvidia/nemotron-3.5-lightning",
       "name": "NVIDIA: Nemotron 3.5 Lightning",
-      "pricing": { "input": 0.043, "output": 0.154, "cache_hit": 0.0215 },
+      "pricing": { "input": 0.041, "output": 0.1432, "cache_hit": 0.0205 },
       "context_window": 262144,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -356,7 +373,7 @@
     {
       "id": "openai/gpt-oss-120b",
       "name": "OpenAI: gpt-oss-120b",
-      "pricing": { "input": 0.214, "output": 0.604, "cache_hit": 0.107 },
+      "pricing": { "input": 0.226, "output": 0.682, "cache_hit": 0.113 },
       "context_window": 131072,
       "default_max_tokens": 13107,
       "reasoning": {
@@ -377,7 +394,7 @@
     {
       "id": "openai/gpt-oss-20b",
       "name": "OpenAI: gpt-oss-20b",
-      "pricing": { "input": 0.1086, "output": 0.286, "cache_hit": 0.0543 },
+      "pricing": { "input": 0.1, "output": 0.246, "cache_hit": 0.05 },
       "context_window": 64000,
       "default_max_tokens": 6400,
       "reasoning": {
@@ -398,7 +415,7 @@
     {
       "id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
       "name": "Qwen: Qwen3 Next 80B A3B Instruct",
-      "pricing": { "input": 0.10833, "output": 1.28333, "cache_hit": 0.05417 },
+      "pricing": { "input": 0.09925, "output": 1.1825, "cache_hit": 0.04963 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": { "thinking": "never" },
@@ -424,7 +441,7 @@
     {
       "id": "Qwen/Qwen3.6-35B-A3B",
       "name": "Qwen: Qwen3.6 35B A3B",
-      "pricing": { "input": 0.16, "output": 1.258, "cache_hit": 0.08 },
+      "pricing": { "input": 0.124, "output": 0.982, "cache_hit": 0.062 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -441,7 +458,7 @@
     {
       "id": "Qwen/Qwen3.8-27B",
       "name": "Qwen: Qwen3.8 27B",
-      "pricing": { "input": 0.46, "output": 2.468, "cache_hit": 0.23 },
+      "pricing": { "input": 0.406, "output": 1.918, "cache_hit": 0.203 },
       "context_window": 65536,
       "default_max_tokens": 6553,
       "reasoning": {
@@ -476,7 +493,7 @@
     {
       "id": "reflection/Beam-1.0-501B-A23B",
       "name": "Reflection: Beam 1.0",
-      "pricing": { "input": 0.342, "output": 1.12, "cache_hit": 0.171 },
+      "pricing": { "input": 0.287, "output": 0.96, "cache_hit": 0.1435 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -493,7 +510,7 @@
     {
       "id": "thinkingmachines/inkling-2-mini",
       "name": "Thinking Machines: Inkling 2 Mini",
-      "pricing": { "input": 0.102, "output": 0.388, "cache_hit": 0.051 },
+      "pricing": { "input": 0.105, "output": 0.4, "cache_hit": 0.0525 },
       "context_window": 262144,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -510,7 +527,7 @@
     {
       "id": "XiaomiMiMo/MiMo-V2.6-Flash",
       "name": "Xiaomi: MiMo-V2.6-Flash",
-      "pricing": { "input": 0.22, "output": 0.41, "cache_hit": 0.11 },
+      "pricing": { "input": 0.164, "output": 0.403, "cache_hit": 0.082 },
       "context_window": 1048320,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -527,7 +544,7 @@
     {
       "id": "zai-org/GLM-4.6",
       "name": "Z.ai: GLM 4.6",
-      "pricing": { "input": 0.5, "output": 1.93333, "cache_hit": 0.25 },
+      "pricing": { "input": 0.45, "output": 1.8, "cache_hit": 0.225 },
       "context_window": 131072,
       "default_max_tokens": 13107,
       "reasoning": {
@@ -544,7 +561,7 @@
     {
       "id": "zai-org/GLM-4.7",
       "name": "Z.ai: GLM 4.7",
-      "pricing": { "input": 0.44, "output": 1.78333, "cache_hit": 0.22 },
+      "pricing": { "input": 0.36, "output": 1.575, "cache_hit": 0.18 },
       "context_window": 202752,
       "default_max_tokens": 20275,
       "reasoning": {
@@ -578,7 +595,7 @@
     {
       "id": "zai-org/GLM-5",
       "name": "Z.ai: GLM 5",
-      "pricing": { "input": 0.85, "output": 2.622, "cache_hit": 0.425 },
+      "pricing": { "input": 0.8125, "output": 2.4775, "cache_hit": 0.40625 },
       "context_window": 202752,
       "default_max_tokens": 20275,
       "reasoning": {
@@ -595,7 +612,7 @@
     {
       "id": "zai-org/GLM-5.1",
       "name": "Z.ai: GLM 5.1",
-      "pricing": { "input": 1.252, "output": 3.934, "cache_hit": 0.626 },
+      "pricing": { "input": 1.2272, "output": 3.8712, "cache_hit": 0.6136 },
       "context_window": 202750,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -612,7 +629,7 @@
     {
       "id": "zai-org/GLM-5.2",
       "name": "Z.ai: GLM 5.2",
-      "pricing": { "input": 1.438, "output": 5.92, "cache_hit": 0.719 },
+      "pricing": { "input": 1.524, "output": 4.884, "cache_hit": 0.762 },
       "context_window": 262144,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -628,7 +645,7 @@
     {
       "id": "zai-org/GLM-5.3",
       "name": "Z.ai: GLM 5.3",
-      "pricing": { "input": 2.212, "output": 6.952, "cache_hit": 1.106 },
+      "pricing": { "input": 1.946, "output": 6.116, "cache_hit": 0.973 },
       "context_window": 262144,
       "default_max_tokens": 131072,
       "reasoning": {
