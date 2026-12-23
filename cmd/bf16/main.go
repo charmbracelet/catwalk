@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -140,7 +141,7 @@ func main() {
 
 	var models []catwalk.Model
 	for _, m := range modelsResp.Data {
-		if m.BF16 != nil && m.BF16.Family == "router" {
+		if strings.HasPrefix(m.ID, "bf16/auto") || (m.BF16 != nil && m.BF16.Family == "router") {
 			continue
 		}
 		if m.BF16 != nil && m.BF16.Status != "" && m.BF16.Status != "active" {
@@ -204,30 +205,16 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
-	largeID := defaultLargeModelID
-	smallID := defaultSmallModelID
-	hasModel := func(id string) bool {
-		return slices.ContainsFunc(models, func(m catwalk.Model) bool {
-			return m.ID == id
-		})
-	}
-	if !hasModel(largeID) {
-		largeID = models[0].ID
-	}
-	if !hasModel(smallID) {
-		smallID = models[0].ID
+	provider := catwalk.Provider{
+		Name:        "bf16.ai",
+		ID:          catwalk.InferenceProviderBF16,
+		APIKey:      "$BF16_API_KEY",
+		APIEndpoint: "https://api.bf16.ai/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      models,
 	}
 
-	provider := catwalk.Provider{
-		Name:                "bf16.ai",
-		ID:                  catwalk.InferenceProviderBF16,
-		APIKey:              "$BF16_API_KEY",
-		APIEndpoint:         "https://api.bf16.ai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: largeID,
-		DefaultSmallModelID: smallID,
-		Models:              models,
-	}
+	defaultsErr := gen.SetDefaults(&provider, []string{defaultLargeModelID}, []string{defaultSmallModelID})
 
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
@@ -237,6 +224,9 @@ func main() {
 
 	if err := os.WriteFile("./internal/providers/configs/bf16.json", data, 0o600); err != nil {
 		log.Fatal("Error writing bf16.ai provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Println("bf16.ai provider configuration generated successfully!")
