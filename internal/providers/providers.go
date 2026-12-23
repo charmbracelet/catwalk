@@ -64,6 +64,9 @@ var cortecsConfig []byte
 //go:embed configs/deepseek.json
 var deepSeekConfig []byte
 
+//go:embed configs/fastino.json
+var fastinoConfig []byte
+
 //go:embed configs/fireworks.json
 var fireworksConfig []byte
 
@@ -90,6 +93,9 @@ var moonshotConfig []byte
 
 //go:embed configs/minimax-china.json
 var miniMaxChinaConfig []byte
+
+//go:embed configs/mistral.json
+var mistralConfig []byte
 
 //go:embed configs/nebius.json
 var nebiusConfig []byte
@@ -182,10 +188,12 @@ var providerRegistry = []ProviderFunc{
 	copilotProvider,
 	cortecsProvider,
 	deepSeekProvider,
+	fastinoProvider,
 	fireworksProvider,
 	groqProvider,
 	huggingFaceProvider,
 	ioNetProvider,
+	mistralProvider,
 	nebiusProvider,
 	neuralwattProvider,
 	openCodeGoProvider,
@@ -299,6 +307,10 @@ func deepSeekProvider() catwalk.Provider {
 	return loadProviderFromConfig(deepSeekConfig)
 }
 
+func fastinoProvider() catwalk.Provider {
+	return loadProviderFromConfig(fastinoConfig)
+}
+
 func fireworksProvider() catwalk.Provider {
 	return loadProviderFromConfig(fireworksConfig)
 }
@@ -329,6 +341,10 @@ func miniMaxProvider() catwalk.Provider {
 
 func miniMaxChinaProvider() catwalk.Provider {
 	return loadProviderFromConfig(miniMaxChinaConfig)
+}
+
+func mistralProvider() catwalk.Provider {
+	return loadProviderFromConfig(mistralConfig)
 }
 
 func moonshotProvider() catwalk.Provider {

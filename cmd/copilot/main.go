@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -15,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -135,14 +137,14 @@ func run() error {
 	})
 
 	provider := catwalk.Provider{
-		ID:                  catwalk.InferenceProviderCopilot,
-		Name:                "GitHub Copilot",
-		Models:              catwalkModels,
-		APIEndpoint:         "https://api.githubcopilot.com",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "claude-sonnet-5",
-		DefaultSmallModelID: "claude-haiku-4.5",
+		ID:          catwalk.InferenceProviderCopilot,
+		Name:        "GitHub Copilot",
+		Models:      catwalkModels,
+		APIEndpoint: "https://api.githubcopilot.com",
+		Type:        catwalk.TypeCompletions,
 	}
+	defaultsErr := gen.SetDefaults(&provider, []string{"claude-sonnet-5.5"}, []string{"claude-haiku-5.5"})
+
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
 		return fmt.Errorf("unable to marshal json: %w", err)
@@ -150,6 +152,9 @@ func run() error {
 	data = append(data, '\n')
 	if err := os.WriteFile("internal/providers/configs/copilot.json", data, 0o600); err != nil {
 		return fmt.Errorf("unable to write copilog.json: %w", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 	return nil
 }

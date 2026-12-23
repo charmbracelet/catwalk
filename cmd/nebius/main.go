@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -91,13 +92,11 @@ func main() {
 	}
 
 	nebiusProvider := catwalk.Provider{
-		Name:                "Nebius Token Factory",
-		ID:                  catwalk.InferenceProviderNebius,
-		APIKey:              "$NEBIUS_API_KEY",
-		APIEndpoint:         "https://api.tokenfactory.nebius.com/v1", // this is their default region, eu-north1
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "moonshotai/Kimi-K2.5",
-		DefaultSmallModelID: "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+		Name:        "Nebius Token Factory",
+		ID:          catwalk.InferenceProviderNebius,
+		APIKey:      "$NEBIUS_API_KEY",
+		APIEndpoint: "https://api.tokenfactory.nebius.com/v1", // this is their default region, eu-north1
+		Type:        catwalk.TypeCompletions,
 	}
 
 	for _, model := range modelsResp.Data {
@@ -142,8 +141,10 @@ func main() {
 				Input:  costPerTokenIn,
 				Output: costPerTokenOut,
 			},
-			ContextWindow:    model.ContextLength,
-			DefaultMaxTokens: model.ContextLength / 10, // there is no MaxTokens exposed, so play safe
+			ContextWindow: model.ContextLength,
+			// The API exposes no output limit, so leave room for the prompt
+			// and stop at the 128K most models' own docs allow.
+			DefaultMaxTokens: min(model.ContextLength/4, 131072),
 			Reasoning:        reasoning,
 			Capabilities:     catwalk.Capabilities{Vision: supportsImages},
 		}
@@ -159,6 +160,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/nebius.json
+	defaultsErr := gen.SetDefaults(&nebiusProvider, []string{"zai-org/GLM-5.4", "moonshotai/Kimi-K3.1-Pro"}, []string{"zai-org/GLM-5.3-Flash", "deepseek-ai/DeepSeek-V4.1-Flash-1017"})
+
 	data, err := json.MarshalIndent(nebiusProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Nebius provider:", err)
@@ -167,6 +170,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/nebius.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Nebius provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated nebius.json with %d models\n", len(nebiusProvider.Models))

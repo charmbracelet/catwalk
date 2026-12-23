@@ -12,6 +12,7 @@ import (
 	"os"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -91,18 +92,16 @@ func main() {
 	}
 
 	hyperProvider := catwalk.Provider{
-		Name:                "Charm Hyper",
-		ID:                  catwalk.InferenceProviderHyper,
-		APIKey:              "$HYPER_API_KEY",
-		APIEndpoint:         "https://hyper.charm.land/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "prism",
-		DefaultSmallModelID: "prism-flash",
-		Models:              make([]catwalk.Model, 0, len(modelsResp.Data)),
+		Name:        "Charm Hyper",
+		ID:          catwalk.InferenceProviderHyper,
+		APIKey:      "$HYPER_API_KEY",
+		APIEndpoint: "https://hyper.charm.land/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      make([]catwalk.Model, 0, len(modelsResp.Data)),
 	}
 
 	for _, model := range modelsResp.Data {
-		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingAlways}
 		if len(model.Reasoning.EffortLevels) > 0 {
 			effortLevels := make([]catwalk.EffortLevel, 0, len(model.Reasoning.EffortLevels))
 			for _, level := range model.Reasoning.EffortLevels {
@@ -135,6 +134,8 @@ func main() {
 		hyperProvider.Models = append(hyperProvider.Models, m)
 	}
 
+	defaultsErr := gen.SetDefaults(&hyperProvider, []string{"prism"}, []string{"prism-flash"})
+
 	data, err := json.MarshalIndent(hyperProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Hyper provider:", err)
@@ -143,6 +144,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/hyper.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Hyper provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated hyper.json with %d models\n", len(hyperProvider.Models))
