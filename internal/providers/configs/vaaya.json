@@ -1,0 +1,72 @@
+{
+  "name": "Vaaya",
+  "id": "vaaya",
+  "api_key": "$VAAYA_API_KEY",
+  "api_endpoint": "https://vaaya.ai/api/llm/v1",
+  "type": "completions",
+  "default_large_model_id": "deepseek/deepseek-v4.1-flash:free",
+  "default_small_model_id": "openai/gpt-oss-20b:free",
+  "models": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash:free",
+      "name": "DeepSeek V4.1 Flash (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 100000,
+      "default_max_tokens": 8192,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "name": "Gemma 4 26B (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 100000,
+      "default_max_tokens": 8192,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openai/gpt-oss-120b:free",
+      "name": "GPT-OSS 120B (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 100000,
+      "default_max_tokens": 8192,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "openai/gpt-oss-20b:free",
+      "name": "GPT-OSS 20B (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 100000,
+      "default_max_tokens": 8192,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    }
+  ]
+}
