@@ -132,6 +132,23 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "glm-5.3-fast",
+      "name": "GLM-5.3 Fast",
+      "pricing": { "input": 2.8, "output": 8.8, "cache_hit": 0.52 },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "glm-5.3-flash",
       "name": "GLM-5.3-Flash",
       "pricing": { "input": 0.15, "output": 0.5, "cache_hit": 0.03 },
@@ -361,6 +378,50 @@
         "output": 10,
         "cache_create": 2,
         "cache_hit": 0.2
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 1048576,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "kimi-k3.1-pro-fast",
+      "name": "Kimi K3.1 Pro Fast",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cache_create": 4,
+        "cache_hit": 0.4
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 1048576,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_create": 0.3,
+        "cache_hit": 0.01
       },
       "context_window": 1048576,
       "default_max_tokens": 1048576,
