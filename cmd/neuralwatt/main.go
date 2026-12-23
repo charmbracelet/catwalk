@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -106,13 +107,11 @@ func fallbackDisplayName(id string) string {
 
 func main() {
 	neuralwattProvider := catwalk.Provider{
-		Name:                "Neuralwatt",
-		ID:                  "neuralwatt",
-		APIKey:              "$NEURALWATT_API_KEY",
-		APIEndpoint:         "https://api.neuralwatt.com/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "glm-5.3",
-		DefaultSmallModelID: "glm-5.3-flash",
+		Name:        "Neuralwatt",
+		ID:          "neuralwatt",
+		APIKey:      "$NEURALWATT_API_KEY",
+		APIEndpoint: "https://api.neuralwatt.com/v1",
+		Type:        catwalk.TypeCompletions,
 	}
 
 	modelsResp, err := fetchNeuralwattModels(neuralwattProvider.APIEndpoint)
@@ -191,6 +190,8 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&neuralwattProvider, []string{"glm-5.3"}, []string{"glm-5.3-flash"})
+
 	data, err := json.MarshalIndent(neuralwattProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Neuralwatt provider:", err)
@@ -199,6 +200,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/neuralwatt.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Neuralwatt provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated neuralwatt.json with %d models\n", len(neuralwattProvider.Models))

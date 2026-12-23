@@ -4,169 +4,15 @@
   "api_key": "$NEBIUS_API_KEY",
   "api_endpoint": "https://api.tokenfactory.nebius.com/v1",
   "type": "completions",
-  "default_large_model_id": "moonshotai/Kimi-K2.5",
-  "default_small_model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+  "default_large_model_id": "zai-org/GLM-5.4",
+  "default_small_model_id": "zai-org/GLM-5.3-Flash",
   "models": [
     {
-      "id": "deepseek-ai/DeepSeek-V3.2",
-      "name": "DeepSeek-V3.2",
-      "pricing": { "input": 0.3, "output": 0.45 },
-      "context_window": 163000,
-      "default_max_tokens": 16300,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-V3.2-fast",
-      "name": "DeepSeek-V3.2 (fast)",
-      "pricing": { "input": 0.4, "output": 2 },
-      "context_window": 8000,
-      "default_max_tokens": 800,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "zai-org/GLM-5",
-      "name": "GLM-5",
-      "pricing": { "input": 1, "output": 3.2 },
-      "context_window": 202752,
-      "default_max_tokens": 20275,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "NousResearch/Hermes-4-405B",
-      "name": "Hermes-4-405B",
-      "pricing": { "input": 1, "output": 3 },
-      "context_window": 131072,
-      "default_max_tokens": 13107,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "NousResearch/Hermes-4-70B",
-      "name": "Hermes-4-70B",
-      "pricing": { "input": 0.13, "output": 0.4 },
-      "context_window": 131072,
-      "default_max_tokens": 13107,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "PrimeIntellect/INTELLECT-3",
-      "name": "INTELLECT-3",
-      "pricing": { "input": 0.2, "output": 1.1 },
-      "context_window": 131072,
-      "default_max_tokens": 13107,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "moonshotai/Kimi-K2.5",
-      "name": "Kimi-K2.5",
-      "pricing": { "input": 0.5, "output": 2.5 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "moonshotai/Kimi-K2.5-fast",
-      "name": "Kimi-K2.5 (fast)",
-      "pricing": { "input": 0.5, "output": 2.5 },
-      "context_window": 8000,
-      "default_max_tokens": 800,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "meta-llama/Llama-3.3-70B-Instruct",
-      "name": "Llama-3.3-70B-Instruct",
-      "pricing": { "input": 0.13, "output": 0.4 },
-      "context_window": 131072,
-      "default_max_tokens": 13107,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
-      "name": "Meta-Llama-3.1-8B-Instruct",
-      "pricing": { "input": 0.02, "output": 0.06 },
-      "context_window": 131072,
-      "default_max_tokens": 13107,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "MiniMaxAI/MiniMax-M2.5",
-      "name": "MiniMax-M2.5",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
       "pricing": { "input": 0.3, "output": 1.2 },
-      "context_window": 196608,
-      "default_max_tokens": 19660,
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -176,14 +22,14 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "MiniMaxAI/MiniMax-M2.5-fast",
-      "name": "MiniMax-M2.5 (fast)",
-      "pricing": { "input": 0.3, "output": 1.2 },
-      "context_window": 8000,
-      "default_max_tokens": 800,
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "name": "DeepSeek V4.1 Flash 1017 fast",
+      "pricing": { "input": 0.6, "output": 2.4 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -193,14 +39,14 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
-      "name": "Nemotron-3-Nano-30B-A3B",
-      "pricing": { "input": 0.06, "output": 0.24 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
+      "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "name": "DeepSeek-V4-Pro-0813",
+      "pricing": { "input": 1.32, "output": 3.96 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -210,14 +56,133 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "nvidia/nemotron-3-super-120b-a12b",
-      "name": "Nemotron-3-Super-120b-a12b",
+      "id": "zai-org/GLM-5.3",
+      "name": "GLM-5.3",
+      "pricing": { "input": 1.4, "output": 4.4 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "name": "GLM-5.3-Flash",
+      "pricing": { "input": 0.15, "output": 0.5 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "zai-org/GLM-5.4",
+      "name": "GLM-5.4",
+      "pricing": { "input": 1.4, "output": 4.4 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "thinkingmachines/Inkling-2-Small",
+      "name": "Inkling-2-Small",
+      "pricing": { "input": 0.3, "output": 1 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "moonshotai/Kimi-K3",
+      "name": "Kimi-K3",
+      "pricing": { "input": 3, "output": 15 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "name": "Kimi-K3.1-Pro",
+      "pricing": { "input": 2, "output": 10 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "meta-models/muse-spark-open",
+      "name": "Muse Spark Open",
+      "pricing": { "input": 1.25, "output": 4.25 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "nvidia/Nemotron-3.5-Super-VL",
+      "name": "Nemotron 3.5 Super VL",
       "pricing": { "input": 0.3, "output": 0.9 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -227,23 +192,14 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
-      "name": "Qwen3-235B-A22B-Instruct-2507",
-      "pricing": { "input": 0.2, "output": 0.6 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "Qwen/Qwen3-235B-A22B-Thinking-2507-fast",
-      "name": "Qwen3-235B-A22B-Thinking-2507 (fast)",
-      "pricing": { "input": 0.5, "output": 2 },
-      "context_window": 8000,
-      "default_max_tokens": 800,
+      "id": "nvidia/Nemotron-3_5-Lightning",
+      "name": "Nemotron-3.5-Lightning",
+      "pricing": { "input": 0.06, "output": 0.24 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -253,23 +209,23 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
       "name": "Qwen3-30B-A3B-Instruct-2507",
       "pricing": { "input": 0.1, "output": 0.3 },
       "context_window": 262144,
-      "default_max_tokens": 26214,
+      "default_max_tokens": 65536,
       "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "Qwen/Qwen3-32B",
-      "name": "Qwen3-32B",
-      "pricing": { "input": 0.1, "output": 0.3 },
-      "context_window": 40960,
-      "default_max_tokens": 4096,
+      "id": "Qwen/Qwen3.8-27B",
+      "name": "Qwen3.8-27B",
+      "pricing": { "input": 0.45, "output": 3 },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -279,14 +235,14 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "Qwen/Qwen3-Next-80B-A3B-Thinking",
-      "name": "Qwen3-Next-80B-A3B-Thinking",
-      "pricing": { "input": 0.15, "output": 1.2 },
-      "context_window": 128000,
-      "default_max_tokens": 12800,
+      "id": "reflection/beam",
+      "name": "Reflection Beam 1.0",
+      "pricing": { "input": 0.25, "output": 1 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -296,65 +252,14 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "Qwen/Qwen3-Next-80B-A3B-Thinking-fast",
-      "name": "Qwen3-Next-80B-A3B-Thinking (fast)",
-      "pricing": { "input": 0.15, "output": 1.2 },
-      "context_window": 8000,
-      "default_max_tokens": 800,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "Qwen/Qwen3.5-397B-A17B",
-      "name": "Qwen3.5-397B-A17B",
-      "pricing": { "input": 0.6, "output": 3.6 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "Qwen/Qwen3.5-397B-A17B-fast",
-      "name": "Qwen3.5-397B-A17B (fast)",
-      "pricing": { "input": 0.6, "output": 3.6 },
-      "context_window": 8000,
-      "default_max_tokens": 800,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "openai/gpt-oss-120b",
       "name": "gpt-oss-120b",
       "pricing": { "input": 0.15, "output": 0.6 },
       "context_window": 131072,
-      "default_max_tokens": 13107,
+      "default_max_tokens": 32768,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -364,24 +269,7 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "openai/gpt-oss-120b-fast",
-      "name": "gpt-oss-120b (fast)",
-      "pricing": { "input": 0.1, "output": 0.5 },
-      "context_window": 8000,
-      "default_max_tokens": 800,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
     }
   ]
 }

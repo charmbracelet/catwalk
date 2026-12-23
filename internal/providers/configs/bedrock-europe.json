@@ -2,8 +2,8 @@
   "name": "AWS Bedrock Europe",
   "id": "bedrock-europe",
   "type": "completions",
-  "default_large_model_id": "eu.anthropic.claude-opus-5",
-  "default_small_model_id": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "default_large_model_id": "eu.anthropic.claude-opus-5-5",
+  "default_small_model_id": "eu.anthropic.claude-haiku-5-5",
   "models": [
     {
       "id": "eu.anthropic.claude-sonnet-5-5",
@@ -12,7 +12,7 @@
         "input": 2.2,
         "output": 11,
         "cache_create": 2.75,
-        "cache_hit": 0.22
+        "cache_hit": 0.11
       },
       "context_window": 1000000,
       "default_max_tokens": 128000,
@@ -33,19 +33,20 @@
       "id": "eu.anthropic.claude-sonnet-5",
       "name": "Claude Sonnet 5",
       "pricing": {
-        "input": 3.3,
-        "output": 16.5,
-        "cache_create": 4.125,
-        "cache_hit": 0.33
+        "input": 2.2,
+        "output": 11,
+        "cache_create": 2.75,
+        "cache_hit": 0.22
       },
       "context_window": 1000000,
-      "default_max_tokens": 64000,
+      "default_max_tokens": 128000,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
           { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "high"
@@ -257,20 +258,6 @@
       },
       "context_window": 200000,
       "default_max_tokens": 64000,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "eu.anthropic.claude-opus-4-1-20250805-v1:0",
-      "name": "Claude Opus 4.1",
-      "pricing": {
-        "input": 16.5,
-        "output": 82.5,
-        "cache_create": 20.625,
-        "cache_hit": 1.65
-      },
-      "context_window": 200000,
-      "default_max_tokens": 32000,
       "reasoning": { "thinking": "toggleable" },
       "capabilities": { "vision": true }
     }

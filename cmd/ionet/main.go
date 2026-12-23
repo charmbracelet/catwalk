@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 	xstrings "github.com/charmbracelet/x/exp/strings"
 )
@@ -41,13 +42,11 @@ type Response struct {
 // This is used to generate the ionet.json config file.
 func main() {
 	provider := catwalk.Provider{
-		Name:                "io.net",
-		ID:                  "ionet",
-		APIKey:              "$IONET_API_KEY",
-		APIEndpoint:         "https://api.intelligence.io.solutions/api/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "moonshotai/Kimi-K2.5",
-		DefaultSmallModelID: "zai-org/GLM-4.7-Flash",
+		Name:        "io.net",
+		ID:          "ionet",
+		APIKey:      "$IONET_API_KEY",
+		APIEndpoint: "https://api.intelligence.io.solutions/api/v1",
+		Type:        catwalk.TypeCompletions,
 	}
 
 	resp, err := fetchModels(provider.APIEndpoint)
@@ -109,6 +108,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/ionet.json
+	defaultsErr := gen.SetDefaults(&provider, []string{"moonshotai/Kimi-K3.1-Pro"}, []string{"deepseek-ai/DeepSeek-V4.1-Flash"})
+
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling io.net provider:", err)
@@ -117,6 +118,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/ionet.json", data, 0o600); err != nil {
 		log.Fatal("Error writing io.net provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated ionet.json with %d models\n", len(provider.Models))
