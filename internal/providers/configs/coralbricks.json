@@ -8,80 +8,44 @@
   "default_small_model_id": "deepseek-v4.1-flash-value",
   "models": [
     {
-      "id": "deepseek-v4.1-flash-fast",
-      "name": "DeepSeek V4.1 Flash Fast",
-      "pricing": {
-        "input": 0.45,
-        "output": 1.8,
-        "cache_create": 0.45,
-        "cache_hit": 0.009
-      },
+      "id": "amazon-ergo-1.0",
+      "name": "Amazon Ergo 1.0 Standard",
+      "pricing": { "input": 0.8, "output": 2.4, "cache_hit": 0.024 },
       "context_window": 1048576,
-      "default_max_tokens": 393216,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true, "audio": false }
+      "default_max_tokens": 131072,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash Standard",
-      "pricing": {
-        "input": 0.19,
-        "output": 0.6,
-        "cache_create": 0.19,
-        "cache_hit": 0.008
-      },
+      "id": "amazon-ergo-1.0-value",
+      "name": "Amazon Ergo 1.0 Value",
+      "pricing": { "input": 0.3, "output": 0.9, "cache_hit": 0.009 },
       "context_window": 1048576,
-      "default_max_tokens": 393216,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "deepseek-v4.1-flash-value",
-      "name": "DeepSeek V4.1 Flash Value",
-      "pricing": {
-        "input": 0.005,
-        "output": 0.57,
-        "cache_create": 0.005,
-        "cache_hit": 0.003
-      },
-      "context_window": 1048576,
-      "default_max_tokens": 393216,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true, "audio": false }
+      "default_max_tokens": 131072,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "deepseek-v4.1-flash-abliterated",
       "name": "DeepSeek V4.1 Flash Abliterated",
-      "pricing": {
-        "input": 0.29,
-        "output": 0.99,
-        "cache_create": 0.29,
-        "cache_hit": 0.029
+      "pricing": { "input": 0.29, "output": 0.99, "cache_hit": 0.029 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
       },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-v4.1-flash-abliterated-fast",
+      "name": "DeepSeek V4.1 Flash Abliterated Fast",
+      "pricing": { "input": 0.6, "output": 1.99, "cache_hit": 0.06 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -98,12 +62,7 @@
     {
       "id": "deepseek-v4.1-flash-abliterated-value",
       "name": "DeepSeek V4.1 Flash Abliterated Value",
-      "pricing": {
-        "input": 0.1,
-        "output": 0.4,
-        "cache_create": 0.1,
-        "cache_hit": 0.013
-      },
+      "pricing": { "input": 0.1, "output": 0.4, "cache_hit": 0.013 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -118,32 +77,109 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "amazon-ergo-1.0",
-      "name": "Amazon Ergo 1.0 Standard",
-      "pricing": {
-        "input": 0.8,
-        "output": 2.4,
-        "cache_create": 0.8,
-        "cache_hit": 0.024
-      },
+      "id": "deepseek-v4.1-flash-fast",
+      "name": "DeepSeek V4.1 Flash Fast",
+      "pricing": { "input": 0.45, "output": 1.8, "cache_hit": 0.009 },
       "context_window": 1048576,
-      "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": false, "audio": false }
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "amazon-ergo-1.0-value",
-      "name": "Amazon Ergo 1.0 Value",
-      "pricing": {
-        "input": 0.3,
-        "output": 0.9,
-        "cache_create": 0.3,
-        "cache_hit": 0.009
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash Standard",
+      "pricing": { "input": 0.19, "output": 0.6, "cache_hit": 0.008 },
+      "context_window": 1048576,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
       },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-v4.1-flash-value",
+      "name": "DeepSeek V4.1 Flash Value",
+      "pricing": { "input": 0.005, "output": 0.57, "cache_hit": 0.003 },
+      "context_window": 1048576,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b-abliterated",
+      "name": "Qwen4 35B A3B Abliterated",
+      "pricing": { "input": 0.04, "output": 0.15, "cache_hit": 0.005 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": false, "audio": false }
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b-abliterated-fast",
+      "name": "Qwen4 35B A3B Abliterated Fast",
+      "pricing": { "input": 0.07, "output": 0.2625, "cache_hit": 0.00875 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b-abliterated-value",
+      "name": "Qwen4 35B A3B Abliterated Value",
+      "pricing": { "input": 0.03, "output": 0.1125, "cache_hit": 0.00375 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b-fast",
+      "name": "Qwen4 35B A3B Fast",
+      "pricing": { "input": 0.105, "output": 0.63, "cache_hit": 0.005 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B Standard",
+      "pricing": { "input": 0.054, "output": 0.324, "cache_hit": 0.0027 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b-value",
+      "name": "Qwen4 35B A3B Value",
+      "pricing": { "input": 0.03, "output": 0.18, "cache_hit": 0.0015 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
     }
   ]
 }

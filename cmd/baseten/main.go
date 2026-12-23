@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -106,14 +107,12 @@ func main() {
 	}
 
 	basetenProvider := catwalk.Provider{
-		Name:                "Baseten",
-		ID:                  catwalk.InferenceProviderBaseten,
-		APIKey:              "$BASETEN_API_KEY",
-		APIEndpoint:         "https://inference.baseten.co/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "zai-org/GLM-5.3",
-		DefaultSmallModelID: "deepseek-ai/DeepSeek-V4.1-Flash",
-		Models:              []catwalk.Model{},
+		Name:        "Baseten",
+		ID:          catwalk.InferenceProviderBaseten,
+		APIKey:      "$BASETEN_API_KEY",
+		APIEndpoint: "https://inference.baseten.co/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 	}
 
 	for _, model := range modelsResp.Data {
@@ -201,6 +200,8 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&basetenProvider, []string{"zai-org/GLM-5.3"}, []string{"deepseek-ai/DeepSeek-V4.1-Flash"})
+
 	data, err := json.MarshalIndent(basetenProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Baseten provider:", err)
@@ -209,6 +210,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/baseten.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Baseten provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated baseten.json with %d models\n", len(basetenProvider.Models))

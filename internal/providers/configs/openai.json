@@ -4,7 +4,7 @@
   "api_key": "$OPENAI_API_KEY",
   "api_endpoint": "$OPENAI_API_ENDPOINT",
   "type": "responses",
-  "default_large_model_id": "gpt-6.1-sol",
+  "default_large_model_id": "gpt-6.2-sol",
   "default_small_model_id": "gpt-6-luna",
   "models": [
     {
@@ -205,10 +205,10 @@
       "id": "gpt-5.6-sol",
       "name": "GPT-5.6 Sol",
       "pricing": {
-        "input": 4,
-        "output": 20,
-        "cache_create": 5,
-        "cache_hit": 0.4
+        "input": 5,
+        "output": 30,
+        "cache_create": 6.25,
+        "cache_hit": 0.5
       },
       "context_window": 1050000,
       "default_max_tokens": 128000,
@@ -430,29 +430,6 @@
       "capabilities": { "vision": true }
     },
     {
-      "id": "gpt-5.2-codex",
-      "name": "GPT-5.2 Codex",
-      "pricing": {
-        "input": 1.75,
-        "output": 14,
-        "cache_create": 0.175,
-        "cache_hit": 0.175
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "minimal", "display": "Minimal" },
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
       "id": "gpt-5.1",
       "name": "GPT-5.1",
       "pricing": {
@@ -467,181 +444,6 @@
         "thinking": "toggleable",
         "effort_levels": [
           { "value": "minimal", "display": "Minimal" },
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "gpt-5.1-codex",
-      "name": "GPT-5.1 Codex",
-      "pricing": {
-        "input": 1.25,
-        "output": 10,
-        "cache_create": 0.125,
-        "cache_hit": 0.125
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "minimal", "display": "Minimal" },
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "gpt-5.1-codex-max",
-      "name": "GPT-5.1 Codex Max",
-      "pricing": {
-        "input": 1.25,
-        "output": 10,
-        "cache_create": 0.125,
-        "cache_hit": 0.125
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "minimal", "display": "Minimal" },
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "gpt-5.1-codex-mini",
-      "name": "GPT-5.1 Codex Mini",
-      "pricing": {
-        "input": 0.25,
-        "output": 2,
-        "cache_create": 0.025,
-        "cache_hit": 0.025
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "gpt-5-codex",
-      "name": "GPT-5 Codex",
-      "pricing": {
-        "input": 1.25,
-        "output": 10,
-        "cache_create": 0.125,
-        "cache_hit": 0.125
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "minimal", "display": "Minimal" },
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "gpt-5",
-      "name": "GPT-5",
-      "pricing": {
-        "input": 1.25,
-        "output": 10,
-        "cache_create": 0.125,
-        "cache_hit": 0.125
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "minimal", "display": "Minimal" },
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "gpt-5-mini",
-      "name": "GPT-5 Mini",
-      "pricing": {
-        "input": 0.25,
-        "output": 2,
-        "cache_create": 0.025,
-        "cache_hit": 0.025
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "gpt-5-nano",
-      "name": "GPT-5 Nano",
-      "pricing": {
-        "input": 0.05,
-        "output": 0.4,
-        "cache_create": 0.005,
-        "cache_hit": 0.005
-      },
-      "context_window": 400000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "o3",
-      "name": "o3",
-      "pricing": { "input": 2, "output": 8, "cache_hit": 0.5 },
-      "context_window": 200000,
-      "default_max_tokens": 50000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
