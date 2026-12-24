@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 	xstrings "github.com/charmbracelet/x/exp/strings"
 )
@@ -26,6 +27,7 @@ type Model struct {
 	MaxTokens            int     `json:"max_tokens"`
 	ContextWindow        int     `json:"context_window"`
 	SupportsImagesInput  bool    `json:"supports_images_input"`
+	SupportsReasoning    bool    `json:"supports_reasoning"`
 	InputTokenPrice      float64 `json:"input_token_price"`
 	OutputTokenPrice     float64 `json:"output_token_price"`
 	CacheWriteTokenPrice float64 `json:"cache_write_token_price"`
@@ -40,13 +42,11 @@ type Response struct {
 // This is used to generate the ionet.json config file.
 func main() {
 	provider := catwalk.Provider{
-		Name:                "io.net",
-		ID:                  "ionet",
-		APIKey:              "$IONET_API_KEY",
-		APIEndpoint:         "https://api.intelligence.io.solutions/api/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "moonshotai/Kimi-K2.5",
-		DefaultSmallModelID: "zai-org/GLM-4.7-Flash",
+		Name:        "io.net",
+		ID:          "ionet",
+		APIKey:      "$IONET_API_KEY",
+		APIEndpoint: "https://api.intelligence.io.solutions/api/v1",
+		Type:        catwalk.TypeCompletions,
 	}
 
 	resp, err := fetchModels(provider.APIEndpoint)
@@ -69,15 +69,7 @@ func main() {
 			continue
 		}
 
-		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
-		if isReasoningModel(model.ID) {
-			reasoning.Thinking = catwalk.ThinkingToggleable
-		}
-		if supportsReasoningLevels(model.ID) {
-			reasoning.Thinking = catwalk.ThinkingToggleable
-			reasoning.EffortLevels = catwalk.NewEffortLevels("low", "medium", "high")
-			reasoning.DefaultEffortLevel = "medium"
-		}
+		reasoning := reasoningFor(model)
 
 		roundCost := func(v float64) float64 { return math.Round(v*1e5) / 1e5 }
 		costPerTokenIn := roundCost(model.InputTokenPrice * 1_000_000)
@@ -116,6 +108,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/ionet.json
+	defaultsErr := gen.SetDefaults(&provider, []string{"moonshotai/Kimi-K3.1-Pro"}, []string{"deepseek-ai/DeepSeek-V4.1-Flash"})
+
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling io.net provider:", err)
@@ -124,6 +118,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/ionet.json", data, 0o600); err != nil {
 		log.Fatal("Error writing io.net provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated ionet.json with %d models\n", len(provider.Models))
@@ -171,27 +168,61 @@ func fetchModels(apiEndpoint string) (*Response, error) {
 	return &mr, nil
 }
 
-// isReasoningModel checks if the model ID indicates reasoning capability.
-func isReasoningModel(modelID string) bool {
-	return xstrings.ContainsAnyOf(
-		strings.ToLower(modelID),
-		"-thinking",
-		"kimi-k2.5",
-		"kimi-k2.6",
-		"deepseek",
-		"glm",
-		"gpt-oss",
-		"llama",
-		"gemma-4",
-	)
-}
+// reasoningFor returns the reasoning configuration for a model, using the
+// effort levels each model family supports.
+func reasoningFor(model Model) catwalk.Reasoning {
+	if !model.SupportsReasoning {
+		return catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
+	}
 
-// supportsReasoningLevels returns whether the models supports reasoning levels.
-func supportsReasoningLevels(modelID string) bool {
-	return xstrings.ContainsAnyOf(
-		strings.ToLower(modelID),
-		"gpt-oss",
-	)
+	var reasoningLevels []string
+	var defaultReasoning string
+	switch {
+	case model.ID == "Amazon-FMR/Ergo":
+		reasoningLevels = []string{"low", "medium", "high", "xhigh", "max"}
+		defaultReasoning = "medium"
+	case strings.HasPrefix(model.ID, "deepseek-ai/DeepSeek-V4-Flash-0731"),
+		strings.HasPrefix(model.ID, "deepseek-ai/DeepSeek-V4-Pro-0813"):
+		reasoningLevels = []string{"none", "low", "high", "max"}
+		defaultReasoning = "high"
+	case strings.HasPrefix(model.ID, "deepseek-ai/DeepSeek-V4"):
+		reasoningLevels = []string{"low", "high", "max"}
+		defaultReasoning = "high"
+	case strings.HasPrefix(model.ID, "openai/gpt-oss-"):
+		reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh", "max"}
+		defaultReasoning = "medium"
+	case model.ID == "zai-org/GLM-5.2":
+		reasoningLevels = []string{"high", "xhigh"}
+		defaultReasoning = "xhigh"
+	case strings.HasPrefix(model.ID, "zai-org/GLM-5.3"):
+		reasoningLevels = []string{"low", "high", "max"}
+		defaultReasoning = "high"
+	case model.ID == "moonshotai/Kimi-K2.7-Code":
+	case strings.HasPrefix(model.ID, "moonshotai/Kimi-K3"):
+		reasoningLevels = []string{"low", "high", "max"}
+		defaultReasoning = "high"
+	case model.ID == "Qwen/Qwen3.8-27B":
+		reasoningLevels = []string{"low", "medium", "xhigh"}
+		defaultReasoning = "medium"
+	case strings.HasPrefix(model.ID, "Qwen/Qwen4-"):
+		reasoningLevels = []string{"none", "low", "high", "xhigh"}
+		defaultReasoning = "high"
+	case model.ID == "thinkingmachines/inkling-2-mini":
+		reasoningLevels = []string{"low", "medium", "xhigh"}
+		defaultReasoning = "medium"
+	default:
+		reasoningLevels = []string{"low", "medium", "high"}
+		defaultReasoning = "medium"
+	}
+
+	if len(reasoningLevels) == 0 {
+		return catwalk.Reasoning{Thinking: catwalk.ThinkingToggleable}
+	}
+	return catwalk.Reasoning{
+		Thinking:           catwalk.ThinkingToggleable,
+		EffortLevels:       catwalk.NewEffortLevels(reasoningLevels...),
+		DefaultEffortLevel: defaultReasoning,
+	}
 }
 
 // shouldSkipModel return if we should skip a model, if it's not good enough

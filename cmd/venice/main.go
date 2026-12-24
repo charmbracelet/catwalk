@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -92,55 +93,6 @@ func fetchVeniceModels(apiEndpoint string) (*ModelsResponse, error) {
 	return &mr, nil
 }
 
-func bestLargeModelID(models []catwalk.Model) string {
-	var best *catwalk.Model
-	for i := range models {
-		m := &models[i]
-
-		if best == nil {
-			best = m
-			continue
-		}
-		mCost := m.Pricing.Input + m.Pricing.Output
-		bestCost := best.Pricing.Input + best.Pricing.Output
-		if mCost > bestCost {
-			best = m
-			continue
-		}
-		if mCost == bestCost && m.ContextWindow > best.ContextWindow {
-			best = m
-		}
-	}
-	if best == nil {
-		return ""
-	}
-	return best.ID
-}
-
-func bestSmallModelID(models []catwalk.Model) string {
-	var best *catwalk.Model
-	for i := range models {
-		m := &models[i]
-		if best == nil {
-			best = m
-			continue
-		}
-		mCost := m.Pricing.Input + m.Pricing.Output
-		bestCost := best.Pricing.Input + best.Pricing.Output
-		if mCost < bestCost {
-			best = m
-			continue
-		}
-		if mCost == bestCost && m.ContextWindow < best.ContextWindow {
-			best = m
-		}
-	}
-	if best == nil {
-		return ""
-	}
-	return best.ID
-}
-
 func main() {
 	veniceProvider := catwalk.Provider{
 		Name:        "Venice AI",
@@ -150,8 +102,6 @@ func main() {
 		Type:        catwalk.TypeCompletions,
 		Models:      []catwalk.Model{},
 	}
-
-	var codeOptimizedModels []catwalk.Model
 
 	modelsResp, err := fetchVeniceModels(veniceProvider.APIEndpoint)
 	if err != nil {
@@ -221,18 +171,7 @@ func main() {
 		}
 
 		veniceProvider.Models = append(veniceProvider.Models, m)
-		if model.ModelSpec.Capabilities.OptimizedForCode {
-			codeOptimizedModels = append(codeOptimizedModels, m)
-		}
 	}
-
-	candidateModels := veniceProvider.Models
-	if len(codeOptimizedModels) > 0 {
-		candidateModels = codeOptimizedModels
-	}
-
-	veniceProvider.DefaultLargeModelID = bestLargeModelID(candidateModels)
-	veniceProvider.DefaultSmallModelID = bestSmallModelID(candidateModels)
 
 	slices.SortFunc(veniceProvider.Models, func(a, b catwalk.Model) int {
 		if a.Name == b.Name {
@@ -240,6 +179,8 @@ func main() {
 		}
 		return strings.Compare(a.Name, b.Name)
 	})
+
+	defaultsErr := gen.SetDefaults(&veniceProvider, []string{"claude-fable-5-2"}, []string{"qwen-4-35b-a3b"})
 
 	data, err := json.MarshalIndent(veniceProvider, "", "  ")
 	if err != nil {
@@ -249,6 +190,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/venice.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Venice provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated venice.json with %d models\n", len(veniceProvider.Models))

@@ -1,0 +1,55 @@
+version: '3'
+
+tasks:
+  install:
+    desc: Runs bun install
+    cmds:
+      - bun install
+    sources:
+      - package.json
+      - bun.lock
+
+  dev:
+    desc: Run the catalog UI with Vite, proxying the API
+    deps: [install]
+    cmds:
+      - bun run dev
+
+  build:
+    desc: Build the catalog UI into internal/web/dist
+    deps: [install, logos]
+    cmds:
+      - bun run build
+    sources:
+      - package.json
+      - bun.lock
+      - vite.config.ts
+      - elm.json
+      - index.html
+      - public/**/*
+      - assets/**/*
+      - scripts/**/*
+      - src/**/*
+
+  logos:
+    desc: Regenerate inline provider logos from SVG sources
+    deps: [install]
+    cmds:
+      - bun run logos
+    sources:
+      - assets/producer/*.svg
+      - scripts/generate-logos.ts
+    generates:
+      - src/ui/Ui/Logo.elm
+
+  logos:check:
+    desc: Check that generated provider logos are up to date
+    deps: [install]
+    cmds:
+      - bun run logos:check
+
+  format:
+    desc: Format Elm sources
+    deps: [install]
+    cmds:
+      - bun run format

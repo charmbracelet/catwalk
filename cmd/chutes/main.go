@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -132,15 +133,15 @@ func main() {
 	})
 
 	chutesProvider := catwalk.Provider{
-		Name:                "Chutes",
-		ID:                  "chutes",
-		APIKey:              "$CHUTES_API_KEY",
-		APIEndpoint:         "https://llm.chutes.ai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "Qwen/Qwen4-Max",
-		DefaultSmallModelID: "Qwen/Qwen4-35B-A3B-TEE",
-		Models:              models,
+		Name:        "Chutes",
+		ID:          "chutes",
+		APIKey:      "$CHUTES_API_KEY",
+		APIEndpoint: "https://llm.chutes.ai/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      models,
 	}
+
+	defaultsErr := gen.SetDefaults(&chutesProvider, []string{"Qwen/Qwen4-Max"}, []string{"Qwen/Qwen4-35B-A3B-TEE"})
 
 	data, err := json.MarshalIndent(chutesProvider, "", "  ")
 	if err != nil {
@@ -150,6 +151,9 @@ func main() {
 
 	if err := os.WriteFile("./internal/providers/configs/chutes.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Chutes provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Println("Chutes provider configuration generated successfully!")
