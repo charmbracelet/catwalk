@@ -130,6 +130,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "vercel/auto",
+      "name": "Auto",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 872000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "reflection/beam",
       "name": "Beam 1.0",
       "pricing": { "input": 0.125, "output": 0.4, "cache_hit": 0.015 },
@@ -3800,7 +3817,7 @@
       "id": "tencent/hy4-flash",
       "name": "Hy4 Flash",
       "pricing": { "input": 0.07, "output": 0.281, "cache_hit": 0.003 },
-      "context_window": 1024000,
+      "context_window": 262144,
       "default_max_tokens": 64000,
       "reasoning": {
         "thinking": "toggleable",
@@ -5437,6 +5454,23 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "tencent/hy4.1-flash",
+      "name": "Tencent Hy4.1 Flash",
+      "pricing": { "input": 0.07, "output": 0.281, "cache_hit": 0.003 },
+      "context_window": 1024000,
+      "default_max_tokens": 64000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "mixedbread/toast-1",
