@@ -315,23 +315,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "hy4-flash",
-      "name": "Hy4 flash",
-      "pricing": { "input": 0.07, "output": 0.28 },
-      "context_window": 1048576,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "hy4-preview",
       "name": "Hy4 preview",
       "pricing": { "input": 0.83, "output": 2.5, "cache_hit": 0.04 },
@@ -347,6 +330,23 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "hy4-flash",
+      "name": "Hy4.1 flash",
+      "pricing": { "input": 0.07, "output": 0.28 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "kimi-k3",
@@ -799,6 +799,40 @@
       "pricing": { "input": 1, "output": 2.7, "cache_hit": 0.1 },
       "context_window": 1000000,
       "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "subq-savant-1.4",
+      "name": "SubQ Savant 1.4",
+      "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.01 },
+      "context_window": 4194304,
+      "default_max_tokens": 4194304,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "subq-savant-1.5",
+      "name": "SubQ Savant 1.5",
+      "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.01 },
+      "context_window": 4194304,
+      "default_max_tokens": 4194304,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
