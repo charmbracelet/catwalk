@@ -97,6 +97,7 @@ tasks:
       - task: gen:ionet
       - task: gen:nebius
       - task: gen:neuralwatt
+      - task: gen:oathbreaker
       - task: gen:opencode-go
       - task: gen:opencode-zen
       - task: gen:openrouter
@@ -169,6 +170,11 @@ tasks:
     desc: Generate Neuralwatt provider configurations
     cmds:
       - go run cmd/neuralwatt/main.go
+
+  gen:oathbreaker:
+    desc: Generate Oathbreaker provider configurations
+    cmds:
+      - go run cmd/oathbreaker/main.go
 
   gen:opencode-go:
     desc: Generate OpenCode Go provider configurations
