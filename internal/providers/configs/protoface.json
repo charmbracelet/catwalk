@@ -1,0 +1,47 @@
+{
+  "name": "Protoface",
+  "id": "protoface",
+  "api_key": "$PROTOFACE_API_KEY",
+  "api_endpoint": "https://llm.protoface.com/v1",
+  "type": "completions",
+  "default_large_model_id": "deepseek/deepseek-v4.1-flash-1214",
+  "default_small_model_id": "z-ai/glm-5.3-flash",
+  "models": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.044, "output": 0.16, "cache_hit": 0.0012 },
+      "context_window": 1048576,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
+      "context_window": 1048576,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "name": "GLM 5.3",
+      "pricing": { "input": 0.9, "output": 4, "cache_hit": 0.2 },
+      "context_window": 1048576,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "name": "GLM 5.3 Flash",
+      "pricing": { "input": 0.15, "output": 0.5, "cache_hit": 0.03 },
+      "context_window": 1048576,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
