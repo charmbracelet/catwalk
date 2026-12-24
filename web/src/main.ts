@@ -76,20 +76,6 @@ app.ports.syncFilters.subscribe((filters) => {
   }, 50);
 });
 
-document.addEventListener(
-  "error",
-  (event) => {
-    const target = event.target;
-    if (target instanceof HTMLImageElement) {
-      const holder = target.closest(".mark, .option-icon");
-      if (holder instanceof HTMLElement) {
-        holder.style.visibility = "hidden";
-      }
-    }
-  },
-  true,
-);
-
 const hasScrollTimeline = CSS.supports("timeline-scope", "--table-x");
 
 function syncHeadFallback() {
