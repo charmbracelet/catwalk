@@ -64,6 +64,9 @@ var cortecsConfig []byte
 //go:embed configs/deepseek.json
 var deepSeekConfig []byte
 
+//go:embed configs/empiriolabs.json
+var empirioLabsConfig []byte
+
 //go:embed configs/fastino.json
 var fastinoConfig []byte
 
@@ -185,6 +188,7 @@ var providerRegistry = []ProviderFunc{
 	copilotProvider,
 	cortecsProvider,
 	deepSeekProvider,
+	empirioLabsProvider,
 	fastinoProvider,
 	fireworksProvider,
 	groqProvider,
@@ -301,6 +305,10 @@ func cortecsProvider() catwalk.Provider {
 
 func deepSeekProvider() catwalk.Provider {
 	return loadProviderFromConfig(deepSeekConfig)
+}
+
+func empirioLabsProvider() catwalk.Provider {
+	return loadProviderFromConfig(empirioLabsConfig)
 }
 
 func fastinoProvider() catwalk.Provider {
