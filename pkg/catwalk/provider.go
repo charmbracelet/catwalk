@@ -82,6 +82,7 @@ const (
 	InferenceProviderPareto           InferenceProvider = "pareto"
 	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
 	InferenceProviderMistral          InferenceProvider = "mistral"
+	InferenceProviderFastino          InferenceProvider = "fastino"
 	InferenceProviderOathbreaker      InferenceProvider = "oathbreaker"
 )
 
@@ -266,6 +267,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderAMDTokenLab,
 		InferenceProviderXiaomiMimo,
 		InferenceProviderMistral,
+		InferenceProviderFastino,
 		InferenceProviderOathbreaker,
 	}
 }

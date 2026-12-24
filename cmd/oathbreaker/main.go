@@ -8,34 +8,42 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math"
 	"net/http"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
-const (
-	apiEndpoint  = "https://oathbreaker.ai/v1"
-	configURL    = "https://oathbreaker.ai/api/config"
-	defaultLarge = "oathbreaker-kimi-k3.1-pro"
-	defaultSmall = "oathbreaker-glm-5.3-flash"
-)
+// The models endpoint needs no API key and includes pricing and limits.
+const apiEndpoint = "https://oathbreaker.ai/v1"
 
-// ModelArchitecture holds modality metadata from /v1/models.
-type ModelArchitecture struct {
-	InputModalities []string `json:"input_modalities"`
+// aliases are older IDs that still work but serve the same model as a newer
+// one, so they are left out of the list.
+var aliases = []string{
+	"oathbreaker-deepseek-v4.1-flash", // oathbreaker-deepseek-v4.1-flash-1214
 }
 
-// Model is a model from the public /v1/models endpoint.
+// Model is a model from the public /v1/models endpoint. Prices are in dollars
+// per token.
 type Model struct {
-	ID              string             `json:"id"`
-	Name            string             `json:"name"`
-	ContextLength   int64              `json:"context_length"`
-	MaxOutputTokens int64              `json:"max_output_tokens"`
-	Architecture    *ModelArchitecture `json:"architecture,omitempty"`
+	ID              string `json:"id"`
+	Name            string `json:"name"`
+	ContextLength   int64  `json:"context_length"`
+	MaxOutputTokens int64  `json:"max_output_tokens"`
+	Pricing         struct {
+		Prompt         string `json:"prompt"`
+		Completion     string `json:"completion"`
+		InputCacheRead string `json:"input_cache_read"`
+	} `json:"pricing"`
+	Architecture struct {
+		InputModalities []string `json:"input_modalities"`
+	} `json:"architecture"`
 }
 
 // ModelsResponse is the response of the public /v1/models endpoint.
@@ -43,43 +51,73 @@ type ModelsResponse struct {
 	Data []Model `json:"data"`
 }
 
-// ModelConfig is a model entry from the public /api/config endpoint, which
-// carries the list prices per 1M tokens.
-type ModelConfig struct {
-	Model                 string          `json:"model"`
-	InferenceReady        bool            `json:"inferenceReady"`
-	InputPerMillion       float64         `json:"inputPerMillion"`
-	CachedInputPerMillion float64         `json:"cachedInputPerMillion"`
-	OutputPerMillion      float64         `json:"outputPerMillion"`
-	Reasoning             bool            `json:"reasoning"`
-	ImageInput            json.RawMessage `json:"imageInput,omitempty"`
-}
-
-// ConfigResponse is the response of the public /api/config endpoint.
-type ConfigResponse struct {
-	Models []ModelConfig `json:"models"`
-}
-
-func fetchJSON(url string, v any) error {
+func fetchModels() (*ModelsResponse, error) {
 	client := &http.Client{Timeout: 30 * time.Second}
-	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, url, nil)
+	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, apiEndpoint+"/models", nil)
 	if err != nil {
-		return fmt.Errorf("creating request: %w", err)
+		return nil, fmt.Errorf("creating request: %w", err)
 	}
 	req.Header.Set("User-Agent", "Crush-Client/1.0")
+
 	resp, err := client.Do(req)
 	if err != nil {
-		return fmt.Errorf("fetching %s: %w", url, err)
+		return nil, fmt.Errorf("fetching models: %w", err)
 	}
 	defer resp.Body.Close() //nolint:errcheck
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("reading models response: %w", err)
+	}
 	if resp.StatusCode != http.StatusOK {
-		body, _ := io.ReadAll(resp.Body)
-		return fmt.Errorf("status %d from %s: %s", resp.StatusCode, url, body)
+		return nil, fmt.Errorf("status %d: %s", resp.StatusCode, body)
 	}
-	if err := json.NewDecoder(resp.Body).Decode(v); err != nil {
-		return fmt.Errorf("decoding %s: %w", url, err)
+
+	var mr ModelsResponse
+	if err := json.Unmarshal(body, &mr); err != nil {
+		return nil, fmt.Errorf("decoding models response: %w", err)
 	}
-	return nil
+	return &mr, nil
+}
+
+// perMillion converts a per-token price to dollars per 1M tokens.
+func perMillion(price string) (float64, error) {
+	v, err := strconv.ParseFloat(price, 64)
+	if err != nil {
+		return 0, fmt.Errorf("parsing price %q: %w", price, err)
+	}
+	return math.Round(v*1e6*1e5) / 1e5, nil
+}
+
+func pricing(m Model) (catwalk.Pricing, error) {
+	input, err := perMillion(m.Pricing.Prompt)
+	if err != nil {
+		return catwalk.Pricing{}, err
+	}
+	output, err := perMillion(m.Pricing.Completion)
+	if err != nil {
+		return catwalk.Pricing{}, err
+	}
+	cacheHit, err := perMillion(m.Pricing.InputCacheRead)
+	if err != nil {
+		return catwalk.Pricing{}, err
+	}
+	return catwalk.Pricing{Input: input, Output: output, CacheHit: cacheHit}, nil
+}
+
+// reasoning returns the effort levels from https://oathbreaker.ai/docs. All
+// models always reason. GLM and Kimi default to low, which keeps agent turns
+// fast; the others default to high.
+func reasoning(id string) catwalk.Reasoning {
+	effort := "high"
+	if strings.Contains(id, "-glm-") || strings.Contains(id, "-kimi-") {
+		effort = "low"
+	}
+	return catwalk.Reasoning{
+		Thinking:           catwalk.ThinkingAlways,
+		EffortLevels:       catwalk.NewEffortLevels("low", "high", "max"),
+		DefaultEffortLevel: effort,
+	}
 }
 
 // displayName turns "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated"
@@ -102,69 +140,58 @@ func displayName(name string) string {
 }
 
 func main() {
-	var models ModelsResponse
-	if err := fetchJSON(apiEndpoint+"/models", &models); err != nil {
+	resp, err := fetchModels()
+	if err != nil {
 		log.Fatal("Error fetching Oathbreaker models: ", err)
 	}
-	var config ConfigResponse
-	if err := fetchJSON(configURL, &config); err != nil {
-		log.Fatal("Error fetching Oathbreaker config: ", err)
-	}
 
-	prices := make(map[string]ModelConfig, len(config.Models))
-	for _, m := range config.Models {
-		prices[m.Model] = m
-	}
-
-	provider := catwalk.Provider{
-		Name:                "Oathbreaker AI",
-		ID:                  catwalk.InferenceProviderOathbreaker,
-		APIKey:              "$OATHBREAKER_API_KEY",
-		APIEndpoint:         apiEndpoint,
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: defaultLarge,
-		DefaultSmallModelID: defaultSmall,
-		Models:              []catwalk.Model{},
-	}
-
-	for _, model := range models.Data {
-		cfg, ok := prices[model.ID]
-		if !ok || !cfg.InferenceReady {
+	var models []catwalk.Model
+	for _, m := range resp.Data {
+		if slices.Contains(aliases, m.ID) {
 			continue
 		}
-		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
-		if cfg.Reasoning {
-			reasoning = catwalk.Reasoning{Thinking: catwalk.ThinkingAlways}
+		price, err := pricing(m)
+		if err != nil {
+			log.Fatalf("Error reading pricing of %s: %v", m.ID, err)
 		}
-		supportsVision := (model.Architecture != nil && slices.Contains(model.Architecture.InputModalities, "image")) ||
-			(len(cfg.ImageInput) > 0 && string(cfg.ImageInput) != "null")
-		provider.Models = append(provider.Models, catwalk.Model{
-			ID:   model.ID,
-			Name: displayName(model.Name),
-			Pricing: catwalk.Pricing{
-				Input:    cfg.InputPerMillion,
-				Output:   cfg.OutputPerMillion,
-				CacheHit: cfg.CachedInputPerMillion,
+		models = append(models, catwalk.Model{
+			ID:               m.ID,
+			Name:             displayName(m.Name),
+			Pricing:          price,
+			ContextWindow:    m.ContextLength,
+			DefaultMaxTokens: m.MaxOutputTokens,
+			Reasoning:        reasoning(m.ID),
+			Capabilities: catwalk.Capabilities{
+				Vision: slices.Contains(m.Architecture.InputModalities, "image"),
 			},
-			ContextWindow:    model.ContextLength,
-			DefaultMaxTokens: model.MaxOutputTokens,
-			Reasoning:        reasoning,
-			Capabilities:     catwalk.Capabilities{Vision: supportsVision, Audio: false},
 		})
 	}
 
-	if len(provider.Models) == 0 {
-		log.Fatal("No Oathbreaker models found")
-	}
-	for _, id := range []string{defaultLarge, defaultSmall} {
-		if !slices.ContainsFunc(provider.Models, func(m catwalk.Model) bool { return m.ID == id }) {
-			log.Fatalf("Default model %s is missing from the model list", id)
-		}
+	if len(models) == 0 {
+		log.Fatal("No Oathbreaker models found; refusing to write an empty config")
 	}
 
-	slices.SortFunc(provider.Models, func(a, b catwalk.Model) int {
+	slices.SortFunc(models, func(a, b catwalk.Model) int {
+		if a.Name == b.Name {
+			return strings.Compare(a.ID, b.ID)
+		}
 		return strings.Compare(a.Name, b.Name)
 	})
+
+	provider := catwalk.Provider{
+		Name:        "Oathbreaker AI",
+		ID:          catwalk.InferenceProviderOathbreaker,
+		APIKey:      "$OATHBREAKER_API_KEY",
+		APIEndpoint: apiEndpoint,
+		Type:        catwalk.TypeCompletions,
+		Models:      models,
+	}
+
+	defaultsErr := gen.SetDefaults(
+		&provider,
+		[]string{"oathbreaker-kimi-k3.1-pro", "oathbreaker-glm-5.4"},
+		[]string{"oathbreaker-glm-5.3-flash", "oathbreaker-deepseek-v4.1-flash-1214"},
+	)
 
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
@@ -175,6 +202,9 @@ func main() {
 	if err := os.WriteFile("internal/providers/configs/oathbreaker.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Oathbreaker provider config: ", err)
 	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
+	}
 
-	fmt.Printf("Generated oathbreaker.json with %d models\n", len(provider.Models))
+	fmt.Printf("Generated oathbreaker.json with %d models\n", len(models))
 }
