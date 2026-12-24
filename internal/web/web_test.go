@@ -25,7 +25,7 @@ func newTestHandler(t *testing.T) http.Handler {
 		"index.html":          &fstest.MapFile{Data: indexHTML},
 		"assets/index-abc.js": &fstest.MapFile{Data: indexJS},
 		"assets/.keep":        &fstest.MapFile{},
-		"producer/charm.svg":  &fstest.MapFile{Data: logoSVG},
+		"logo_dark.svg":       &fstest.MapFile{Data: logoSVG},
 		"og_image.png":        &fstest.MapFile{Data: imagePNG},
 		"robots.txt":          &fstest.MapFile{Data: []byte("User-agent: *\n")},
 	}
@@ -142,7 +142,7 @@ func TestImagesAreNotCompressed(t *testing.T) {
 func TestUnhashedAssetsAreCompressed(t *testing.T) {
 	handler := newTestHandler(t)
 
-	req := httptest.NewRequest(http.MethodGet, "/producer/charm.svg", nil)
+	req := httptest.NewRequest(http.MethodGet, "/logo_dark.svg", nil)
 	req.Header.Set("Accept-Encoding", "gzip")
 	rec := httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
@@ -158,7 +158,7 @@ func TestUnhashedAssetsAreCompressed(t *testing.T) {
 func TestDirectoriesAreNotFound(t *testing.T) {
 	handler := newTestHandler(t)
 
-	for _, name := range []string{"/assets/", "/producer/", "/assets/.keep"} {
+	for _, name := range []string{"/assets/", "/assets/.keep"} {
 		req := httptest.NewRequest(http.MethodGet, name, nil)
 		rec := httptest.NewRecorder()
 		handler.ServeHTTP(rec, req)
