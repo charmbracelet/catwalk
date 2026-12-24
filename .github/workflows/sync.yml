@@ -105,6 +105,10 @@ jobs:
         run: go run ./cmd/openrouter/main.go
         if: ${{ !cancelled() }}
 
+      - name: Protoface
+        run: go run ./cmd/protoface
+        if: ${{ !cancelled() }}
+
       - name: QwenCloud
         run: go run ./cmd/qwencloud/main.go
         if: ${{ !cancelled() }}
