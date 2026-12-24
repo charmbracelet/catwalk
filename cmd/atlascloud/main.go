@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -145,14 +146,12 @@ func fetchAtlasCloudModels(apiEndpoint string) (*ModelsResponse, error) {
 
 func main() {
 	atlasCloudProvider := catwalk.Provider{
-		Name:                "Atlas Cloud",
-		ID:                  catwalk.InferenceProviderAtlasCloud,
-		APIKey:              "$ATLASCLOUD_API_KEY",
-		APIEndpoint:         "https://api.atlascloud.ai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "zai-org/glm-5.2",
-		DefaultSmallModelID: "deepseek-ai/deepseek-v4-flash",
-		Models:              []catwalk.Model{},
+		Name:        "Atlas Cloud",
+		ID:          catwalk.InferenceProviderAtlasCloud,
+		APIKey:      "$ATLASCLOUD_API_KEY",
+		APIEndpoint: "https://api.atlascloud.ai/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 	}
 
 	modelsResp, err := fetchAtlasCloudModels(atlasCloudProvider.APIEndpoint)
@@ -253,6 +252,8 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&atlasCloudProvider, []string{"zai-org/glm-5.3"}, []string{"deepseek-ai/deepseek-v4.1-flash"})
+
 	data, err := json.MarshalIndent(atlasCloudProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Atlas Cloud provider:", err)
@@ -261,6 +262,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/atlascloud.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Atlas Cloud provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated atlascloud.json with %d models\n", len(atlasCloudProvider.Models))

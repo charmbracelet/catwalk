@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -92,13 +93,11 @@ func main() {
 	}
 
 	groqProvider := catwalk.Provider{
-		Name:                "Groq",
-		ID:                  catwalk.InferenceProviderGROQ,
-		APIKey:              "$GROQ_API_KEY",
-		APIEndpoint:         "https://api.groq.com/openai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "qwen/qwen3.8-27b",
-		DefaultSmallModelID: "qwen/qwen3.8-27b",
+		Name:        "Groq",
+		ID:          catwalk.InferenceProviderGROQ,
+		APIKey:      "$GROQ_API_KEY",
+		APIEndpoint: "https://api.groq.com/openai/v1",
+		Type:        catwalk.TypeCompletions,
 	}
 
 	for _, model := range modelsResp.Models {
@@ -157,11 +156,16 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&groqProvider, []string{"qwen/qwen3.8-27b"}, []string{"qwen/qwen3.8-27b"})
+
 	data, err := json.MarshalIndent(groqProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Groq provider:", err)
 	}
 	if err := os.WriteFile("internal/providers/configs/groq.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Groq provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 }

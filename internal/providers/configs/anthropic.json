@@ -4,13 +4,18 @@
   "api_key": "$ANTHROPIC_API_KEY",
   "api_endpoint": "$ANTHROPIC_API_ENDPOINT",
   "type": "messages",
-  "default_large_model_id": "claude-sonnet-4-6",
-  "default_small_model_id": "claude-haiku-4-5-20251001",
+  "default_large_model_id": "claude-sonnet-5-6",
+  "default_small_model_id": "claude-haiku-5-5",
   "models": [
     {
       "id": "claude-fable-5-2",
       "name": "Claude Fable 5.2",
-      "pricing": { "input": 8, "output": 40, "cache_hit": 0.20 },
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cache_create": 10,
+        "cache_hit": 0.2
+      },
       "context_window": 1000000,
       "default_max_tokens": 128000,
       "reasoning": {
@@ -76,6 +81,30 @@
       },
       "capabilities": { "vision": true },
       "max_attachments": 600
+    },
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cache_create": 5,
+        "cache_hit": 0.2
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true }
     },
     {
       "id": "claude-opus-5-5",
@@ -222,6 +251,30 @@
       },
       "capabilities": { "vision": true },
       "max_attachments": 100
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cache_create": 2.5,
+        "cache_hit": 0.1
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true }
     },
     {
       "id": "claude-sonnet-5-5",

@@ -284,6 +284,24 @@
       "default_max_tokens": 8192,
       "reasoning": { "thinking": "always" },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "mistralai/mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "pricing": { "input": 0.08, "output": 0.24 },
+      "context_window": 200000,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "meta/muse-glimmer-1.5-30b",
+      "name": "Muse Glimmer 1.5 30B",
+      "pricing": { "input": 0.3, "output": 1.2 },
+      "context_window": 131072,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
     }
   ]
 }

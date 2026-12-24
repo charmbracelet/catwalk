@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -247,14 +248,12 @@ func main() {
 	}
 
 	openRouterProvider := catwalk.Provider{
-		Name:                "OpenRouter",
-		ID:                  "openrouter",
-		APIKey:              "$OPENROUTER_API_KEY",
-		APIEndpoint:         "https://openrouter.ai/api/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "anthropic/claude-sonnet-4.6",
-		DefaultSmallModelID: "anthropic/claude-haiku-4.5",
-		Models:              []catwalk.Model{},
+		Name:        "OpenRouter",
+		ID:          "openrouter",
+		APIKey:      "$OPENROUTER_API_KEY",
+		APIEndpoint: "https://openrouter.ai/api/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 		DefaultHeaders: map[string]string{
 			"HTTP-Referer": "https://charm.land",
 			"X-Title":      "Crush",
@@ -386,6 +385,8 @@ func main() {
 	})
 
 	// save the json in internal/providers/config/openrouter.json
+	defaultsErr := gen.SetDefaults(&openRouterProvider, []string{"anthropic/claude-sonnet-5.5"}, []string{"anthropic/claude-haiku-5.5"})
+
 	data, err := json.MarshalIndent(openRouterProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling OpenRouter provider:", err)
@@ -393,5 +394,8 @@ func main() {
 	// write to file
 	if err := os.WriteFile("internal/providers/configs/openrouter.json", data, 0o600); err != nil {
 		log.Fatal("Error writing OpenRouter provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 }

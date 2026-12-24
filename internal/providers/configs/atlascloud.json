@@ -4,18 +4,9 @@
   "api_key": "$ATLASCLOUD_API_KEY",
   "api_endpoint": "https://api.atlascloud.ai/v1",
   "type": "completions",
-  "default_large_model_id": "zai-org/glm-5.2",
-  "default_small_model_id": "deepseek-ai/deepseek-v4-flash",
+  "default_large_model_id": "zai-org/glm-5.3",
+  "default_small_model_id": "deepseek-ai/deepseek-v4.1-flash",
   "models": [
-    {
-      "id": "deepseek-ai/DeepSeek-V3.2-Exp",
-      "name": "DeepSeek V3.2 Exp",
-      "pricing": { "input": 0.26, "output": 0.38, "cache_hit": 0.13 },
-      "context_window": 163840,
-      "default_max_tokens": 16384,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
     {
       "id": "deepseek-ai/deepseek-v4-flash",
       "name": "DeepSeek V4 Flash",
