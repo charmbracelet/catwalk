@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -83,14 +84,12 @@ func main() {
 	}
 
 	vercelProvider := catwalk.Provider{
-		Name:                "Vercel",
-		ID:                  catwalk.InferenceProviderVercel,
-		APIKey:              "$VERCEL_API_KEY",
-		APIEndpoint:         "https://ai-gateway.vercel.sh/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "deepseek/deepseek-v4.1-flash",
-		DefaultSmallModelID: "deepseek/deepseek-v4.1-flash",
-		Models:              []catwalk.Model{},
+		Name:        "Vercel",
+		ID:          catwalk.InferenceProviderVercel,
+		APIKey:      "$VERCEL_API_KEY",
+		APIEndpoint: "https://ai-gateway.vercel.sh/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 		DefaultHeaders: map[string]string{
 			"HTTP-Referer": "https://charm.land",
 			"X-Title":      "Crush",
@@ -155,14 +154,41 @@ func main() {
 			case strings.HasPrefix(model.ID, "anthropic/"):
 				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh"}
 				defaultReasoning = "medium"
+			case strings.HasPrefix(model.ID, "deepseek/deepseek-v4-flash-0731"),
+				strings.HasPrefix(model.ID, "deepseek/deepseek-v4-pro-0813"):
+				reasoningLevels = []string{"none", "low", "high", "max"}
+				defaultReasoning = "high"
 			case strings.HasPrefix(model.ID, "deepseek/deepseek-v4"):
 				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoning = "high"
 			case model.ID == "zai/glm-5.2":
 				reasoningLevels = []string{"high", "xhigh"}
 				defaultReasoning = "high"
+			case model.ID == "zai/glm-5.3", model.ID == "zai/glm-5.3-flash", model.ID == "zai/glm-5.4":
+				reasoningLevels = []string{"low", "high", "max"}
+				defaultReasoning = "high"
+			case strings.HasPrefix(model.ID, "moonshotai/kimi-k2.7-code"):
+				// Kimi K2.7 Code uses binary thinking (no reasoning levels).
+			case strings.HasPrefix(model.ID, "moonshotai/kimi-k3"):
+				reasoningLevels = []string{"low", "high", "max"}
+				defaultReasoning = "high"
+			case model.ID == "amazon/ergo-1.0":
+				reasoningLevels = []string{"low", "medium", "high", "xhigh", "max"}
+				defaultReasoning = "medium"
+			case model.ID == "openai/gpt-oss-120b":
+				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh", "max"}
+				defaultReasoning = "medium"
+			case model.ID == "thinkingmachines/inkling":
+				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh"}
+				defaultReasoning = "medium"
+			case model.ID == "meta/muse-spark-open":
+				reasoningLevels = []string{"low", "medium", "high", "xhigh"}
+				defaultReasoning = "xhigh"
 			case strings.HasPrefix(model.ID, "mistral/"):
 				reasoningLevels = []string{"none", "high"}
+				defaultReasoning = "high"
+			case strings.HasPrefix(model.ID, "alibaba/qwen4"):
+				reasoningLevels = []string{"none", "low", "high", "xhigh"}
 				defaultReasoning = "high"
 			default:
 				reasoningLevels = []string{"low", "medium", "high"}
@@ -201,6 +227,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/vercel.json
+	defaultsErr := gen.SetDefaults(&vercelProvider, []string{"deepseek/deepseek-v4.1-flash"}, []string{"deepseek/deepseek-v4.1-flash"})
+
 	data, err := json.MarshalIndent(vercelProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Vercel provider:", err)
@@ -209,6 +237,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/vercel.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Vercel provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated vercel.json with %d models\n", len(vercelProvider.Models))

@@ -1,11 +1,11 @@
 {
-  "name": "Pioneer",
-  "id": "pioneer",
-  "api_key": "$PIONEER_API_KEY",
+  "name": "Fastino",
+  "id": "fastino",
+  "api_key": "$FASTINO_API_KEY",
   "api_endpoint": "https://api.fastino.ai/v1",
   "type": "completions",
-  "default_large_model_id": "claude-opus-5",
-  "default_small_model_id": "deepseek-ai/DeepSeek-V4-Flash",
+  "default_large_model_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+  "default_small_model_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
   "models": [
     {
       "id": "fastino/Fastino-Nemotron-3.5-Lightning-Finance",
@@ -61,6 +61,28 @@
       "context_window": 262144,
       "default_max_tokens": 4096,
       "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "name": "Qwen3.6 35B-A3B",
+      "pricing": {
+        "input": 0.08,
+        "output": 0.35,
+        "cache_create": 0.08,
+        "cache_hit": 0.016
+      },
+      "context_window": 65536,
+      "default_max_tokens": 4096,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": false, "audio": false }
     }
   ]

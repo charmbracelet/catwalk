@@ -1,0 +1,274 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+
+// The search box, the segmented tabs, and the loader — extracted from
+// the section shell so the library carries them standalone.
+
+// The search input and its clear button. The box is a recessed
+// channel — same fill, same height, same radius as the fields — with
+// the border held transparent so the charple focus ring doesn't shift
+// the layout.
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+
+  .search {
+    flex: 1;
+    width: 100%;
+    height: $control-height;
+    padding: 0.6rem 3rem 0.6rem 0.75rem;
+    border: $control-border solid transparent;
+    border-radius: $radius-lg;
+    background: var(--well);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color $dur-fast ease;
+
+    &::placeholder {
+      color: var(--tertiary);
+    }
+
+    // Hide the browser's native clear button; we bring our own.
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      appearance: none;
+    }
+
+    &:focus-visible {
+      @include control-focus;
+    }
+  }
+
+  .clear {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    translate: 0 -50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--tertiary);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      color $dur-fast ease,
+      opacity $dur-base ease;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    &.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @include hover {
+      &:hover {
+        color: charmtone.$coral;
+      }
+    }
+  }
+
+  // The dense box used beside compact controls and table actions.
+  &.compact {
+    .search {
+      height: $control-height-sm;
+      font-size: 0.875rem;
+    }
+
+    .clear {
+      right: 0.35rem;
+      width: 1.75rem;
+      height: 1.75rem;
+
+      svg {
+        width: 0.95rem;
+        height: 0.95rem;
+      }
+    }
+  }
+}
+
+// Segmented tab switcher. The track is a recessed channel; the
+// selected tab is a raised, rounded thumb — absolutely positioned and
+// translated by the measured x the Elm component computes — that
+// slides between tabs. Until the first measurement lands, the active
+// button paints its own background instead.
+.tabs {
+  --tabs-pad: 0.25rem;
+  --tabs-radius: #{$radius-md};
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.25rem;
+  height: $control-height;
+  padding: var(--tabs-pad);
+  border-radius: $radius-lg;
+  background: var(--well);
+
+  .thumb {
+    position: absolute;
+    top: var(--tabs-pad);
+    bottom: var(--tabs-pad);
+    left: 0;
+    z-index: 0;
+    border-radius: var(--tabs-radius);
+    background: charmtone.$charple;
+    transition:
+      transform $dur-spring $ease-out,
+      width $dur-spring $ease-out;
+  }
+
+  button {
+    position: relative;
+    z-index: $z-local;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0.35rem 1.25rem;
+    border: $control-border solid transparent;
+    border-radius: $radius-md;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.875rem;
+    transition: border-color $dur-fast ease;
+
+    // Icon tabs (the models layout switcher): the glyph follows the
+    // button's color states via currentColor.
+    svg {
+      display: block;
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    @include hover {
+      @include hover {
+        &:hover:not(.active) {
+          color: var(--fg);
+        }
+      }
+    }
+
+    &.active {
+      border-color: transparent;
+      color: charmtone.$salt;
+      font-weight: 620;
+    }
+
+    // A segmented control is a filled control when active, so
+    // keyboard focus rings it without warming a border.
+    &:focus-visible {
+      @include control-focus-flat;
+    }
+  }
+
+  // The dense switcher used next to compact controls and tables.
+  &.compact {
+    height: $control-height-sm;
+    --tabs-pad: 0.2rem;
+
+    button {
+      padding-inline: 1rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  &:not(.measured):not(.underline) button.active {
+    background: charmtone.$charple;
+    border-radius: var(--tabs-radius);
+  }
+
+  // The underline variant: bare text tabs sitting on a hairline, the
+  // selection a sliding two-pixel charple bar. Same geometry as the
+  // reference site's section navs: the buttons hang 1px past the row so
+  // the bar paints over the hairline instead of stacking on it, and the
+  // active label keeps the body weight — the bar is the only signal.
+  &.underline {
+    height: auto;
+    padding: 0;
+    gap: 1.5rem;
+    border-radius: 0;
+    background: none;
+    border-bottom: 1px solid var(--frame);
+
+    // The Elm component measures a thumb; the structural tab behavior
+    // mounts a slide. Both become the same bar, one pixel below the
+    // padding box so its two pixels sit over the hairline and one above
+    // it, hiding the gray line under the active tab. The override of the
+    // shared negative z-index is what lets the bar paint over the border.
+    .thumb {
+      top: auto;
+      bottom: -1px;
+      z-index: $z-local;
+      height: 2px;
+      border-radius: 0;
+      background: charmtone.$charple;
+    }
+
+    .tab-slide {
+      top: auto;
+      bottom: -1px;
+      z-index: $z-local;
+      translate: var(--tab-x) 0;
+      width: var(--tab-w);
+      height: 2px;
+      border-radius: 0;
+      background: charmtone.$charple;
+    }
+
+    button {
+      z-index: $z-raised;
+      height: auto;
+      padding: 0 0 0.5rem;
+      border: none;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 400;
+      transition: color $dur-fast ease;
+
+      @include hover {
+        &:hover:not(.active) {
+          color: var(--fg);
+        }
+      }
+
+      &.active {
+        color: var(--fg);
+      }
+    }
+
+    // Before the paint is measured, the active tab underlines itself.
+    &:not(:has(.thumb)):not(:has(.tab-slide)) button.active {
+      box-shadow: inset 0 -2px 0 charmtone.$charple;
+    }
+  }
+}
+
+// The sliding paint the tab behavior mounts first in every
+// [data-tabs] control, fed the active button's box as --tab-*
+// custom properties. z-index: -1 keeps it under the buttons' text.
+
+// The global loading dial: a charple disc with a spinning crossbar,
+// fading in and out as content loads.
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -36,6 +36,7 @@ type InferenceProvider string
 
 // All the inference providers supported by the system.
 const (
+	InferenceProviderHyper            InferenceProvider = "hyper"
 	InferenceProviderOpenAI           InferenceProvider = "openai"
 	InferenceProviderAnthropic        InferenceProvider = "anthropic"
 	InferenceProviderSynthetic        InferenceProvider = "synthetic"
@@ -45,6 +46,7 @@ const (
 	InferenceProviderBedrockEurope    InferenceProvider = "bedrock-europe"
 	InferenceProviderVertexAI         InferenceProvider = "vertexai"
 	InferenceProviderXAI              InferenceProvider = "xai"
+	InferenceProviderXiaomiMimo       InferenceProvider = "xiaomi-mimo"
 	InferenceProviderZAI              InferenceProvider = "zai"
 	InferenceProviderDeepSeek         InferenceProvider = "deepseek"
 	InferenceProviderZhipu            InferenceProvider = "zhipu"
@@ -78,6 +80,9 @@ const (
 	InferenceProviderCoralBricks      InferenceProvider = "coralbricks"
 	InferenceProviderScaleway         InferenceProvider = "scaleway"
 	InferenceProviderPareto           InferenceProvider = "pareto"
+	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
+	InferenceProviderMistral          InferenceProvider = "mistral"
+	InferenceProviderFastino          InferenceProvider = "fastino"
 	InferenceProviderAPIStore         InferenceProvider = "apistore"
 )
 
@@ -216,6 +221,7 @@ func (m Model) ReasoningEffortLevels() []string {
 // KnownProviders returns all the known inference providers.
 func KnownProviders() []InferenceProvider {
 	return []InferenceProvider{
+		InferenceProviderHyper,
 		InferenceProviderOpenAI,
 		InferenceProviderSynthetic,
 		InferenceProviderAnthropic,
@@ -258,6 +264,10 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderCoralBricks,
 		InferenceProviderScaleway,
 		InferenceProviderPareto,
+		InferenceProviderAMDTokenLab,
+		InferenceProviderXiaomiMimo,
+		InferenceProviderMistral,
+		InferenceProviderFastino,
 		InferenceProviderAPIStore,
 	}
 }
