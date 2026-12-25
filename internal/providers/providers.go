@@ -40,6 +40,9 @@ var avianConfig []byte
 //go:embed configs/azure.json
 var azureConfig []byte
 
+//go:embed configs/beatapi.json
+var beatAPIConfig []byte
+
 //go:embed configs/bedrock-united-states.json
 var bedrockUnitedStatesConfig []byte
 
@@ -177,6 +180,7 @@ var providerRegistry = []ProviderFunc{
 	basetenProvider,
 	avianProvider,
 	azureProvider,
+	beatAPIProvider,
 	bedrockUnitedStatesProvider,
 	bedrockEuropeProvider,
 	cerebrasProvider,
@@ -269,6 +273,10 @@ func avianProvider() catwalk.Provider {
 
 func azureProvider() catwalk.Provider {
 	return loadProviderFromConfig(azureConfig)
+}
+
+func beatAPIProvider() catwalk.Provider {
+	return loadProviderFromConfig(beatAPIConfig)
 }
 
 func bedrockUnitedStatesProvider() catwalk.Provider {
