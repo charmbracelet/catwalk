@@ -83,6 +83,7 @@ const (
 	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
 	InferenceProviderMistral          InferenceProvider = "mistral"
 	InferenceProviderFastino          InferenceProvider = "fastino"
+	InferenceProviderOpenLux          InferenceProvider = "openlux"
 )
 
 // Provider represents an AI provider configuration.
@@ -267,6 +268,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderXiaomiMimo,
 		InferenceProviderMistral,
 		InferenceProviderFastino,
+		InferenceProviderOpenLux,
 	}
 }
 
