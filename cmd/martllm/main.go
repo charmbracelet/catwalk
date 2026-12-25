@@ -51,14 +51,10 @@ var curated = map[string]struct {
 	defaultEffort string
 	maxTokens     int64
 }{
-	"anthropic/claude-haiku-4.5":   {maxTokens: 64000},
-	"anthropic/claude-sonnet-5.5":  {maxTokens: 64000},
 	"deepseek/deepseek-v4-pro":     {[]string{"low", "high", "max"}, "high", 128000},
 	"deepseek/deepseek-v4.1-flash": {[]string{"low", "high", "max"}, "high", 131072},
 	"google/gemini-3.5-flash":      {[]string{"minimal", "low", "medium", "high"}, "medium", 65536},
 	"moonshotai/kimi-k3":           {[]string{"low", "high", "max"}, "high", 131072},
-	"openai/gpt-5-mini":            {[]string{"low", "medium", "high"}, "medium", 128000},
-	"openai/gpt-5.5":               {[]string{"low", "medium", "high", "xhigh"}, "medium", 128000},
 	"qwen/qwen3-coder":             {maxTokens: 65536},
 	"x-ai/grok-4.3":                {[]string{"low", "medium", "high"}, "medium", 32000},
 	"z-ai/glm-5.3":                 {[]string{"low", "high", "max"}, "high", 131072},
