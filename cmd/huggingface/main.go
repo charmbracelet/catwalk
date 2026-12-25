@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -190,20 +191,10 @@ func main() {
 
 	// Default large and small model IDs, in priority order.
 	// Hugging Face sometimes temporarily removes models, so we provide fallbacks.
-	hfProvider.DefaultLargeModelID = firstAvailableModel(
-		hfProvider.Models,
-		"Qwen/Qwen3.8-27B:cerebras",
-		"openai/gpt-oss-120b:cerebras",
-		"openai/gpt-oss-120b:groq",
-	)
-	hfProvider.DefaultSmallModelID = firstAvailableModel(
-		hfProvider.Models,
-		"Qwen/Qwen3.8-27B:cerebras",
-		"openai/gpt-oss-120b:cerebras",
-		"openai/gpt-oss-120b:groq",
-	)
 
 	// Save the JSON in internal/providers/configs/huggingface.json
+	defaultsErr := gen.SetDefaults(&hfProvider, []string{"Qwen/Qwen3.8-27B:cerebras", "openai/gpt-oss-120b:cerebras", "openai/gpt-oss-120b:groq"}, []string{"Qwen/Qwen3.8-27B:cerebras", "openai/gpt-oss-120b:cerebras", "openai/gpt-oss-120b:groq"})
+
 	data, err := json.MarshalIndent(hfProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Hugging Face provider:", err)
@@ -212,22 +203,12 @@ func main() {
 	if err := os.WriteFile("internal/providers/configs/huggingface.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Hugging Face provider config:", err)
 	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
+	}
 
 	fmt.Printf("Generated huggingface.json with %d models\n", len(hfProvider.Models))
 }
 
 // firstAvailableModel returns the first model ID from candidates that exists in
 // models. If none match, it returns the last candidate as a fallback.
-func firstAvailableModel(models []catwalk.Model, candidates ...string) string {
-	if len(candidates) == 0 {
-		return ""
-	}
-	for _, candidate := range candidates {
-		for _, m := range models {
-			if m.ID == candidate {
-				return candidate
-			}
-		}
-	}
-	return candidates[0]
-}

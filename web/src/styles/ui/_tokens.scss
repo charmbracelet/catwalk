@@ -7,16 +7,20 @@ $phone-up: 768.02px;
 $tablet-up: 1024.02px;
 $compact: 40rem;
 $compact-up: 40.0625rem;
+$wide: 1240px;
+$wide-up: 1240.02px;
 
 $-down: (
   phone: $phone,
   tablet: $tablet,
   compact: $compact,
+  wide: $wide,
 );
 $-up: (
   phone: $phone-up,
   tablet: $tablet-up,
   compact: $compact-up,
+  wide: $wide-up,
 );
 
 @mixin down($name) {

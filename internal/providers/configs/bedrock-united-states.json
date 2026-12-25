@@ -2,9 +2,33 @@
   "name": "AWS Bedrock US",
   "id": "bedrock",
   "type": "completions",
-  "default_large_model_id": "us.anthropic.claude-opus-5",
-  "default_small_model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "default_large_model_id": "us.anthropic.claude-opus-5-6",
+  "default_small_model_id": "us.anthropic.claude-haiku-5-5",
   "models": [
+    {
+      "id": "us.anthropic.claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cache_create": 2.5,
+        "cache_hit": 0.1
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true }
+    },
     {
       "id": "us.anthropic.claude-sonnet-5-5",
       "name": "Claude Sonnet 5.5",
@@ -12,7 +36,7 @@
         "input": 2,
         "output": 10,
         "cache_create": 2.5,
-        "cache_hit": 0.2
+        "cache_hit": 0.1
       },
       "context_window": 1000000,
       "default_max_tokens": 128000,
@@ -33,10 +57,10 @@
       "id": "us.anthropic.claude-sonnet-5",
       "name": "Claude Sonnet 5",
       "pricing": {
-        "input": 3,
-        "output": 15,
-        "cache_create": 3.75,
-        "cache_hit": 0.3
+        "input": 2,
+        "output": 10,
+        "cache_create": 2.5,
+        "cache_hit": 0.2
       },
       "context_window": 1000000,
       "default_max_tokens": 128000,
@@ -126,6 +150,30 @@
       "context_window": 200000,
       "default_max_tokens": 64000,
       "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "us.anthropic.claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cache_create": 5,
+        "cache_hit": 0.2
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
       "capabilities": { "vision": true }
     },
     {

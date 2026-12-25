@@ -81,6 +81,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-v4.1-flash-fast",
+      "name": "DeepSeek V4.1 Flash 1214 Fast",
+      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.01 },
+      "context_window": 1000000,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "glm-5.2",
       "name": "GLM-5.2",
       "pricing": { "input": 1.4, "output": 4.4, "cache_hit": 0.26 },
@@ -111,6 +128,23 @@
           { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-5.3-fast",
+      "name": "GLM-5.3 Fast",
+      "pricing": { "input": 2.8, "output": 8.8, "cache_hit": 0.52 },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": false, "audio": false }
     },
@@ -281,23 +315,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "hy4-flash",
-      "name": "Hy4 flash",
-      "pricing": { "input": 0.07, "output": 0.28 },
-      "context_window": 1048576,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "hy4-preview",
       "name": "Hy4 preview",
       "pricing": { "input": 0.83, "output": 2.5, "cache_hit": 0.04 },
@@ -313,6 +330,23 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "hy4-flash",
+      "name": "Hy4.1 flash",
+      "pricing": { "input": 0.07, "output": 0.28 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "kimi-k3",
@@ -344,6 +378,50 @@
         "output": 10,
         "cache_create": 2,
         "cache_hit": 0.2
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 1048576,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "kimi-k3.1-pro-fast",
+      "name": "Kimi K3.1 Pro Fast",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cache_create": 4,
+        "cache_hit": 0.4
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 1048576,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_create": 0.3,
+        "cache_hit": 0.01
       },
       "context_window": 1048576,
       "default_max_tokens": 1048576,
@@ -538,6 +616,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "pricing": { "input": 0.07, "output": 0.35 },
+      "context_window": 1048576,
+      "default_max_tokens": 270000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "muse-spark-1.2-contributor",
       "type": "responses",
       "name": "Muse Spark 1.2 Contributor",
@@ -704,6 +799,40 @@
       "pricing": { "input": 1, "output": 2.7, "cache_hit": 0.1 },
       "context_window": 1000000,
       "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "subq-savant-1.4",
+      "name": "SubQ Savant 1.4",
+      "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.01 },
+      "context_window": 4194304,
+      "default_max_tokens": 4194304,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "subq-savant-1.5",
+      "name": "SubQ Savant 1.5",
+      "pricing": { "input": 0.1, "output": 0.5, "cache_hit": 0.01 },
+      "context_window": 4194304,
+      "default_max_tokens": 4194304,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [

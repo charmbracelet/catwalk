@@ -10,24 +10,7 @@
     {
       "id": "deepseek-flash",
       "name": "DeepSeek-V4.1-Flash",
-      "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.003 },
-      "context_window": 1000000,
-      "default_max_tokens": 384000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "deepseek-v4-flash",
-      "name": "DeepSeek-V4-Flash",
-      "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.003 },
+      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.006 },
       "context_window": 1000000,
       "default_max_tokens": 384000,
       "reasoning": {
@@ -44,7 +27,7 @@
     {
       "id": "deepseek-v4-pro",
       "name": "DeepSeek-V4-Pro",
-      "pricing": { "input": 0.66, "output": 1.98, "cache_hit": 0.022 },
+      "pricing": { "input": 1.32, "output": 3.96, "cache_hit": 0.044 },
       "context_window": 1000000,
       "default_max_tokens": 384000,
       "reasoning": {

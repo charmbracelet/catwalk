@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "format": "elm-format src/Main.elm src/View src/Data src/Logic.elm src/Ports.elm src/Format.elm --yes",
-    "typecheck": "elm make src/Main.elm --output=/dev/null"
+    "typecheck": "elm make src/Main.elm --output=/dev/null",
+    "logos": "bun scripts/generate-logos.ts",
+    "logos:check": "bun scripts/generate-logos.ts --check"
   },
   "devDependencies": {
     "elm": "0.19.1-6",

@@ -309,10 +309,10 @@ table w h =
     stroked
         [ class "table-icon", w, h ]
         "0 0 24 24"
-        [ rect [ x "3", y "4", width "18", height "16", rx "2" ] []
-        , path [ d "M4 8h16" ] []
-        , path [ d "M9 8v11" ] []
-        , path [ d "M15 8v11" ] []
+        [ rect [ x "3", y "3", width "7.5", height "7.5", rx "1.5" ] []
+        , rect [ x "13.5", y "3", width "7.5", height "7.5", rx "1.5" ] []
+        , rect [ x "3", y "13.5", width "7.5", height "7.5", rx "1.5" ] []
+        , rect [ x "13.5", y "13.5", width "7.5", height "7.5", rx "1.5" ] []
         ]
 
 

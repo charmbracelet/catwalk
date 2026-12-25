@@ -1,23 +1,18 @@
 module Logic exposing
     ( Filters
-    , FindOptions
     , Layout(..)
     , Slice
     , Theme(..)
-    , columnCount
+    , emptySlice
     , filter
-    , findMatches
-    , findRegex
-    , rowStride
-    , scrollTarget
+    , sliceEntries
     , themeFromFlag
     , themeToString
     , visibleSlice
     )
 
+import Array exposing (Array)
 import Data.Catalog exposing (Entry)
-import Format
-import Regex exposing (Regex)
 
 
 type Layout
@@ -47,9 +42,23 @@ type alias Slice =
     }
 
 
-overscan : Int
-overscan =
-    32
+emptySlice : Slice
+emptySlice =
+    { start = 0
+    , end = 0
+    , top = 0
+    , bottom = 0
+    }
+
+
+overscan : Layout -> Int
+overscan layout =
+    case layout of
+        List ->
+            35
+
+        Grid ->
+            8
 
 
 rem : Float -> Float
@@ -83,153 +92,36 @@ themeToString theme =
             "dark"
 
 
-filter : Filters -> List Entry -> List Entry
+filter : Filters -> Array Entry -> Array Entry
 filter filters entries =
-    List.filter (matches filters) entries
-
-
-matches : Filters -> Entry -> Bool
-matches filters entry =
-    matchesQuery filters.query entry
-        && matchesProvider filters.provider entry
-        && (not filters.vision || entry.model.capabilities.vision)
-        && (not filters.audio || entry.model.capabilities.audio)
-
-
-matchesQuery : String -> Entry -> Bool
-matchesQuery query entry =
     let
         tokens =
-            String.words (String.toLower (String.trim query))
+            String.words (String.toLower (String.trim filters.query))
     in
-    if List.isEmpty tokens then
-        True
+    if
+        String.isEmpty filters.provider
+            && not filters.vision
+            && not filters.audio
+            && List.isEmpty tokens
+    then
+        entries
 
     else
-        let
-            hay =
-                String.toLower (haystack entry)
-        in
-        List.all (\token -> String.contains token hay) tokens
+        Array.filter (matches filters tokens) entries
 
 
-matchesProvider : String -> Entry -> Bool
-matchesProvider providerId entry =
-    String.isEmpty providerId || entry.provider.id == providerId
+matches : Filters -> List String -> Entry -> Bool
+matches filters tokens entry =
+    (String.isEmpty filters.provider || entry.providerId == filters.provider)
+        && (not filters.vision || entry.model.capabilities.vision)
+        && (not filters.audio || entry.model.capabilities.audio)
+        && List.all (\token -> String.contains token entry.searchText) tokens
 
 
-type alias FindOptions =
-    { caseSensitive : Bool
-    , wholeWord : Bool
-    }
-
-
-findRegex : FindOptions -> String -> Maybe Regex
-findRegex options query =
-    let
-        needle =
-            String.trim query
-    in
-    if String.isEmpty needle then
-        Nothing
-
-    else
-        let
-            escaped =
-                escapeRegex needle
-
-            body =
-                if options.wholeWord then
-                    "\\b" ++ escaped ++ "\\b"
-
-                else
-                    escaped
-        in
-        Regex.fromStringWith
-            { caseInsensitive = not options.caseSensitive
-            , multiline = False
-            }
-            body
-
-
-escapeRegex : String -> String
-escapeRegex source =
-    String.foldl
-        (\char acc ->
-            if String.contains (String.fromChar char) "\\^$.|?*+()[]{}" then
-                acc ++ "\\" ++ String.fromChar char
-
-            else
-                acc ++ String.fromChar char
-        )
-        ""
-        source
-
-
-findMatches : FindOptions -> String -> List Entry -> List Int
-findMatches options query entries =
-    case findRegex options query of
-        Nothing ->
-            []
-
-        Just regex ->
-            entries
-                |> List.indexedMap Tuple.pair
-                |> List.filter (\( _, entry ) -> Regex.contains regex (haystack entry))
-                |> List.map Tuple.first
-
-
-haystack : Entry -> String
-haystack entry =
-    let
-        model =
-            entry.model
-
-        effort =
-            model.reasoning.effortLevels
-                |> List.concatMap (\level -> [ level.value, level.display ])
-                |> String.join " "
-
-        vision =
-            if model.capabilities.vision then
-                "vision"
-
-            else
-                ""
-
-        audio =
-            if model.capabilities.audio then
-                "audio"
-
-            else
-                ""
-
-        cacheCreate =
-            model.pricing.cacheCreate
-                |> Maybe.map Format.price
-                |> Maybe.withDefault ""
-
-        cacheHit =
-            model.pricing.cacheHit
-                |> Maybe.map Format.price
-                |> Maybe.withDefault ""
-    in
-    [ entry.model.name
-    , entry.model.id
-    , entry.provider.name
-    , entry.provider.id
-    , Format.price model.pricing.input
-    , Format.price model.pricing.output
-    , cacheCreate
-    , cacheHit
-    , Format.tokens model.contextWindow
-    , Format.thinking model.reasoning.thinking
-    , effort
-    , Maybe.withDefault "" model.reasoning.defaultEffortLevel
-    , vision
-    , audio
-    ]
-        |> String.join " "
+sliceEntries : Slice -> Array Entry -> List Entry
+sliceEntries slice entries =
+    Array.slice slice.start slice.end entries
+        |> Array.toList
 
 
 columnCount : Layout -> Float -> Int
@@ -241,7 +133,7 @@ columnCount layout width =
         Grid ->
             let
                 minCol =
-                    rem 20
+                    rem 22
 
                 gap =
                     rem 0.85
@@ -249,29 +141,38 @@ columnCount layout width =
             max 1 (floor ((width + gap) / (minCol + gap)))
 
 
-rowStride : Layout -> Float -> Float
-rowStride layout width =
+rowStride : Layout -> Float
+rowStride layout =
     case layout of
         List ->
-            rem 3.2
+            rem 3.75
 
         Grid ->
-            {- Card height (20.25rem) plus the grid gap (0.85rem). Cards
-               are uniform so the virtual row stride stays exact, but tall
-               enough that the longest content (four cost rows + a wrapped
-               effort ladder) fits without clipping.
-            -}
-            rem (20.25 + 0.85)
+            rem (20.5 + 0.85)
 
 
-visibleSlice : Layout -> { width : Float, height : Float } -> Float -> Int -> Slice
-visibleSlice layout viewport scrollTop count =
+visibleSlice : Layout -> { width : Float, height : Float, scrollY : Float, catalogTop : Float } -> Int -> Slice
+visibleSlice layout viewport count =
     let
+        w =
+            if viewport.width <= 0 then
+                1280
+
+            else
+                viewport.width
+
+        h =
+            if viewport.height <= 0 then
+                900
+
+            else
+                viewport.height
+
         cols =
-            columnCount layout viewport.width
+            columnCount layout w
 
         stride =
-            rowStride layout viewport.width
+            rowStride layout
 
         rows =
             if count == 0 then
@@ -280,50 +181,20 @@ visibleSlice layout viewport scrollTop count =
             else
                 (count + cols - 1) // cols
 
-        height =
-            if viewport.height <= 0 then
-                800
+        localY =
+            max 0 (viewport.scrollY - viewport.catalogTop)
 
-            else
-                viewport.height
+        buffer =
+            overscan layout
 
         startRow =
-            max 0 (floor (scrollTop / stride) - overscan)
+            max 0 (floor (localY / stride) - buffer)
 
         endRow =
-            min rows (floor ((scrollTop + height) / stride) + 1 + overscan)
+            min rows (floor ((localY + h) / stride) + 1 + buffer)
     in
     { start = startRow * cols
     , end = min count (endRow * cols)
     , top = toFloat startRow * stride
     , bottom = toFloat (max 0 (rows - endRow)) * stride
     }
-
-
-scrollTarget : Layout -> { width : Float, height : Float } -> Float -> Int -> Float
-scrollTarget layout viewport scrollTop itemIndex =
-    let
-        cols =
-            max 1 (columnCount layout viewport.width)
-
-        stride =
-            rowStride layout viewport.width
-
-        y =
-            toFloat (itemIndex // cols) * stride
-
-        height =
-            if viewport.height <= 0 then
-                800
-
-            else
-                viewport.height
-    in
-    if y < scrollTop then
-        y
-
-    else if y + stride > scrollTop + height then
-        max 0 (y + stride - height)
-
-    else
-        scrollTop
