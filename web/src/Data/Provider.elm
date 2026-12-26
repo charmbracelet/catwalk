@@ -87,6 +87,21 @@ logoSlug id =
         "alibaba-us" ->
             "alibabacloud"
 
+        "qwencloud-token-plan" ->
+            "qwen"
+
+        "qwencloud-payg-singapore" ->
+            "qwen"
+
+        "qwencloud-payg-virginia" ->
+            "qwen"
+
+        "qianwen-token-plan" ->
+            "qwen"
+
+        "qianwen-payg-beijing" ->
+            "qwen"
+
         "minimax-china" ->
             "minimax"
 
