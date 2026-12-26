@@ -368,7 +368,7 @@
     {
       "id": "deepseek-v4-flash-0731",
       "name": "deepseek-v4-flash-0731",
-      "pricing": { "input": 0.239, "output": 0.287 },
+      "pricing": { "input": 0.238, "output": 0.286 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -385,7 +385,7 @@
     {
       "id": "deepseek-v4-flash:latest",
       "name": "deepseek-v4-flash:latest",
-      "pricing": { "input": 0.114, "output": 0.476 },
+      "pricing": { "input": 0.114, "output": 0.477 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -453,7 +453,7 @@
     {
       "id": "deepseek-v4.1-flash-1017",
       "name": "deepseek-v4.1-flash-1017",
-      "pricing": { "input": 0.287, "output": 0.43 },
+      "pricing": { "input": 0.286, "output": 0.429 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -470,7 +470,7 @@
     {
       "id": "deepseek-v4.1-flash-1214",
       "name": "deepseek-v4.1-flash-1214",
-      "pricing": { "input": 0.115, "output": 0.478 },
+      "pricing": { "input": 0.114, "output": 0.477 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -982,7 +982,7 @@
     {
       "id": "glm-5.3",
       "name": "glm-5.3",
-      "pricing": { "input": 0.478, "output": 1.91 },
+      "pricing": { "input": 0.477, "output": 1.907 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -999,7 +999,7 @@
     {
       "id": "glm-5.3-flash",
       "name": "glm-5.3-flash",
-      "pricing": { "input": 0.096, "output": 0.334 },
+      "pricing": { "input": 0.095, "output": 0.334 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -1016,7 +1016,7 @@
     {
       "id": "glm-5.4",
       "name": "glm-5.4",
-      "pricing": { "input": 1.334, "output": 4.193 },
+      "pricing": { "input": 1.144, "output": 4.006 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -1033,7 +1033,7 @@
     {
       "id": "glm-5:latest",
       "name": "glm-5:latest",
-      "pricing": { "input": 1.334, "output": 4.193 },
+      "pricing": { "input": 1.144, "output": 4.006 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -1813,6 +1813,23 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "hy4.1-flash",
+      "name": "hy4.1-flash",
+      "pricing": { "input": 0.3, "output": 0.6 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "inkling-2-mini",
       "name": "inkling-2-mini",
       "pricing": { "input": 0.071, "output": 0.286 },
@@ -1883,7 +1900,7 @@
     {
       "id": "kimi-k2.6",
       "name": "kimi-k2.6",
-      "pricing": { "input": 0.544, "output": 3.257 },
+      "pricing": { "input": 0.544, "output": 3.252 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -1900,7 +1917,7 @@
     {
       "id": "kimi-k2.7-code",
       "name": "kimi-k2.7-code",
-      "pricing": { "input": 0.602, "output": 3.343 },
+      "pricing": { "input": 0.601, "output": 3.338 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -1917,7 +1934,7 @@
     {
       "id": "kimi-k2:latest",
       "name": "kimi-k2:latest",
-      "pricing": { "input": 0.6, "output": 3.335 },
+      "pricing": { "input": 0.601, "output": 3.338 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -2588,7 +2605,7 @@
     {
       "id": "orion-plus-27.1",
       "name": "orion-plus-27.1",
-      "pricing": { "input": 0.052, "output": 0.311 },
+      "pricing": { "input": 0.051, "output": 0.311 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -2605,7 +2622,7 @@
     {
       "id": "orion-plus:latest",
       "name": "orion-plus:latest",
-      "pricing": { "input": 0.052, "output": 0.311 },
+      "pricing": { "input": 0.051, "output": 0.311 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -2622,7 +2639,7 @@
     {
       "id": "orion-pro",
       "name": "orion-pro",
-      "pricing": { "input": 0.138, "output": 1.433 },
+      "pricing": { "input": 0.137, "output": 1.431 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -2639,7 +2656,7 @@
     {
       "id": "orion-pro:latest",
       "name": "orion-pro:latest",
-      "pricing": { "input": 0.138, "output": 1.433 },
+      "pricing": { "input": 0.137, "output": 1.431 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": {
@@ -2804,7 +2821,7 @@
     {
       "id": "qwen-4-35b:latest",
       "name": "qwen-4-35b:latest",
-      "pricing": { "input": 0.052, "output": 0.311 },
+      "pricing": { "input": 0.051, "output": 0.311 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -2951,7 +2968,7 @@
     {
       "id": "qwen3.8-27b",
       "name": "qwen3.8-27b",
-      "pricing": { "input": 0.096, "output": 0.382 },
+      "pricing": { "input": 0.095, "output": 0.381 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {
@@ -2968,7 +2985,7 @@
     {
       "id": "qwen4-35b-a3b",
       "name": "qwen4-35b-a3b",
-      "pricing": { "input": 0.052, "output": 0.311 },
+      "pricing": { "input": 0.051, "output": 0.311 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": {

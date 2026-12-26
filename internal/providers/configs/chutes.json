@@ -8,9 +8,26 @@
   "default_small_model_id": "Qwen/Qwen4-35B-A3B-TEE",
   "models": [
     {
-      "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-      "name": "DeepSeek-V4-Pro-0813",
-      "pricing": { "input": 0.85, "output": 2.65, "cache_hit": 0.15 },
+      "id": "deepseek-ai/DeepSeek-V3.2-TEE",
+      "name": "DeepSeek-V3.2-TEE",
+      "pricing": { "input": 0.26, "output": 0.42, "cache_hit": 0.13 },
+      "context_window": 131072,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "name": "DeepSeek-V4-Flash-0731",
+      "pricing": { "input": 0.411, "output": 1.232, "cache_hit": 0.041 },
       "context_window": 1000000,
       "default_max_tokens": 393216,
       "reasoning": {
@@ -25,9 +42,77 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4-Pro",
+      "name": "DeepSeek-V4-Pro",
+      "pricing": { "input": 1.6, "output": 3.2, "cache_hit": 0.133 },
+      "context_window": 1000000,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "name": "DeepSeek-V4-Pro-0813",
+      "pricing": { "input": 0.85, "output": 2.65, "cache_hit": 0.12 },
+      "context_window": 1000000,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "pricing": { "input": 0.2, "output": 0.8, "cache_hit": 0.005 },
+      "context_window": 1000000,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "name": "DeepSeek-V4.1-Flash-1017",
-      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.03 },
+      "pricing": { "input": 0.2, "output": 0.8, "cache_hit": 0.005 },
+      "context_window": 1000000,
+      "default_max_tokens": 393216,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "pricing": { "input": 0.2, "output": 0.8, "cache_hit": 0.005 },
       "context_window": 1000000,
       "default_max_tokens": 393216,
       "reasoning": {
@@ -129,7 +214,7 @@
     {
       "id": "zai-org/GLM-5.2-TEE",
       "name": "GLM-5.2-TEE",
-      "pricing": { "input": 1.25, "output": 3.95, "cache_hit": 0.125 },
+      "pricing": { "input": 1.35, "output": 4.25, "cache_hit": 0.135 },
       "context_window": 1048576,
       "default_max_tokens": 65535,
       "reasoning": {
@@ -178,6 +263,57 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "zai-org/GLM-5.3-Prime",
+      "name": "GLM-5.3-Prime",
+      "pricing": { "input": 1.867, "output": 5.867, "cache_hit": 0.374 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "zai-org/GLM-5.4",
+      "name": "GLM-5.4",
+      "pricing": { "input": 1.307, "output": 4.107, "cache_hit": 0.261 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "tencent/Hy4.1-Flash-TEE",
+      "name": "Hy4.1-Flash-TEE",
+      "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.015 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "thinkingmachines/Inkling-2-Mini-TEE",
       "name": "Inkling-2-Mini-TEE",
       "pricing": { "input": 0.06, "output": 0.24, "cache_hit": 0.02838 },
@@ -214,7 +350,7 @@
     {
       "id": "moonshotai/Kimi-K3-TEE",
       "name": "Kimi-K3-TEE",
-      "pricing": { "input": 1.85, "output": 9.5, "cache_hit": 0.14004 },
+      "pricing": { "input": 2.3, "output": 12, "cache_hit": 0.17411 },
       "context_window": 1048576,
       "default_max_tokens": 65535,
       "reasoning": {
@@ -226,6 +362,50 @@
         ],
         "default_effort_level": "medium"
       },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro-TEE",
+      "name": "Kimi-K3.1-Pro-TEE",
+      "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
+      "context_window": 1048576,
+      "default_max_tokens": 65535,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Qwen/Qwen3-30B-A3B-Instruct-2507-TEE",
+      "name": "Qwen3-30B-A3B-Instruct-2507-TEE",
+      "pricing": { "input": 0.1, "output": 0.32, "cache_hit": 0.05 },
+      "context_window": 262144,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-Next-TEE",
+      "name": "Qwen3-Coder-Next-TEE",
+      "pricing": { "input": 0.11, "output": 0.8, "cache_hit": 0.0495 },
+      "context_window": 262144,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "Qwen/Qwen3-VL-30B-A3B-Instruct-TEE",
+      "name": "Qwen3-VL-30B-A3B-Instruct-TEE",
+      "pricing": { "input": 0.17, "output": 0.65, "cache_hit": 0.085 },
+      "context_window": 262144,
+      "default_max_tokens": 65536,
+      "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
     },
     {
@@ -299,9 +479,26 @@
     {
       "id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
       "name": "Qwen3.8-27B-Uncensored-TEE",
-      "pricing": { "input": 0.06, "output": 1.5, "cache_hit": 0.03 },
+      "pricing": { "input": 0.1, "output": 2, "cache_hit": 0.05 },
       "context_window": 262144,
       "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash",
+      "name": "Qwen3.8-Flash",
+      "pricing": { "input": 0.142, "output": 0.446, "cache_hit": 0.0152 },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
