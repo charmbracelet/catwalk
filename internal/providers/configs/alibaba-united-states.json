@@ -8,140 +8,6 @@
   "default_small_model_id": "qwen4-35b-a3b",
   "models": [
     {
-      "id": "deepseek-v4.1-flash-1214",
-      "name": "DeepSeek-V4.1-Flash-1214",
-      "pricing": { "input": 0.283, "output": 1.131, "cache_hit": 0.006 },
-      "context_window": 1000000,
-      "default_max_tokens": 384000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "deepseek-v4.1-flash-1017",
-      "name": "DeepSeek-V4.1-Flash-1017",
-      "pricing": { "input": 0.283, "output": 1.131, "cache_hit": 0.006 },
-      "context_window": 1000000,
-      "default_max_tokens": 384000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "deepseek-v4-pro-0813",
-      "name": "DeepSeek-V4-Pro-0813",
-      "pricing": { "input": 1.272, "output": 3.816, "cache_hit": 0.127 },
-      "context_window": 1000000,
-      "default_max_tokens": 384000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "deepseek-v4-flash-0731",
-      "name": "DeepSeek-V4-Flash-0731",
-      "pricing": { "input": 0.424, "output": 1.272, "cache_hit": 0.042 },
-      "context_window": 1000000,
-      "default_max_tokens": 384000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "deepseek-v4-flash-us",
-      "name": "DeepSeek-V4-Flash",
-      "pricing": { "input": 0.138, "output": 0.275, "cache_hit": 0.028 },
-      "context_window": 1000000,
-      "default_max_tokens": 384000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "high", "display": "High" },
-          { "value": "xhigh", "display": "X-High" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "glm-5.4",
-      "name": "GLM 5.4",
-      "pricing": { "input": 1.131, "output": 3.957, "cache_hit": 0.283 },
-      "context_window": 1000000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true }
-    },
-    {
-      "id": "glm-5.3",
-      "name": "GLM 5.3",
-      "pricing": { "input": 1.131, "output": 3.957, "cache_hit": 0.283 },
-      "context_window": 1000000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
-      "id": "glm-5.2",
-      "name": "GLM 5.2",
-      "pricing": { "input": 1.1, "output": 3.851, "cache_hit": 0.275 },
-      "context_window": 1000000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "high", "display": "High" },
-          { "value": "xhigh", "display": "X-High" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": false }
-    },
-    {
       "id": "qwen4-max",
       "name": "Qwen4-Max",
       "pricing": { "input": 1.413, "output": 4.24, "cache_hit": 0.071 },
@@ -250,12 +116,88 @@
       "capabilities": { "vision": true }
     },
     {
-      "id": "kimi-k2.7-code",
-      "name": "Kimi K2.7 Code",
-      "pricing": { "input": 0.8939, "output": 3.7131, "cache_hit": 0.1788 },
-      "context_window": 256000,
-      "default_max_tokens": 16000,
-      "reasoning": { "thinking": "never" },
+      "id": "glm-5.4",
+      "name": "GLM 5.4",
+      "pricing": { "input": 1.131, "output": 3.957, "cache_hit": 0.283 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "glm-5.3",
+      "name": "GLM 5.3",
+      "pricing": { "input": 1.131, "output": 3.957, "cache_hit": 0.283 },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false }
+    },
+    {
+      "id": "deepseek-v4-pro-0813",
+      "name": "DeepSeek-V4-Pro-0813",
+      "pricing": { "input": 1.272, "output": 3.816, "cache_hit": 0.127 },
+      "context_window": 1000000,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "pricing": { "input": 0.283, "output": 1.131, "cache_hit": 0.006 },
+      "context_window": 1000000,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "pricing": { "input": 0.283, "output": 1.131, "cache_hit": 0.006 },
+      "context_window": 1000000,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
       "capabilities": { "vision": true }
     }
   ]
