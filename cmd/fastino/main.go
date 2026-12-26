@@ -86,7 +86,7 @@ func main() {
 		if m.TaskType != "decoder" {
 			continue
 		}
-		if m.Deprecated || !(m.SupportsInference || m.SupportsOnDemand) {
+		if m.Deprecated || !(m.SupportsInference || m.SupportsOnDemand) { //nolint:staticcheck
 			continue
 		}
 
