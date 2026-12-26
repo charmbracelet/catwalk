@@ -14,6 +14,7 @@ import Ui.CopyButton
 import Ui.Dropdown
 import Ui.Empty
 import Ui.Icon
+import Ui.Logo
 import Ui.SearchBox
 import Ui.Stat
 import Ui.Tabs
@@ -255,11 +256,7 @@ allProvidersIcon =
 
 providerIcon : ProviderInfo -> Html Never
 providerIcon provider =
-    img
-        [ Attr.src ("/producer/" ++ Provider.logoFile provider.id)
-        , Attr.alt ""
-        ]
-        []
+    Ui.Logo.view (Provider.logoSlug provider.id)
 
 
 banner : Config msg -> Html msg

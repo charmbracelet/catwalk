@@ -1,4 +1,4 @@
-module Data.Provider exposing (Provider, decoder, logoFile)
+module Data.Provider exposing (Provider, decoder, logoSlug)
 
 import Data.Model as Model
 import Dict exposing (Dict)
@@ -43,15 +43,6 @@ decoder =
             (Decode.maybe (Decode.field "models" (Decode.list Model.decoder))
                 |> Decode.map (Maybe.withDefault [])
             )
-
-
-logoFile : String -> String
-logoFile id =
-    if id == "cortecs" then
-        "cortecs.ico"
-
-    else
-        logoSlug id ++ ".svg"
 
 
 logoSlug : String -> String
