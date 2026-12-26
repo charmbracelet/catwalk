@@ -124,6 +124,9 @@ var qiniuCloudConfig []byte
 //go:embed configs/scaleway.json
 var scalewayConfig []byte
 
+//go:embed configs/scrokroad.json
+var scrokroadConfig []byte
+
 //go:embed configs/synthetic.json
 var syntheticConfig []byte
 
@@ -199,6 +202,7 @@ var providerRegistry = []ProviderFunc{
 	paretoProvider,
 	qiniuCloudProvider,
 	scalewayProvider,
+	scrokroadProvider,
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
@@ -381,6 +385,10 @@ func qiniuCloudProvider() catwalk.Provider {
 
 func scalewayProvider() catwalk.Provider {
 	return loadProviderFromConfig(scalewayConfig)
+}
+
+func scrokroadProvider() catwalk.Provider {
+	return loadProviderFromConfig(scrokroadConfig)
 }
 
 func syntheticProvider() catwalk.Provider {
