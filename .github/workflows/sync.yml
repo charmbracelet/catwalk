@@ -105,6 +105,10 @@ jobs:
         run: go run ./cmd/openrouter/main.go
         if: ${{ !cancelled() }}
 
+      - name: Protoface
+        run: go run ./cmd/protoface
+        if: ${{ !cancelled() }}
+
       - name: Synthetic
         run: go run ./cmd/synthetic/main.go
         if: ${{ !cancelled() }}
