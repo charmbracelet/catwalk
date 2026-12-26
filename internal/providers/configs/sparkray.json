@@ -1,0 +1,385 @@
+{
+  "name": "SparkRay",
+  "id": "sparkray",
+  "api_key": "$SPARKRAY_API_KEY",
+  "api_endpoint": "https://api.sparkray.ai/v1",
+  "type": "completions",
+  "default_large_model_id": "anthropic/claude-sonnet-5.6/chat",
+  "default_small_model_id": "anthropic/claude-haiku-5.5/chat",
+  "models": [
+    {
+      "id": "anthropic/claude-opus-5.6/chat",
+      "name": "Claude Opus 5.6",
+      "pricing": {
+        "input": 3.2,
+        "output": 16,
+        "cache_create": 4,
+        "cache_hit": 0.16
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.6/chat",
+      "name": "Claude Sonnet 5.6",
+      "pricing": {
+        "input": 1.6,
+        "output": 8,
+        "cache_create": 2,
+        "cache_hit": 0.08
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "anthropic/claude-haiku-5.5/chat",
+      "name": "Claude Haiku 5.5",
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_create": 0.125,
+        "cache_hit": 0.01
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 64000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openai/gpt-6.3-astra/chat",
+      "name": "GPT 6.3 Astra",
+      "pricing": {
+        "input": 6.8,
+        "output": 34,
+        "cache_create": 8.5,
+        "cache_hit": 0.34
+      },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openai/gpt-6.2-sol/chat",
+      "name": "GPT 6.2 Sol",
+      "pricing": {
+        "input": 0.935,
+        "output": 4.675,
+        "cache_create": 1.16875,
+        "cache_hit": 0.04675
+      },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openai/gpt-6-luna/chat",
+      "name": "GPT 6 Luna",
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_create": 0.125,
+        "cache_hit": 0.01
+      },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "google/gemini-4-neon/chat",
+      "name": "Gemini 4 Neon",
+      "pricing": { "input": 2.1, "output": 10.5, "cache_hit": 0.105 },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": true }
+    },
+    {
+      "id": "google/gemini-3.8-flash/chat",
+      "name": "Gemini 3.8 Flash",
+      "pricing": {
+        "input": 0.350625,
+        "output": 1.753125,
+        "cache_hit": 0.035063
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 65536,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": true }
+    },
+    {
+      "id": "deepseek/v4-pro/chat",
+      "name": "DeepSeek V4 Pro",
+      "pricing": { "input": 0.9504, "output": 2.8512, "cache_hit": 0.03168 },
+      "context_window": 1048576,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek/v4.1-flash/chat",
+      "name": "DeepSeek V4.1 Flash",
+      "pricing": { "input": 0.091, "output": 0.364, "cache_hit": 0.0026 },
+      "context_window": 1048576,
+      "default_max_tokens": 384000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "zai/glm-5.4/chat",
+      "name": "GLM 5.4",
+      "pricing": {
+        "input": 1.559712,
+        "output": 4.901952,
+        "cache_hit": 0.289696
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "zai/glm-5.3-flash/chat",
+      "name": "GLM 5.3 Flash",
+      "pricing": { "input": 0.15, "output": 0.5, "cache_hit": 0.03 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "xai/grok-4.7/chat",
+      "name": "Grok 4.7",
+      "pricing": { "input": 1.1, "output": 3.3, "cache_hit": 0.275 },
+      "context_window": 500000,
+      "default_max_tokens": 225000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "moonshot/kimi-k3.1-pro/chat",
+      "name": "Kimi K3.1 Pro",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cache_create": 2,
+        "cache_hit": 0.2
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "minimax/m4/chat",
+      "name": "MiniMax M4",
+      "pricing": { "input": 0.768, "output": 2.976, "cache_hit": 0.048 },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "mistral/large-4.0/chat",
+      "name": "Mistral Large 4.0",
+      "pricing": { "input": 0.9, "output": 2.7, "cache_hit": 0.09 },
+      "context_window": 1000000,
+      "default_max_tokens": 262144,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "mistral/5-flash/chat",
+      "name": "Mistral 5 Flash",
+      "pricing": { "input": 0.14, "output": 0.4, "cache_hit": 0.017 },
+      "context_window": 1000000,
+      "default_max_tokens": 256000,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "alibaba/qwen-4-max/chat",
+      "name": "Qwen4-Max",
+      "pricing": {
+        "input": 1.85,
+        "output": 5.5,
+        "cache_create": 2.3,
+        "cache_hit": 0.095
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
