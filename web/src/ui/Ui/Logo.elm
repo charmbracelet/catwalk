@@ -14,7 +14,7 @@ resolves to the same paint.
 
 import Html exposing (Html)
 import Html.Attributes exposing (attribute)
-import Svg exposing (circle, clipPath, defs, feColorMatrix, feTurbulence, filter, g, linearGradient, path, rect, stop, svg)
+import Svg exposing (circle, clipPath, defs, feColorMatrix, feTurbulence, filter, g, linearGradient, path, radialGradient, rect, stop, svg)
 import Svg.Attributes as SA exposing (baseFrequency, class, clipRule, colorInterpolationFilters, cx, cy, d, fill, fillOpacity, fillRule, gradientTransform, gradientUnits, height, id, numOctaves, offset, opacity, r, rx, ry, seed, stitchTiles, stopColor, stopOpacity, stroke, strokeLinecap, strokeWidth, style, transform, type_, values, viewBox, width, x, x1, x2, y, y1, y2)
 
 
@@ -128,6 +128,9 @@ view slug =
 
         "qiniu" ->
             qiniu
+
+        "qwen" ->
+            qwen
 
         "scaleway" ->
             scaleway
@@ -341,6 +344,11 @@ poolside =
 qiniu : Html msg
 qiniu =
     svg [ class "logo", viewBox "0 0 24 24", fill "currentColor", fillRule "evenodd", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ path [ d "M23.111 4.6a.91.91 0 0 0-.861.161A13.44 13.44 0 0 1 7.947 8.897L7.38 6.831a1.076 1.076 0 0 0-1.211-.698l.27 2.18c-1.816-.827-2.313-.946-3.587-2.45C2.674 5.729 1.263 4.472.89 4.6a11.9 11.9 0 0 0 5.892 6.497l.738 5.97s.33 2.286 2.473 2.286h4.586c2.144 0 2.474-2.286 2.474-2.286l.518-4.28c-1.393-.11-2.268.857-2.546 1.814-.465 1.614-.465 1.716-.557 1.998-.188.575-.806.644-.806.644h-2.753s-.617-.07-.806-.644c-.12-.371-.727-2.54-1.335-4.74a11.877 11.877 0 0 0 14.342-7.26V4.6z" ] [] ]
+
+
+qwen : Html msg
+qwen =
+    svg [ class "logo", viewBox "0 0 200 200", fill "none", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ path [ d "M174.82 108.75L155.38 75L165.64 57.75C166.46 56.31 166.46 54.53 165.64 53.09L155.38 35.84C154.86 34.91 153.87 34.33 152.78 34.33H114.88L106.14 19.03C105.62 18.1 104.63 17.52 103.54 17.52H83.3C82.21 17.52 81.22 18.1 80.7 19.03L61.26 52.77H41.02C39.93 52.77 38.94 53.35 38.42 54.28L28.16 71.53C27.34 72.97 27.34 74.75 28.16 76.19L45.52 107.5L36.78 122.8C35.96 124.24 35.96 126.02 36.78 127.46L47.04 144.71C47.56 145.64 48.55 146.22 49.64 146.22H87.54L96.28 161.52C96.8 162.45 97.79 163.03 98.88 163.03H119.12C120.21 163.03 121.2 162.45 121.72 161.52L141.16 127.78H158.52C159.61 127.78 160.6 127.2 161.12 126.27L171.38 109.02C172.2 107.58 172.2 105.8 171.38 104.36L174.82 108.75Z", fill "url(#logo-qwen-paint0_radial)" ] [], path [ d "M119.12 163.03H98.88L87.54 144.71H49.64L61.26 126.39H80.7L38.42 55.29H61.26L83.3 19.03L93.56 37.35L83.3 55.29H161.58L151.32 72.54L170.76 106.28H151.32L141.16 88.34L101.18 163.03H119.12Z", fill "white" ] [], path [ d "M127.86 79.83H76.14L101.18 122.11L127.86 79.83Z", fill "url(#logo-qwen-paint1_radial)" ] [], defs [] [ radialGradient [ id "logo-qwen-paint0_radial", cx "0", cy "0", r "1", gradientUnits "userSpaceOnUse", gradientTransform "translate(100 100) rotate(90) scale(100)" ] [ stop [ stopColor "#665CEE" ] [], stop [ offset "1", stopColor "#332E91" ] [] ], radialGradient [ id "logo-qwen-paint1_radial", cx "0", cy "0", r "1", gradientUnits "userSpaceOnUse", gradientTransform "translate(100 100) rotate(90) scale(100)" ] [ stop [ stopColor "#665CEE" ] [], stop [ offset "1", stopColor "#332E91" ] [] ] ] ]
 
 
 scaleway : Html msg

@@ -22,6 +22,21 @@ var alibabaSingaporeConfig []byte
 //go:embed configs/alibaba-united-states.json
 var alibabaUnitedStatesConfig []byte
 
+//go:embed configs/qwencloud-token-plan.json
+var qwenCloudTokenPlanConfig []byte
+
+//go:embed configs/qwencloud-payg-singapore.json
+var qwenCloudPaygSingaporeConfig []byte
+
+//go:embed configs/qwencloud-payg-virginia.json
+var qwenCloudPaygVirginiaConfig []byte
+
+//go:embed configs/qianwen-token-plan.json
+var qianwenTokenPlanConfig []byte
+
+//go:embed configs/qianwen-payg-beijing.json
+var qianwenPaygBeijingConfig []byte
+
 //go:embed configs/amd-tokenlab.json
 var amdTokenLabConfig []byte
 
@@ -172,6 +187,11 @@ var providerRegistry = []ProviderFunc{
 	aiHubMixProvider,
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
+	qwenCloudTokenPlanProvider,
+	qwenCloudPaygSingaporeProvider,
+	qwenCloudPaygVirginiaProvider,
+	qianwenTokenPlanProvider,
+	qianwenPaygBeijingProvider,
 	amdTokenLabProvider,
 	atlasCloudProvider,
 	basetenProvider,
@@ -245,6 +265,26 @@ func alibabaSingaporeProvider() catwalk.Provider {
 
 func alibabaUnitedStatesProvider() catwalk.Provider {
 	return loadProviderFromConfig(alibabaUnitedStatesConfig)
+}
+
+func qwenCloudTokenPlanProvider() catwalk.Provider {
+	return loadProviderFromConfig(qwenCloudTokenPlanConfig)
+}
+
+func qwenCloudPaygSingaporeProvider() catwalk.Provider {
+	return loadProviderFromConfig(qwenCloudPaygSingaporeConfig)
+}
+
+func qwenCloudPaygVirginiaProvider() catwalk.Provider {
+	return loadProviderFromConfig(qwenCloudPaygVirginiaConfig)
+}
+
+func qianwenTokenPlanProvider() catwalk.Provider {
+	return loadProviderFromConfig(qianwenTokenPlanConfig)
+}
+
+func qianwenPaygBeijingProvider() catwalk.Provider {
+	return loadProviderFromConfig(qianwenPaygBeijingConfig)
 }
 
 func amdTokenLabProvider() catwalk.Provider {
