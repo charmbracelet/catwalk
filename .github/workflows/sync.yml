@@ -83,6 +83,10 @@ jobs:
         run: go run ./cmd/huggingface/main.go
         if: ${{ !cancelled() }}
 
+      - name: Infer
+        run: go run ./cmd/infer/main.go
+        if: ${{ !cancelled() }}
+
       - name: io.net
         run: go run ./cmd/ionet/main.go
         if: ${{ !cancelled() }}
