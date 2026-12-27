@@ -10,7 +10,7 @@
     {
       "id": "deepseek/deepseek-v4.1-flash-uncensored",
       "name": "DeepSeek V4.1 Flash 1214 (Uncensored)",
-      "pricing": { "input": 0.14, "output": 0.55, "cache_hit": 0.045 },
+      "pricing": { "input": 0.0765, "output": 0.342, "cache_hit": 0.03 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -28,7 +28,7 @@
     {
       "id": "deepseek/deepseek-v4.1-flash-uncensored-fast",
       "name": "DeepSeek V4.1 Flash 1214 Fast (Uncensored)",
-      "pricing": { "input": 0.28, "output": 1.12, "cache_hit": 0.055 },
+      "pricing": { "input": 0.108, "output": 0.405, "cache_hit": 0.05 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
@@ -65,6 +65,24 @@
       "id": "zai-org/glm-5.3-flash-uncensored",
       "name": "GLM-5.3 Flash Vision (Uncensored)",
       "pricing": { "input": 0.3, "output": 1.12, "cache_hit": 0.065 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "zai-org/glm-5.4-uncensored",
+      "name": "GLM-5.4 (Uncensored)",
+      "pricing": { "input": 2, "output": 4.4, "cache_hit": 0.28 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {
