@@ -15,7 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 type ModelsResponse struct {
@@ -87,7 +88,7 @@ func roundCost(v float64) float64 {
 	return math.Round(v*1e5) / 1e5
 }
 
-func priceToDollarsPerMillion(centsPerHundredMillion int64) float64 {
+func priceToDollarsPerToken(centsPerHundredMillion int64) float64 {
 	return roundCost(float64(centsPerHundredMillion) / 10_000)
 }
 
@@ -139,13 +140,11 @@ func main() {
 	}
 
 	provider := catwalk.Provider{
-		Name:                "xAI",
-		ID:                  catwalk.InferenceProviderXAI,
-		APIKey:              "$XAI_API_KEY",
-		APIEndpoint:         "https://api.x.ai/v1",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "grok-4.5",
-		DefaultSmallModelID: "grok-4.5",
+		Name:        "xAI",
+		ID:          catwalk.InferenceProviderXAI,
+		APIKey:      "$XAI_API_KEY",
+		APIEndpoint: "https://api.x.ai/v1",
+		Type:        catwalk.TypeCompletions,
 	}
 
 	for _, model := range modelsResp.Models {
@@ -158,31 +157,30 @@ func main() {
 		defaultMaxTokens := ctxWindow / 10
 
 		var (
-			canReason             bool
-			reasoningLevels       []string
-			defaultReasoningLevel string
-			supportsImages        = slices.Contains(model.InputModalities, "image")
+			reasoning      = catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
+			supportsImages = slices.Contains(model.InputModalities, "image")
 		)
 		switch id {
 		case "grok-4.5":
-			canReason = true
-			reasoningLevels = []string{"low", "medium", "high"}
-			defaultReasoningLevel = "high"
+			reasoning = catwalk.Reasoning{
+				Thinking:           catwalk.ThinkingToggleable,
+				EffortLevels:       catwalk.NewEffortLevels("low", "medium", "high"),
+				DefaultEffortLevel: "high",
+			}
 		}
 
 		m := catwalk.Model{
-			ID:                     id,
-			Name:                   prettyName(id),
-			CostPer1MIn:            priceToDollarsPerMillion(model.PromptTextTokenPrice),
-			CostPer1MOut:           priceToDollarsPerMillion(model.CompletionTextTokenPrice),
-			CostPer1MInCached:      0,
-			CostPer1MOutCached:     priceToDollarsPerMillion(model.CachedPromptTextTokenPrc),
-			ContextWindow:          ctxWindow,
-			DefaultMaxTokens:       defaultMaxTokens,
-			CanReason:              canReason,
-			ReasoningLevels:        reasoningLevels,
-			DefaultReasoningEffort: defaultReasoningLevel,
-			SupportsImages:         supportsImages,
+			ID:   id,
+			Name: prettyName(id),
+			Pricing: catwalk.Pricing{
+				Input:    priceToDollarsPerToken(model.PromptTextTokenPrice),
+				Output:   priceToDollarsPerToken(model.CompletionTextTokenPrice),
+				CacheHit: priceToDollarsPerToken(model.CachedPromptTextTokenPrc),
+			},
+			ContextWindow:    ctxWindow,
+			DefaultMaxTokens: defaultMaxTokens,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: supportsImages},
 		}
 
 		provider.Models = append(provider.Models, m)
@@ -192,6 +190,8 @@ func main() {
 		return strings.Compare(a.ID, b.ID)
 	})
 
+	defaultsErr := gen.SetDefaults(&provider, []string{"grok-4.5"}, []string{"grok-4.5"})
+
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling xAI provider:", err)
@@ -200,6 +200,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/xai.json", data, 0o600); err != nil {
 		log.Fatal("Error writing xAI provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated xai.json with %d models\n", len(provider.Models))

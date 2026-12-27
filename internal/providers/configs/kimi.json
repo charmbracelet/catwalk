@@ -1,35 +1,105 @@
 {
   "name": "Kimi Coding",
   "id": "kimi-coding",
-  "type": "anthropic",
   "api_key": "$KIMI_CODING_API_KEY",
   "api_endpoint": "https://api.kimi.com/coding",
-  "default_large_model_id": "kimi-for-coding",
+  "type": "messages",
+  "default_large_model_id": "k3.1-pro",
   "default_small_model_id": "kimi-for-coding",
   "models": [
     {
-      "id": "kimi-for-coding",
-      "name": "Kimi for Coding",
-      "cost_per_1m_in": 0,
-      "cost_per_1m_out": 0,
-      "cost_per_1m_in_cached": 0,
-      "cost_per_1m_out_cached": 0,
+      "id": "k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro Highspeed",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "k3",
+      "name": "Kimi K3",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "k3-256k",
+      "name": "Kimi K3 256K",
+      "pricing": { "input": 0, "output": 0 },
       "context_window": 262144,
       "default_max_tokens": 32768,
-      "can_reason": true,
-      "supports_attachments": true
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true }
+    },
+    {
+      "id": "kimi-for-coding",
+      "name": "Kimi for Coding",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true }
     },
     {
       "id": "kimi-for-coding-highspeed",
       "name": "Kimi for Coding Highspeed",
-      "cost_per_1m_in": 0,
-      "cost_per_1m_out": 0,
-      "cost_per_1m_in_cached": 0,
-      "cost_per_1m_out_cached": 0,
+      "pricing": { "input": 0, "output": 0 },
       "context_window": 262144,
       "default_max_tokens": 32768,
-      "can_reason": true,
-      "supports_attachments": true
+      "reasoning": { "thinking": "toggleable" },
+      "capabilities": { "vision": true }
     }
   ]
 }

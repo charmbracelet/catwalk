@@ -15,7 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 // APIModel represents a model from the AIHubMix API.
@@ -40,10 +41,8 @@ type Pricing struct {
 }
 
 const (
-	minContextWindow  = 20000
-	defaultLargeModel = "gpt-5"
-	defaultSmallModel = "gpt-5-nano"
-	maxTokensFactor   = 10
+	minContextWindow = 20000
+	maxTokensFactor  = 10
 )
 
 // ModelsResponse is the response structure for the models API.
@@ -104,7 +103,7 @@ func parseFloat(p *float64) float64 {
 	if p == nil {
 		return 0
 	}
-	return roundCost(*p)
+	return *p
 }
 
 func calculateMaxTokens(contextLength, maxOutput, factor int64) int64 {
@@ -114,11 +113,15 @@ func calculateMaxTokens(contextLength, maxOutput, factor int64) int64 {
 	return maxOutput
 }
 
-func buildReasoningConfig(canReason bool) ([]string, string) {
+func buildReasoningConfig(canReason bool) catwalk.Reasoning {
 	if !canReason {
-		return nil, ""
+		return catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
 	}
-	return []string{"low", "medium", "high"}, "medium"
+	return catwalk.Reasoning{
+		Thinking:           catwalk.ThinkingToggleable,
+		EffortLevels:       catwalk.NewEffortLevels("low", "medium", "high"),
+		DefaultEffortLevel: "medium",
+	}
 }
 
 func main() {
@@ -128,13 +131,11 @@ func main() {
 	}
 
 	aiHubMixProvider := catwalk.Provider{
-		Name:                "AIHubMix",
-		ID:                  catwalk.InferenceAIHubMix,
-		APIKey:              "$AIHUBMIX_API_KEY",
-		APIEndpoint:         "https://aihubmix.com/v1",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: defaultLargeModel,
-		DefaultSmallModelID: defaultSmallModel,
+		Name:        "AIHubMix",
+		ID:          catwalk.InferenceAIHubMix,
+		APIKey:      "$AIHUBMIX_API_KEY",
+		APIEndpoint: "https://aihubmix.com/v1",
+		Type:        catwalk.TypeCompletions,
 		DefaultHeaders: map[string]string{
 			"APP-Code": "IUFF7106",
 		},
@@ -151,22 +152,22 @@ func main() {
 		canReason := hasField(model.Features, "thinking")
 		supportsImages := hasField(model.InputModalities, "image")
 
-		reasoningLevels, defaultReasoning := buildReasoningConfig(canReason)
+		reasoning := buildReasoningConfig(canReason)
 		maxTokens := calculateMaxTokens(model.ContextLength, model.MaxOutput, maxTokensFactor)
 
 		aiHubMixProvider.Models = append(aiHubMixProvider.Models, catwalk.Model{
-			ID:                     model.ModelID,
-			Name:                   model.ModelName,
-			CostPer1MIn:            parseFloat(model.Pricing.Input),
-			CostPer1MOut:           parseFloat(model.Pricing.Output),
-			CostPer1MInCached:      parseFloat(model.Pricing.CacheWrite),
-			CostPer1MOutCached:     parseFloat(model.Pricing.CacheRead),
-			ContextWindow:          model.ContextLength,
-			DefaultMaxTokens:       maxTokens,
-			CanReason:              canReason,
-			ReasoningLevels:        reasoningLevels,
-			DefaultReasoningEffort: defaultReasoning,
-			SupportsImages:         supportsImages,
+			ID:   model.ModelID,
+			Name: model.ModelName,
+			Pricing: catwalk.Pricing{
+				Input:       roundCost(parseFloat(model.Pricing.Input)),
+				Output:      roundCost(parseFloat(model.Pricing.Output)),
+				CacheCreate: roundCost(parseFloat(model.Pricing.CacheWrite)),
+				CacheHit:    roundCost(parseFloat(model.Pricing.CacheRead)),
+			},
+			ContextWindow:    model.ContextLength,
+			DefaultMaxTokens: maxTokens,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: supportsImages},
 		})
 	}
 
@@ -178,6 +179,8 @@ func main() {
 		return strings.Compare(a.ID, b.ID)
 	})
 
+	defaultsErr := gen.SetDefaults(&aiHubMixProvider, []string{"gpt-6.2-sol"}, []string{"gpt-6-luna"})
+
 	data, err := json.MarshalIndent(aiHubMixProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling AIHubMix provider:", err)
@@ -185,6 +188,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/aihubmix.json", data, 0o600); err != nil {
 		log.Fatal("Error writing AIHubMix provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("\nSuccessfully wrote %d models to internal/providers/configs/aihubmix.json\n", len(aiHubMixProvider.Models))

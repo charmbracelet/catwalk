@@ -13,7 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 type PricingData struct {
@@ -85,45 +86,69 @@ func main() {
 	}
 
 	goProvider := catwalk.Provider{
-		Name:                "OpenCode Go",
-		ID:                  catwalk.InferenceProviderOpenCodeGo,
-		APIKey:              "$OPENCODE_API_KEY",
-		APIEndpoint:         "https://opencode.ai/zen/go/v1",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "minimax-m2.7",
-		DefaultSmallModelID: "minimax-m2.7",
+		Name:                  "OpenCode Go",
+		ID:                    catwalk.InferenceProviderOpenCodeGo,
+		APIKey:                "$OPENCODE_API_KEY",
+		APIEndpoint:           "https://opencode.ai/zen/go/v1",
+		Type:                  catwalk.TypeCompletions,
+		SessionAffinityHeader: "x-opencode-session",
 	}
 
 	for _, goModel := range goModels {
-		costPer1MIn := math.Round(goModel.Cost.Input*100) / 100
-		costPer1MOut := math.Round(goModel.Cost.Output*100) / 100
-		costPer1MInCached := math.Round(goModel.Cost.CacheRead*100) / 100
+		if strings.HasSuffix(goModel.ID, "-free") {
+			continue
+		}
 
-		var reasoningLevels []string
-		var defaultReasoningEffort string
+		var (
+			costPerTokenIn  = math.Round(goModel.Cost.Input*100) / 100
+			costPerTokenOut = math.Round(goModel.Cost.Output*100) / 100
+			costCacheCreate = math.Round(goModel.Cost.CacheWrite*100) / 100
+			costCacheHit    = math.Round(goModel.Cost.CacheRead*100) / 100
+		)
+
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
 		if goModel.Reasoning {
+			reasoning.Thinking = catwalk.ThinkingToggleable
+			var reasoningLevels []string
+			var defaultReasoningEffort string
 			switch {
 			case strings.Contains(goModel.ID, "deepseek-v4"):
-				reasoningLevels = []string{"high", "xhigh"}
+				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoningEffort = "high"
+			case goModel.ID == "glm-5.3":
+				reasoningLevels = []string{"low", "high", "max"}
+				defaultReasoningEffort = "high"
+			case goModel.ID == "glm-5.3-flash":
+				reasoningLevels = []string{"low", "high", "max"}
+				defaultReasoningEffort = "high"
+			case goModel.ID == "qwen3.8-flash":
+				reasoningLevels = []string{"low", "medium", "xhigh"}
+				defaultReasoningEffort = "medium"
+			case goModel.ID == "qwen3.8-max":
+				reasoningLevels = []string{"low", "medium", "xhigh"}
+				defaultReasoningEffort = "xhigh"
 			default:
 				reasoningLevels = []string{"low", "medium", "high"}
 				defaultReasoningEffort = "medium"
 			}
+			reasoning.EffortLevels = catwalk.NewEffortLevels(reasoningLevels...)
+			reasoning.DefaultEffortLevel = defaultReasoningEffort
 		}
 
 		m := catwalk.Model{
-			ID:                     goModel.ID,
-			Name:                   goModel.Name,
-			CostPer1MIn:            costPer1MIn,
-			CostPer1MOut:           costPer1MOut,
-			CostPer1MInCached:      costPer1MInCached,
-			ContextWindow:          goModel.Limit.Context,
-			DefaultMaxTokens:       goModel.Limit.Output,
-			SupportsImages:         goModel.Attachment,
-			CanReason:              goModel.Reasoning,
-			ReasoningLevels:        reasoningLevels,
-			DefaultReasoningEffort: defaultReasoningEffort,
+			ID:   goModel.ID,
+			Name: goModel.Name,
+			Type: modelEndpointType(goModel.ID),
+			Pricing: catwalk.Pricing{
+				Input:       costPerTokenIn,
+				Output:      costPerTokenOut,
+				CacheCreate: costCacheCreate,
+				CacheHit:    costCacheHit,
+			},
+			ContextWindow:    goModel.Limit.Context,
+			DefaultMaxTokens: goModel.Limit.Output,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: goModel.Attachment},
 		}
 
 		goProvider.Models = append(goProvider.Models, m)
@@ -136,6 +161,8 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&goProvider, []string{"deepseek-v4.1-flash"}, []string{"deepseek-v4.1-flash"})
+
 	data, err := json.MarshalIndent(goProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling provider:", err)
@@ -145,6 +172,40 @@ func main() {
 	if err := os.WriteFile("internal/providers/configs/opencode-go.json", data, 0o600); err != nil {
 		log.Fatal("Error writing provider config:", err)
 	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
+	}
 
 	fmt.Printf("Generated opencode-go.json with %d models\n", len(goProvider.Models))
+}
+
+// modelEndpointType returns the endpoint type override for the given model, or
+// the empty string when the model uses the provider's default endpoint type.
+// See https://opencode.ai/docs/go.
+func modelEndpointType(modelID string) catwalk.Type {
+	switch {
+	case isMessagesModel(modelID):
+		return catwalk.TypeMessages
+	case isResponsesModel(modelID):
+		return catwalk.TypeResponses
+	default:
+		return ""
+	}
+}
+
+// isMessagesModel reports whether the model is served through the Anthropic
+// Messages API instead of Chat Completions.
+func isMessagesModel(modelID string) bool {
+	return strings.HasPrefix(modelID, "minimax-") ||
+		strings.HasPrefix(modelID, "qwen3.6-") ||
+		strings.HasPrefix(modelID, "qwen3.7-") ||
+		strings.HasPrefix(modelID, "qwen3.8-")
+}
+
+// isResponsesModel reports whether the model is served through the OpenAI
+// Responses API instead of Chat Completions.
+func isResponsesModel(modelID string) bool {
+	return strings.HasPrefix(modelID, "gpt-") ||
+		strings.HasPrefix(modelID, "grok-") ||
+		strings.HasPrefix(modelID, "muse-spark-")
 }

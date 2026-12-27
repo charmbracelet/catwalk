@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -15,7 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 type Response struct {
@@ -48,6 +50,7 @@ type Model struct {
 	ModelPickerEnabled bool       `json:"model_picker_enabled"`
 	Capabilities       Capability `json:"capabilities"`
 	Policy             *Policy    `json:"policy,omitempty"`
+	SupportedEndpoints []string   `json:"supported_endpoints,omitempty"`
 }
 
 type Capability struct {
@@ -110,6 +113,10 @@ func run() error {
 			strings.HasPrefix(m.ID, "exec-agent") ||
 			strings.HasPrefix(m.ID, "search-agent") ||
 			strings.HasPrefix(m.ID, "copilot-search") ||
+			strings.HasPrefix(m.ID, "gpt-image") ||
+			strings.HasPrefix(m.ID, "microsoft-decision") ||
+			strings.HasSuffix(m.ID, "-base") ||
+			strings.HasSuffix(m.ID, "-copilot") ||
 			m.ID == "gpt-4-o-preview" ||
 			m.ID == "trajectory-compaction"
 	})
@@ -130,14 +137,14 @@ func run() error {
 	})
 
 	provider := catwalk.Provider{
-		ID:                  catwalk.InferenceProviderCopilot,
-		Name:                "GitHub Copilot",
-		Models:              catwalkModels,
-		APIEndpoint:         "https://api.githubcopilot.com",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "claude-sonnet-4.6",
-		DefaultSmallModelID: "claude-haiku-4.5",
+		ID:          catwalk.InferenceProviderCopilot,
+		Name:        "GitHub Copilot",
+		Models:      catwalkModels,
+		APIEndpoint: "https://api.githubcopilot.com",
+		Type:        catwalk.TypeCompletions,
 	}
+	defaultsErr := gen.SetDefaults(&provider, []string{"claude-sonnet-5.5"}, []string{"claude-haiku-5.5"})
+
 	data, err := json.MarshalIndent(provider, "", "  ")
 	if err != nil {
 		return fmt.Errorf("unable to marshal json: %w", err)
@@ -145,6 +152,9 @@ func run() error {
 	data = append(data, '\n')
 	if err := os.WriteFile("internal/providers/configs/copilot.json", data, 0o600); err != nil {
 		return fmt.Errorf("unable to write copilog.json: %w", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 	return nil
 }
@@ -159,7 +169,7 @@ func fetchCopilotModels() ([]Model, error) {
 	}
 
 	// Step 1: Fetch API token from the token endpoint
-	tokenURL := "https://api.github.com/copilot_internal/v2/token" //nolint:gosec
+	tokenURL := "https://api.github.com/copilot_internal/v2/token"
 	tokenReq, err := http.NewRequestWithContext(ctx, "GET", tokenURL, nil)
 	if err != nil {
 		return nil, fmt.Errorf("unable to create token request: %w", err)
@@ -249,10 +259,23 @@ func modelToCatwalk(m Model) catwalk.Model {
 	return catwalk.Model{
 		ID:               m.ID,
 		Name:             m.Name,
+		Type:             modelEndpointType(m),
 		DefaultMaxTokens: int64(m.Capabilities.Limits.MaxOutputTokens),
 		ContextWindow:    int64(m.Capabilities.Limits.MaxContextWindowTokens),
-		SupportsImages:   m.Capabilities.Supports.Vision,
+		Reasoning:        catwalk.Reasoning{Thinking: catwalk.ThinkingNever},
+		Capabilities:     catwalk.Capabilities{Vision: m.Capabilities.Supports.Vision},
 	}
+}
+
+// modelEndpointType returns the endpoint type for the given model, derived
+// from the model's supported endpoints as reported by the Copilot API. Models
+// that support the OpenAI Responses API are routed through it; all others use
+// the provider's default endpoint type (Chat Completions).
+func modelEndpointType(m Model) catwalk.Type {
+	if slices.Contains(m.SupportedEndpoints, "/responses") {
+		return catwalk.TypeResponses
+	}
+	return ""
 }
 
 func copilotToken() string {
@@ -275,11 +298,10 @@ func tokenFromDisk() string {
 	if err := json.Unmarshal(data, &content); err != nil {
 		return ""
 	}
-	if app, ok := content["github.com:Iv1.b507a08c87ecfe98"]; ok {
-		return app.OAuthToken
-	}
-	if app, ok := content["github.com:Iv1.b507a08c87ecfe98:zed"]; ok {
-		return app.OAuthToken
+	for _, app := range content {
+		if app.OAuthToken != "" {
+			return app.OAuthToken
+		}
 	}
 	return ""
 }

@@ -10,10 +10,12 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 type CortecsModel struct {
@@ -121,43 +123,47 @@ func main() {
 			continue
 		}
 
-		var (
-			canReason        = model.hasTag("Reasoning")
-			reasoningLevels  []string
-			defaultReasoning string
-		)
-		if canReason {
-			reasoningLevels = []string{"low", "medium", "high"}
-			defaultReasoning = "medium"
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
+		if model.hasTag("Reasoning") {
+			reasoning = catwalk.Reasoning{
+				Thinking:           catwalk.ThinkingToggleable,
+				EffortLevels:       catwalk.NewEffortLevels("low", "medium", "high"),
+				DefaultEffortLevel: "medium",
+			}
 		}
 
 		model := catwalk.Model{
-			ID:                     model.ID,
-			Name:                   model.ID,
-			ContextWindow:          detailData.ContextSize,
-			CostPer1MIn:            detailData.Pricing.InputToken,
-			CostPer1MOut:           detailData.Pricing.OutputToken,
-			CostPer1MInCached:      0,
-			CostPer1MOutCached:     0,
-			DefaultMaxTokens:       model.ContextSize / 10,
-			CanReason:              canReason,
-			DefaultReasoningEffort: defaultReasoning,
-			ReasoningLevels:        reasoningLevels,
-			SupportsImages:         model.hasTag("Image"),
+			ID:            model.ID,
+			Name:          model.ID,
+			ContextWindow: detailData.ContextSize,
+			Pricing: catwalk.Pricing{
+				Input:  detailData.Pricing.InputToken,
+				Output: detailData.Pricing.OutputToken,
+			},
+			DefaultMaxTokens: model.ContextSize / 10,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: model.hasTag("Image")},
 		}
 		models = append(models, model)
 	}
 
+	slices.SortFunc(models, func(a, b catwalk.Model) int {
+		if a.Name == b.Name {
+			return strings.Compare(a.ID, b.ID)
+		}
+		return strings.Compare(a.Name, b.Name)
+	})
+
 	cortecsProvider := catwalk.Provider{
-		Name:                "Cortecs",
-		ID:                  "cortecs",
-		APIKey:              "$CORTECS_API_KEY",
-		APIEndpoint:         "https://api.cortecs.ai/v1",
-		Type:                catwalk.TypeOpenAI,
-		DefaultLargeModelID: "qwen3-coder-30b-a3b-instruct",
-		DefaultSmallModelID: "glm-4.7-flash",
-		Models:              models,
+		Name:        "Cortecs",
+		ID:          "cortecs",
+		APIKey:      "$CORTECS_API_KEY",
+		APIEndpoint: "https://api.cortecs.ai/v1",
+		Type:        catwalk.TypeResponses,
+		Models:      models,
 	}
+
+	defaultsErr := gen.SetDefaults(&cortecsProvider, []string{"kimi-k3.1-pro"}, []string{"qwen4-35b-a3b"})
 
 	data, err := json.MarshalIndent(cortecsProvider, "", "  ")
 	if err != nil {
@@ -167,6 +173,9 @@ func main() {
 
 	if err := os.WriteFile("./internal/providers/configs/cortecs.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Cortecs provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Println("Cortecs provider configuration generated successfully!")

@@ -1,8 +1,11 @@
 # Catwalk
 
-<img width="297" height="250" alt="catwalk-header" src="https://github.com/user-attachments/assets/8fa4e312-97f1-43dc-899e-1dc0518be5dd" />
+<p>
+<img width="450" alt="catwalk-header" src="https://github.com/user-attachments/assets/b72a2ba9-fa6b-42f8-9e4a-38bfe6710f42" />
+</p>
 
-A database for [_Crush_](https://github.com/charmbracelet/crush)-compatible models.
+Browse the catalog online on [catwalk.charm.land](https://catwalk.charm.land/).
+The full catalog in available as a [JSON endpoint](https://catwalk.charm.land/v3/providers) as well.
 
 Is there a provider you’d like to see in Crush? Is there an existing model that needs an update? This is a community-supported project and we welcome and encourge contributions.
 
@@ -10,12 +13,11 @@ Is there a provider you’d like to see in Crush? Is there an existing model tha
 
 We’d love to hear your thoughts on this project. Need help? We gotchu. You can find us on:
 
-- [Twitter](https://twitter.com/charmcli)
-- [Discord][discord]
-- [Slack](https://charm.land/slack)
+- [X](https://x.com/charmcli)
+- [Bluesky](https://bsky.app/profile/charm.land)
 - [The Fediverse](https://mastodon.social/@charmcli)
-
-[discord]: https://charm.land/discord
+- [Discord](https://bsky.app/profile/charm.land)
+- [Slack](https://charm.land/slack)
 
 ## License
 

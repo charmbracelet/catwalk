@@ -14,7 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 // Model represents a model from the Avian API.
@@ -71,37 +72,36 @@ func main() {
 	}
 
 	avianProvider := catwalk.Provider{
-		Name:                "Avian",
-		ID:                  catwalk.InferenceProviderAvian,
-		APIKey:              "$AVIAN_API_KEY",
-		APIEndpoint:         "https://api.avian.io/v1",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "moonshotai/kimi-k2.5",
-		DefaultSmallModelID: "deepseek/deepseek-v3.2",
-		Models:              []catwalk.Model{},
+		Name:        "Avian",
+		ID:          catwalk.InferenceProviderAvian,
+		APIKey:      "$AVIAN_API_KEY",
+		APIEndpoint: "https://api.avian.io/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 	}
 
 	for _, model := range modelsResp.Data {
-		var reasoningLevels []string
-		var defaultReasoning string
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
 		if model.Reasoning {
-			reasoningLevels = []string{"low", "medium", "high"}
-			defaultReasoning = "medium"
+			reasoning = catwalk.Reasoning{
+				Thinking:           catwalk.ThinkingToggleable,
+				EffortLevels:       catwalk.NewEffortLevels("low", "medium", "high"),
+				DefaultEffortLevel: "medium",
+			}
 		}
 
 		m := catwalk.Model{
-			ID:                     model.ID,
-			Name:                   model.DisplayName,
-			CostPer1MIn:            model.Pricing.InputPerMillion,
-			CostPer1MOut:           model.Pricing.OutputPerMillion,
-			CostPer1MInCached:      model.Pricing.CacheReadPerMillion,
-			CostPer1MOutCached:     0,
-			ContextWindow:          model.ContextLength,
-			DefaultMaxTokens:       model.MaxOutput,
-			CanReason:              model.Reasoning,
-			ReasoningLevels:        reasoningLevels,
-			DefaultReasoningEffort: defaultReasoning,
-			SupportsImages:         false,
+			ID:   model.ID,
+			Name: model.DisplayName,
+			Pricing: catwalk.Pricing{
+				Input:    model.Pricing.InputPerMillion,
+				Output:   model.Pricing.OutputPerMillion,
+				CacheHit: model.Pricing.CacheReadPerMillion,
+			},
+			ContextWindow:    model.ContextLength,
+			DefaultMaxTokens: model.MaxOutput,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: false},
 		}
 
 		avianProvider.Models = append(avianProvider.Models, m)
@@ -115,6 +115,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/avian.json
+	defaultsErr := gen.SetDefaults(&avianProvider, []string{"moonshotai/kimi-k3"}, []string{"deepseek/deepseek-v4.1-flash"})
+
 	data, err := json.MarshalIndent(avianProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Avian provider:", err)
@@ -123,6 +125,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/avian.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Avian provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated avian.json with %d models\n", len(avianProvider.Models))

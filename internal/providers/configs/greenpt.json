@@ -3,45 +3,44 @@
   "id": "greenpt",
   "api_key": "$GREENPT_API_KEY",
   "api_endpoint": "https://api.greenpt.ai/v1",
-  "type": "openai-compat",
-  "default_large_model_id": "glm-5.2",
-  "default_small_model_id": "kimi-k2.7-code",
+  "type": "completions",
+  "default_large_model_id": "glm-5.4",
+  "default_small_model_id": "deepseek-v4.1-flash-1214",
   "models": [
     {
-      "id": "glm-5.2",
-      "name": "GLM-5.2",
-      "cost_per_1m_in": 1.254,
-      "cost_per_1m_out": 5.016,
-      "cost_per_1m_in_cached": 0,
-      "cost_per_1m_out_cached": 0.3135,
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "pricing": { "input": 1.2834, "output": 4.224525, "cache_hit": 0.2139 },
       "context_window": 1000000,
-      "default_max_tokens": 131072,
-      "can_reason": true,
-      "supports_attachments": false
+      "default_max_tokens": 128000,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "kimi-k2.7-code",
-      "name": "Kimi K2.7 Code",
-      "cost_per_1m_in": 0.941,
-      "cost_per_1m_out": 4.389,
-      "cost_per_1m_in_cached": 0,
-      "cost_per_1m_out_cached": 0.1881,
-      "context_window": 262144,
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.36363, "output": 1.43313, "cache_hit": 0.074865 },
+      "context_window": 1000000,
       "default_max_tokens": 262144,
-      "can_reason": true,
-      "supports_attachments": false
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "kimi-k3",
       "name": "Kimi K3",
-      "cost_per_1m_in": 3.762,
-      "cost_per_1m_out": 18.81,
-      "cost_per_1m_in_cached": 0,
-      "cost_per_1m_out_cached": 0.9405,
+      "pricing": { "input": 2.31012, "output": 11.5506, "cache_hit": 0.25668 },
       "context_window": 1000000,
-      "default_max_tokens": 100000,
-      "can_reason": true,
-      "supports_attachments": true
+      "default_max_tokens": 64000,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     }
   ]
 }

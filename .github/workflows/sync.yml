@@ -1,0 +1,143 @@
+name: sync
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # Run every 6 hours
+      timezone: "America/New_York"
+  workflow_dispatch: # Allow manual triggering
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: blacksmith-2vcpu-ubuntu-2404-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Mise
+        uses: jdx/mise-action@v5.3.0
+
+      - name: Cache Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: ''
+          cache: true
+
+      - name: Go Mod Download
+        run: go mod download
+
+      - name: Hyper
+        run: go run ./cmd/hyper/main.go
+        if: ${{ !cancelled() }}
+
+      - name: AIHubMix
+        run: go run ./cmd/aihubmix/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Atlas Cloud
+        run: go run ./cmd/atlascloud/main.go
+        if: ${{ !cancelled() }}
+        env:
+          ATLASCLOUD_API_KEY: ${{ secrets.ATLASCLOUD_API_KEY }}
+
+      - name: Avian
+        run: go run ./cmd/avian/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Baseten
+        run: go run ./cmd/baseten/main.go
+        if: ${{ !cancelled() }}
+        env:
+          BASETEN_API_KEY: ${{ secrets.BASETEN_API_KEY }}
+
+      - name: Cerebras
+        run: go run ./cmd/cerebras/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Neuralwatt
+        run: go run ./cmd/neuralwatt/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Chutes
+        run: go run ./cmd/chutes/main.go
+        if: ${{ !cancelled() }}
+
+      - name: CoralBricks
+        run: go run ./cmd/coralbricks/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Cortecs
+        run: go run ./cmd/cortecs/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Groq
+        run: go run ./cmd/groq/main.go
+        if: ${{ !cancelled() }}
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+      - name: HuggingFace
+        run: go run ./cmd/huggingface/main.go
+        if: ${{ !cancelled() }}
+
+      - name: io.net
+        run: go run ./cmd/ionet/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Nebius
+        run: go run ./cmd/nebius/main.go
+        if: ${{ !cancelled() }}
+        env:
+          NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
+
+      - name: OpenCode Go
+        run: go run ./cmd/opencode-go/main.go
+        if: ${{ !cancelled() }}
+
+      - name: OpenCode Zen
+        run: go run ./cmd/opencode-zen/main.go
+        if: ${{ !cancelled() }}
+
+      - name: OpenRouter
+        run: go run ./cmd/openrouter/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Synthetic
+        run: go run ./cmd/synthetic/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Fastino
+        run: go run ./cmd/fastino/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Venice
+        run: go run ./cmd/venice/main.go
+        if: ${{ !cancelled() }}
+
+      - name: Vercel
+        run: go run ./cmd/vercel/main.go
+        if: ${{ !cancelled() }}
+
+      - name: xAI
+        run: go run ./cmd/xai/main.go
+        if: ${{ !cancelled() }}
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+
+      - name: Format Configs
+        if: ${{ !cancelled() }}
+        run: go run ./cmd/format
+
+      - name: Create Pull Request
+        if: ${{ !cancelled() }}
+        uses: peter-evans/create-pull-request@v8.1.3
+        with:
+          title: "chore: sync providers"
+          body: ""
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          commit-message: "chore: sync providers"
+          branch: update-providers
+          reviewers: andreynering,meowgorithm

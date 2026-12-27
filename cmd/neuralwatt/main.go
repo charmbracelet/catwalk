@@ -15,15 +15,15 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 type Pricing struct {
-	InputPerMillion        *float64 `json:"input_per_million"`
-	OutputPerMillion       *float64 `json:"output_per_million"`
-	CachedInputPerMillion  *float64 `json:"cached_input_per_million"`
-	CachedOutputPerMillion *float64 `json:"cached_output_per_million"`
-	PricingTBD             bool     `json:"pricing_tbd"`
+	InputPerMillion       *float64 `json:"input_per_million"`
+	OutputPerMillion      *float64 `json:"output_per_million"`
+	CachedInputPerMillion *float64 `json:"cached_input_per_million"`
+	PricingTBD            bool     `json:"pricing_tbd"`
 }
 
 type Capabilities struct {
@@ -107,13 +107,11 @@ func fallbackDisplayName(id string) string {
 
 func main() {
 	neuralwattProvider := catwalk.Provider{
-		Name:                "Neuralwatt",
-		ID:                  "neuralwatt",
-		APIKey:              "$NEURALWATT_API_KEY",
-		APIEndpoint:         "https://api.neuralwatt.com/v1",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "glm-5.2",
-		DefaultSmallModelID: "glm-5.2-fast",
+		Name:        "Neuralwatt",
+		ID:          "neuralwatt",
+		APIKey:      "$NEURALWATT_API_KEY",
+		APIEndpoint: "https://api.neuralwatt.com/v1",
+		Type:        catwalk.TypeCompletions,
 	}
 
 	modelsResp, err := fetchNeuralwattModels(neuralwattProvider.APIEndpoint)
@@ -140,8 +138,7 @@ func main() {
 
 		costIn := ptrDeref(meta.Pricing.InputPerMillion, 0)
 		costOut := ptrDeref(meta.Pricing.OutputPerMillion, 0)
-		costInCached := ptrDeref(meta.Pricing.CachedInputPerMillion, 0)
-		costOutCached := ptrDeref(meta.Pricing.CachedOutputPerMillion, 0)
+		costCacheHit := ptrDeref(meta.Pricing.CachedInputPerMillion, 0)
 
 		var defaultMaxTokens int64
 		if meta.Limits.MaxOutputTokens != nil {
@@ -150,15 +147,17 @@ func main() {
 			defaultMaxTokens = model.MaxModelLen / 10
 		}
 
-		var reasoningLevels []string
-		var defaultReasoning string
-		if meta.Capabilities.Reasoning && meta.Capabilities.ReasoningEffort {
-			if strings.HasPrefix(model.ID, "glm-5.2") {
-				reasoningLevels = []string{"minimal", "high", "xhigh"}
-				defaultReasoning = "xhigh"
-			} else {
-				reasoningLevels = []string{"low", "medium", "high"}
-				defaultReasoning = "medium"
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
+		if meta.Capabilities.Reasoning {
+			reasoning.Thinking = catwalk.ThinkingToggleable
+			if meta.Capabilities.ReasoningEffort {
+				if strings.HasPrefix(model.ID, "glm-5.2") {
+					reasoning.EffortLevels = catwalk.NewEffortLevels("minimal", "high", "xhigh")
+					reasoning.DefaultEffortLevel = "xhigh"
+				} else {
+					reasoning.EffortLevels = catwalk.NewEffortLevels("low", "medium", "high")
+					reasoning.DefaultEffortLevel = "medium"
+				}
 			}
 		}
 
@@ -168,18 +167,17 @@ func main() {
 		}
 
 		m := catwalk.Model{
-			ID:                     model.ID,
-			Name:                   name,
-			CostPer1MIn:            roundCost(costIn),
-			CostPer1MOut:           roundCost(costOut),
-			CostPer1MInCached:      roundCost(costInCached),
-			CostPer1MOutCached:     roundCost(costOutCached),
-			ContextWindow:          model.MaxModelLen,
-			DefaultMaxTokens:       defaultMaxTokens,
-			CanReason:              meta.Capabilities.Reasoning,
-			DefaultReasoningEffort: defaultReasoning,
-			ReasoningLevels:        reasoningLevels,
-			SupportsImages:         meta.Capabilities.Vision,
+			ID:   model.ID,
+			Name: name,
+			Pricing: catwalk.Pricing{
+				Input:    roundCost(costIn),
+				Output:   roundCost(costOut),
+				CacheHit: roundCost(costCacheHit),
+			},
+			ContextWindow:    model.MaxModelLen,
+			DefaultMaxTokens: defaultMaxTokens,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: meta.Capabilities.Vision},
 		}
 
 		neuralwattProvider.Models = append(neuralwattProvider.Models, m)
@@ -192,6 +190,8 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&neuralwattProvider, []string{"glm-5.3"}, []string{"glm-5.3-flash"})
+
 	data, err := json.MarshalIndent(neuralwattProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Neuralwatt provider:", err)
@@ -200,6 +200,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/neuralwatt.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Neuralwatt provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated neuralwatt.json with %d models\n", len(neuralwattProvider.Models))

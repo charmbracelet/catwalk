@@ -16,7 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 // Model represents a model from the Nebius Token Factory API.
@@ -28,7 +29,7 @@ type Model struct {
 	Pricing           Pricing  `json:"pricing"`
 	Architecture      struct {
 		Modality string `json:"modality"`
-	} `json:"architecture,omitempty"`
+	} `json:"architecture"`
 }
 
 type Pricing struct {
@@ -91,13 +92,11 @@ func main() {
 	}
 
 	nebiusProvider := catwalk.Provider{
-		Name:                "Nebius Token Factory",
-		ID:                  catwalk.InferenceProviderNebius,
-		APIKey:              "$NEBIUS_API_KEY",
-		APIEndpoint:         "https://api.tokenfactory.nebius.com/v1", // this is their default region, eu-north1
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "moonshotai/Kimi-K2.5",
-		DefaultSmallModelID: "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+		Name:        "Nebius Token Factory",
+		ID:          catwalk.InferenceProviderNebius,
+		APIKey:      "$NEBIUS_API_KEY",
+		APIEndpoint: "https://api.tokenfactory.nebius.com/v1", // this is their default region, eu-north1
+		Type:        catwalk.TypeCompletions,
 	}
 
 	for _, model := range modelsResp.Data {
@@ -107,46 +106,47 @@ func main() {
 		}
 
 		// Convert pricing from string to float64
-		var costPer1MIn, costPer1MOut float64
+		var costPerTokenIn, costPerTokenOut float64
 
 		// Handle prompt price conversion
 		promptPrice, err := strconv.ParseFloat(model.Pricing.Prompt, 64)
 		if err != nil {
 			promptPrice = 0.0
 		}
-		costPer1MIn = math.Round(promptPrice*1_000_000*100) / 100 // Round to 2 decimal places
+		costPerTokenIn = math.Round(promptPrice*1_000_000*100) / 100 // Round to 2 decimal places
 
 		// Handle completion price conversion
 		completionPrice, err := strconv.ParseFloat(model.Pricing.Completion, 64)
 		if err != nil {
 			completionPrice = 0.0
 		}
-		costPer1MOut = math.Round(completionPrice*1_000_000*100) / 100 // Round to 2 decimal places
+		costPerTokenOut = math.Round(completionPrice*1_000_000*100) / 100 // Round to 2 decimal places
 
 		var (
-			supportsImages   = strings.Contains(strings.ToLower(model.Architecture.Modality), "image")
-			canReason        = model.hasFeature("reasoning")
-			reasoningLevels  []string
-			defaultReasoning string
+			supportsImages = strings.Contains(strings.ToLower(model.Architecture.Modality), "image")
+			reasoning      = catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
 		)
-		if canReason {
-			reasoningLevels = []string{"low", "medium", "high"}
-			defaultReasoning = "medium"
+		if model.hasFeature("reasoning") {
+			reasoning = catwalk.Reasoning{
+				Thinking:           catwalk.ThinkingToggleable,
+				EffortLevels:       catwalk.NewEffortLevels("low", "medium", "high"),
+				DefaultEffortLevel: "medium",
+			}
 		}
 
 		m := catwalk.Model{
-			ID:                     model.ID,
-			Name:                   model.DisplayName,
-			CostPer1MIn:            costPer1MIn,
-			CostPer1MOut:           costPer1MOut,
-			CostPer1MInCached:      0,
-			CostPer1MOutCached:     0,
-			ContextWindow:          model.ContextLength,
-			DefaultMaxTokens:       model.ContextLength / 10, // there is no MaxTokens exposed, so play safe
-			CanReason:              canReason,
-			ReasoningLevels:        reasoningLevels,
-			DefaultReasoningEffort: defaultReasoning,
-			SupportsImages:         supportsImages,
+			ID:   model.ID,
+			Name: model.DisplayName,
+			Pricing: catwalk.Pricing{
+				Input:  costPerTokenIn,
+				Output: costPerTokenOut,
+			},
+			ContextWindow: model.ContextLength,
+			// The API exposes no output limit, so leave room for the prompt
+			// and stop at the 128K most models' own docs allow.
+			DefaultMaxTokens: min(model.ContextLength/4, 131072),
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: supportsImages},
 		}
 
 		nebiusProvider.Models = append(nebiusProvider.Models, m)
@@ -160,6 +160,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/nebius.json
+	defaultsErr := gen.SetDefaults(&nebiusProvider, []string{"zai-org/GLM-5.4", "moonshotai/Kimi-K3.1-Pro"}, []string{"zai-org/GLM-5.3-Flash", "deepseek-ai/DeepSeek-V4.1-Flash-1017"})
+
 	data, err := json.MarshalIndent(nebiusProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Nebius provider:", err)
@@ -168,6 +170,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/nebius.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Nebius provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated nebius.json with %d models\n", len(nebiusProvider.Models))

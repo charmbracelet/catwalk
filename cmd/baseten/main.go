@@ -15,7 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 // BasetenModel represents a model from the Baseten Model APIs endpoint.
@@ -106,14 +107,12 @@ func main() {
 	}
 
 	basetenProvider := catwalk.Provider{
-		Name:                "Baseten",
-		ID:                  catwalk.InferenceProviderBaseten,
-		APIKey:              "$BASETEN_API_KEY",
-		APIEndpoint:         "https://inference.baseten.co/v1",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "deepseek-ai/DeepSeek-V4-Pro",
-		DefaultSmallModelID: "openai/gpt-oss-120b",
-		Models:              []catwalk.Model{},
+		Name:        "Baseten",
+		ID:          catwalk.InferenceProviderBaseten,
+		APIKey:      "$BASETEN_API_KEY",
+		APIEndpoint: "https://inference.baseten.co/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 	}
 
 	for _, model := range modelsResp.Data {
@@ -124,35 +123,48 @@ func main() {
 			continue
 		}
 
-		var (
-			canReason        = hasFeature(model, "reasoning")
-			reasoningLevels  []string
-			defaultReasoning string
-		)
+		canReason := hasFeature(model, "reasoning")
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
 		if canReason {
+			reasoning.Thinking = catwalk.ThinkingToggleable
+			var reasoningLevels []string
+			var defaultReasoning string
 			switch model.ID {
-			case "deepseek-ai/DeepSeek-V4-Pro", "openai/gpt-oss-120b":
-				// Baseten supports the full reasoning_effort range for
-				// DeepSeek V4 Pro and GPT OSS 120B.
+			case "deepseek-ai/DeepSeek-V4-Flash", "deepseek-ai/DeepSeek-V4-Pro":
+				reasoningLevels = []string{"high", "xhigh"}
+				defaultReasoning = "high" //nolint:goconst
+			case "deepseek-ai/DeepSeek-V4-Flash-0731", "deepseek-ai/DeepSeek-V4-Pro-0813":
+				reasoningLevels = []string{"none", "low", "high", "max"}
+				defaultReasoning = "high" //nolint:goconst
+			case "deepseek-ai/DeepSeek-V4.1-Flash", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast", "deepseek-ai/DeepSeek-V4.1-Flash-1214":
+				reasoningLevels = []string{"low", "high", "max"}
+				defaultReasoning = "high" //nolint:goconst
+			case "openai/gpt-oss-120b":
 				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh", "max"}
 				defaultReasoning = "medium" //nolint:goconst
 			case "zai-org/GLM-5.2":
-				// GLM 5.2 supports a reduced reasoning_effort range.
 				reasoningLevels = []string{"none", "high", "max"}
+				defaultReasoning = "max"
+			case "zai-org/GLM-5.3", "zai-org/GLM-5.3-Flash", "zai-org/GLM-5.4":
+				reasoningLevels = []string{"low", "high", "max"}
 				defaultReasoning = "high"
 			case "moonshotai/Kimi-K2.7-Code":
 				// Kimi K2.7 Code uses binary thinking (no reasoning levels).
-			case "moonshotai/Kimi-K3":
-				// Kimi K3 always thinks; effort is low/high/max, defaulting to max.
+			case "moonshotai/Kimi-K3", "moonshotai/Kimi-K3.1-Pro":
 				reasoningLevels = []string{"low", "high", "max"}
-				defaultReasoning = "max"
+				defaultReasoning = "high"
 			case "thinkingmachines/inkling":
 				reasoningLevels = []string{"none", "minimal", "low", "medium", "high", "xhigh"}
 				defaultReasoning = "medium"
+			case "meta-models/muse-spark-open":
+				reasoningLevels = []string{"low", "medium", "high", "xhigh"}
+				defaultReasoning = "xhigh"
 			default:
 				reasoningLevels = []string{"low", "medium", "high"}
 				defaultReasoning = "medium"
 			}
+			reasoning.EffortLevels = catwalk.NewEffortLevels(reasoningLevels...)
+			reasoning.DefaultEffortLevel = defaultReasoning
 		}
 
 		maxTokens := model.MaxCompletion
@@ -160,21 +172,22 @@ func main() {
 		case "zai-org/GLM-5.2", "moonshotai/Kimi-K2.7-Code":
 			// Reasoning burns tokens fast on these models; cap output.
 			maxTokens = 32768
+		case "deepseek-ai/DeepSeek-V4-Flash-0731":
+			maxTokens = 384000
 		}
 
 		m := catwalk.Model{
-			ID:                     model.ID,
-			Name:                   model.Name,
-			CostPer1MIn:            parsePrice(model.Pricing.Prompt),
-			CostPer1MOut:           parsePrice(model.Pricing.Completion),
-			CostPer1MInCached:      parsePrice(model.Pricing.InputCacheRead),
-			CostPer1MOutCached:     0,
-			ContextWindow:          model.ContextLength,
-			DefaultMaxTokens:       maxTokens,
-			CanReason:              canReason,
-			ReasoningLevels:        reasoningLevels,
-			DefaultReasoningEffort: defaultReasoning,
-			SupportsImages:         hasModality(model, "image"),
+			ID:   model.ID,
+			Name: model.Name,
+			Pricing: catwalk.Pricing{
+				Input:    parsePrice(model.Pricing.Prompt),
+				Output:   parsePrice(model.Pricing.Completion),
+				CacheHit: parsePrice(model.Pricing.InputCacheRead),
+			},
+			ContextWindow:    model.ContextLength,
+			DefaultMaxTokens: maxTokens,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: hasModality(model, "image")},
 		}
 
 		basetenProvider.Models = append(basetenProvider.Models, m)
@@ -187,6 +200,8 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&basetenProvider, []string{"zai-org/GLM-5.3"}, []string{"deepseek-ai/DeepSeek-V4.1-Flash"})
+
 	data, err := json.MarshalIndent(basetenProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Baseten provider:", err)
@@ -195,6 +210,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/baseten.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Baseten provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated baseten.json with %d models\n", len(basetenProvider.Models))

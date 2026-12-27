@@ -1,0 +1,49 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+
+// Height of the dissolve at each end of the scrolling list.
+$sidebar-fade: 2.5rem;
+
+// Registered so the scroll timelines can interpolate them as lengths.
+@property --sidebar-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --sidebar-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+// The band's lit state, shared by the pointer and the keyboard.
+@mixin band-on {
+  opacity: 1;
+  transform: skewX(var(--skew)) scaleX(1);
+  transition-delay: 0ms;
+}
+
+// The navigation rail, carried over from the Hyper dashboard: fixed
+// items with the house hover sweep — a charple fill with salt ink,
+// wiped in from the left via a two-cell mask position animation — and
+// the blush edge on the active item.
+
+@keyframes sidebar-fade-top {
+  from {
+    --sidebar-fade-top: 0rem;
+  }
+  to {
+    --sidebar-fade-top: #{$sidebar-fade};
+  }
+}
+
+@keyframes sidebar-fade-bottom {
+  from {
+    --sidebar-fade-bottom: #{$sidebar-fade};
+  }
+  to {
+    --sidebar-fade-bottom: 0rem;
+  }
+}

@@ -15,7 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"charm.land/catwalk/pkg/catwalk"
+	"charm.land/catwalk/v3/internal/gen"
+	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
 type ChutesModel struct {
@@ -99,28 +100,27 @@ func main() {
 			continue
 		}
 
-		var (
-			canReason        = hasFeature(m, "reasoning")
-			reasoningLevels  []string
-			defaultReasoning string
-		)
-		if canReason {
-			reasoningLevels = []string{"low", "medium", "high"}
-			defaultReasoning = "medium"
+		reasoning := catwalk.Reasoning{Thinking: catwalk.ThinkingNever}
+		if hasFeature(m, "reasoning") {
+			reasoning = catwalk.Reasoning{
+				Thinking:           catwalk.ThinkingToggleable,
+				EffortLevels:       catwalk.NewEffortLevels("low", "medium", "high"),
+				DefaultEffortLevel: "medium",
+			}
 		}
 
 		model := catwalk.Model{
-			ID:                     m.ID,
-			Name:                   modelDisplayName(m.ID),
-			CostPer1MIn:            roundCost(m.Pricing.Prompt),
-			CostPer1MOut:           roundCost(m.Pricing.Completion),
-			CostPer1MInCached:      roundCost(m.Pricing.InputCacheRead),
-			ContextWindow:          m.ContextLength,
-			DefaultMaxTokens:       m.MaxOutputLength,
-			CanReason:              canReason,
-			DefaultReasoningEffort: defaultReasoning,
-			ReasoningLevels:        reasoningLevels,
-			SupportsImages:         hasModality(m, "image"),
+			ID:   m.ID,
+			Name: modelDisplayName(m.ID),
+			Pricing: catwalk.Pricing{
+				Input:    roundCost(m.Pricing.Prompt),
+				Output:   roundCost(m.Pricing.Completion),
+				CacheHit: roundCost(m.Pricing.InputCacheRead),
+			},
+			ContextWindow:    m.ContextLength,
+			DefaultMaxTokens: m.MaxOutputLength,
+			Reasoning:        reasoning,
+			Capabilities:     catwalk.Capabilities{Vision: hasModality(m, "image")},
 		}
 		models = append(models, model)
 	}
@@ -133,15 +133,15 @@ func main() {
 	})
 
 	chutesProvider := catwalk.Provider{
-		Name:                "Chutes",
-		ID:                  "chutes",
-		APIKey:              "$CHUTES_API_KEY",
-		APIEndpoint:         "https://llm.chutes.ai/v1",
-		Type:                catwalk.TypeOpenAICompat,
-		DefaultLargeModelID: "moonshotai/Kimi-K2.6-TEE",
-		DefaultSmallModelID: "google/gemma-4-31B-turbo-TEE",
-		Models:              models,
+		Name:        "Chutes",
+		ID:          "chutes",
+		APIKey:      "$CHUTES_API_KEY",
+		APIEndpoint: "https://llm.chutes.ai/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      models,
 	}
+
+	defaultsErr := gen.SetDefaults(&chutesProvider, []string{"Qwen/Qwen4-Max"}, []string{"Qwen/Qwen4-35B-A3B-TEE"})
 
 	data, err := json.MarshalIndent(chutesProvider, "", "  ")
 	if err != nil {
@@ -151,6 +151,9 @@ func main() {
 
 	if err := os.WriteFile("./internal/providers/configs/chutes.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Chutes provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Println("Chutes provider configuration generated successfully!")

@@ -1,0 +1,22 @@
+@use "tokens" as *;
+@use "controls" as *;
+@use "charmtone";
+@use "sass:color";
+
+// The burger menu, ported from the hyper frontend's mobile navigation:
+// a fixed bottom-right corner toggle (four stacked bars in the house
+// zest-to-julep run over a salt label block), a dimming overlay, and a
+// full-width drawer that drops from the top on a spring. Its logo band
+// hangs off the drawer's head with the close chip on the shared right
+// axis; under it the drawer carries the desktop sidebar verbatim on a
+// pepper field. Mobile-only by default — the pieces display none above
+// the 768px breakpoint, where the host is expected to show its
+// permanent navigation.
+
+// The drawer's shared column: the sidebar rows' own text inset, so the
+// brand, the close chip and the controls all sit on the labels' axis.
+$row-inset: 1.5rem;
+
+// Mobile only: above the breakpoint the host's permanent navigation
+// takes over and the whole assembly disappears.
+
