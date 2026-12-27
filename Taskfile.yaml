@@ -104,6 +104,7 @@ tasks:
       - task: gen:synthetic
       - task: gen:venice
       - task: gen:vercel
+      - task: gen:wireseal
       - task: gen:xai
 
   gen:hyper:
@@ -205,6 +206,11 @@ tasks:
     desc: Generate vercel provider configurations
     cmds:
       - go run cmd/vercel/main.go
+
+  gen:wireseal:
+    desc: Generate wireseal provider configurations
+    cmds:
+      - go run cmd/wireseal/main.go
 
   gen:xai:
     desc: Generate xAI provider configurations
