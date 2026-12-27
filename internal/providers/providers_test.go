@@ -103,3 +103,29 @@ func TestValidSessionAffinityHeader(t *testing.T) {
 		})
 	}
 }
+
+func TestPopNowProvider(t *testing.T) {
+	var found *catwalk.Provider
+	for _, p := range GetAll() {
+		if p.ID == catwalk.InferenceProviderPopNow {
+			cp := p
+			found = &cp
+			break
+		}
+	}
+	if found == nil {
+		t.Fatal("PopNow provider not registered")
+	}
+	if found.APIEndpoint != "https://api.popnow.ai/v1" {
+		t.Errorf("APIEndpoint = %q, want https://api.popnow.ai/v1", found.APIEndpoint)
+	}
+	if found.APIKey != "$POPNOW_API_KEY" {
+		t.Errorf("APIKey = %q, want $POPNOW_API_KEY", found.APIKey)
+	}
+	if found.Type != catwalk.TypeCompletions {
+		t.Errorf("Type = %q, want %q", found.Type, catwalk.TypeCompletions)
+	}
+	if len(found.Models) == 0 {
+		t.Error("expected PopNow provider to define models")
+	}
+}
