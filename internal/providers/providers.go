@@ -28,6 +28,9 @@ var amdTokenLabConfig []byte
 //go:embed configs/anthropic.json
 var anthropicConfig []byte
 
+//go:embed configs/arka.json
+var arkaConfig []byte
+
 //go:embed configs/atlascloud.json
 var atlasCloudConfig []byte
 
@@ -173,6 +176,7 @@ var providerRegistry = []ProviderFunc{
 	alibabaSingaporeProvider,
 	alibabaUnitedStatesProvider,
 	amdTokenLabProvider,
+	arkaProvider,
 	atlasCloudProvider,
 	basetenProvider,
 	avianProvider,
@@ -253,6 +257,10 @@ func amdTokenLabProvider() catwalk.Provider {
 
 func anthropicProvider() catwalk.Provider {
 	return loadProviderFromConfig(anthropicConfig)
+}
+
+func arkaProvider() catwalk.Provider {
+	return loadProviderFromConfig(arkaConfig)
 }
 
 func atlasCloudProvider() catwalk.Provider {
