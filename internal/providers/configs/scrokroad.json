@@ -123,6 +123,47 @@
       }
     },
     {
+      "id": "deepseek-v4.1-flash-uncensored-turbo",
+      "name": "DeepSeek V4.1 Flash 1214 Uncensored Turbo",
+      "pricing": {
+        "input": 0.25,
+        "output": 0.93,
+        "cache_hit": 0.051
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          {
+            "value": "low",
+            "display": "Low"
+          },
+          {
+            "value": "medium",
+            "display": "Medium"
+          },
+          {
+            "value": "high",
+            "display": "High"
+          },
+          {
+            "value": "xhigh",
+            "display": "XHigh"
+          },
+          {
+            "value": "max",
+            "display": "Max"
+          }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": {
+        "vision": true,
+        "audio": false
+      }
+    },
+    {
       "id": "glm-5.3-flash-uncensored",
       "name": "GLM-5.3 Flash Uncensored",
       "pricing": {
@@ -199,6 +240,38 @@
       },
       "capabilities": {
         "vision": false,
+        "audio": false
+      }
+    },
+    {
+      "id": "glm-5.4-uncensored",
+      "name": "GLM-5.4 Uncensored",
+      "pricing": {
+        "input": 2.45,
+        "output": 4.5,
+        "cache_hit": 0.33
+      },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "effort_levels": [
+          {
+            "value": "low",
+            "display": "Low"
+          },
+          {
+            "value": "high",
+            "display": "High"
+          },
+          {
+            "value": "max",
+            "display": "Max"
+          }
+        ],
+        "default_effort_level": "low"
+      },
+      "capabilities": {
+        "vision": true,
         "audio": false
       }
     },
