@@ -1,0 +1,32 @@
+{
+  "name": "Arka",
+  "id": "arka",
+  "api_key": "$ARKA_API_KEY",
+  "api_endpoint": "https://api.builditomi.com/v1",
+  "type": "completions",
+  "default_large_model_id": "arka-1.2-max",
+  "default_small_model_id": "arka-1.2-max",
+  "models": [
+    {
+      "id": "arka-1.2-max",
+      "name": "Arka 1.2 Max",
+      "pricing": { "input": 0.1, "output": 0.4 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "minimal", "display": "Minimal" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
