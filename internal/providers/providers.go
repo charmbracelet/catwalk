@@ -112,8 +112,6 @@ var openCodeGoConfig []byte
 //go:embed configs/opencode-zen.json
 var openCodeZenConfig []byte
 
-
-
 //go:embed configs/openrouter.json
 var openRouterConfig []byte
 
@@ -203,7 +201,6 @@ var providerRegistry = []ProviderFunc{
 	openRouterProvider,
 	paretoProvider,
 	qiniuCloudProvider,
-
 	scalewayProvider,
 	superTokenProvider,
 	vercelProvider,
