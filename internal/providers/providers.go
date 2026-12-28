@@ -112,6 +112,8 @@ var openCodeGoConfig []byte
 //go:embed configs/opencode-zen.json
 var openCodeZenConfig []byte
 
+
+
 //go:embed configs/openrouter.json
 var openRouterConfig []byte
 
@@ -123,6 +125,9 @@ var qiniuCloudConfig []byte
 
 //go:embed configs/scaleway.json
 var scalewayConfig []byte
+
+//go:embed configs/supertoken.json
+var superTokenConfig []byte
 
 //go:embed configs/synthetic.json
 var syntheticConfig []byte
@@ -198,7 +203,9 @@ var providerRegistry = []ProviderFunc{
 	openRouterProvider,
 	paretoProvider,
 	qiniuCloudProvider,
+
 	scalewayProvider,
+	superTokenProvider,
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
@@ -381,6 +388,10 @@ func qiniuCloudProvider() catwalk.Provider {
 
 func scalewayProvider() catwalk.Provider {
 	return loadProviderFromConfig(scalewayConfig)
+}
+
+func superTokenProvider() catwalk.Provider {
+	return loadProviderFromConfig(superTokenConfig)
 }
 
 func syntheticProvider() catwalk.Provider {
