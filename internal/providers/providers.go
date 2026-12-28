@@ -121,6 +121,9 @@ var paretoConfig []byte
 //go:embed configs/qiniucloud.json
 var qiniuCloudConfig []byte
 
+//go:embed configs/sarvam.json
+var sarvamConfig []byte
+
 //go:embed configs/scaleway.json
 var scalewayConfig []byte
 
@@ -198,6 +201,7 @@ var providerRegistry = []ProviderFunc{
 	openRouterProvider,
 	paretoProvider,
 	qiniuCloudProvider,
+	sarvamProvider,
 	scalewayProvider,
 	vercelProvider,
 	veniceProvider,
@@ -377,6 +381,10 @@ func paretoProvider() catwalk.Provider {
 
 func qiniuCloudProvider() catwalk.Provider {
 	return loadProviderFromConfig(qiniuCloudConfig)
+}
+
+func sarvamProvider() catwalk.Provider {
+	return loadProviderFromConfig(sarvamConfig)
 }
 
 func scalewayProvider() catwalk.Provider {
