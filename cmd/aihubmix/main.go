@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -40,10 +41,8 @@ type Pricing struct {
 }
 
 const (
-	minContextWindow  = 20000
-	defaultLargeModel = "gpt-5"
-	defaultSmallModel = "gpt-5-nano"
-	maxTokensFactor   = 10
+	minContextWindow = 20000
+	maxTokensFactor  = 10
 )
 
 // ModelsResponse is the response structure for the models API.
@@ -132,13 +131,11 @@ func main() {
 	}
 
 	aiHubMixProvider := catwalk.Provider{
-		Name:                "AIHubMix",
-		ID:                  catwalk.InferenceAIHubMix,
-		APIKey:              "$AIHUBMIX_API_KEY",
-		APIEndpoint:         "https://aihubmix.com/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: defaultLargeModel,
-		DefaultSmallModelID: defaultSmallModel,
+		Name:        "AIHubMix",
+		ID:          catwalk.InferenceAIHubMix,
+		APIKey:      "$AIHUBMIX_API_KEY",
+		APIEndpoint: "https://aihubmix.com/v1",
+		Type:        catwalk.TypeCompletions,
 		DefaultHeaders: map[string]string{
 			"APP-Code": "IUFF7106",
 		},
@@ -182,6 +179,8 @@ func main() {
 		return strings.Compare(a.ID, b.ID)
 	})
 
+	defaultsErr := gen.SetDefaults(&aiHubMixProvider, []string{"gpt-6.2-sol"}, []string{"gpt-6-luna"})
+
 	data, err := json.MarshalIndent(aiHubMixProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling AIHubMix provider:", err)
@@ -189,6 +188,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/aihubmix.json", data, 0o600); err != nil {
 		log.Fatal("Error writing AIHubMix provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("\nSuccessfully wrote %d models to internal/providers/configs/aihubmix.json\n", len(aiHubMixProvider.Models))
