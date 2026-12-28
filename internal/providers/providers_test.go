@@ -44,7 +44,7 @@ func TestGreenPTProvider(t *testing.T) {
 	if provider.APIEndpoint != "https://api.greenpt.ai/v1" {
 		t.Errorf("unexpected GreenPT endpoint %q", provider.APIEndpoint)
 	}
-	for _, id := range []string{"glm-5.4", "deepseek-v4.1-flash-1214", "kimi-k3"} {
+	for _, id := range []string{"glm-5.4", "deepseek-v4.1-flash-1214", "kimi-k3.1-pro"} {
 		if !slices.ContainsFunc(provider.Models, func(m catwalk.Model) bool { return m.ID == id }) {
 			t.Errorf("GreenPT model %q is not registered", id)
 		}
