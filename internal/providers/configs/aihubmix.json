@@ -1644,15 +1644,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "dots-3-note-preview-free",
-      "name": "Dots 3 Note Preview (free)",
-      "pricing": { "input": 0, "output": 0 },
-      "context_window": 524288,
-      "default_max_tokens": 52428,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "doubao-seed-1-6",
       "name": "Doubao Seed 1.6",
       "pricing": { "input": 0.10959, "output": 1.0959, "cache_hit": 0.02192 },
@@ -1984,6 +1975,15 @@
         ],
         "default_effort_level": "medium"
       },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "flint-latest-free",
+      "name": "Flint (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
     },
     {
@@ -2757,6 +2757,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "glm-latest-free",
+      "name": "GLM (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
       "id": "gpt-4.1",
       "name": "GPT 4.1",
       "pricing": { "input": 2, "output": 8, "cache_hit": 0.5 },
@@ -3267,28 +3284,6 @@
         "output": 30,
         "cache_create": 6.25,
         "cache_hit": 0.5
-      },
-      "context_window": 1050000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "gpt-5.6-sol-disc",
-      "name": "GPT 5.6 Sol Disc",
-      "pricing": {
-        "input": 4,
-        "output": 20,
-        "cache_create": 5,
-        "cache_hit": 0.4
       },
       "context_window": 1050000,
       "default_max_tokens": 128000,
@@ -4498,6 +4493,23 @@
       "pricing": { "input": 1.1, "output": 4.4, "cache_hit": 0.55 },
       "context_window": 200000,
       "default_max_tokens": 100000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "oc-deepseek-v4-1-flash-economy",
+      "name": "Oc Deepseek V4.1 Flash Economy",
+      "pricing": { "input": 0.0375, "output": 0.15, "cache_hit": 0.0008 },
+      "context_window": 1000000,
+      "default_max_tokens": 393216,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
