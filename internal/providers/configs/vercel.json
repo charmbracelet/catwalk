@@ -656,31 +656,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "anthropic/claude-opus-4.8-fast",
-      "name": "Claude Opus 4.8 (Fast)",
-      "pricing": {
-        "input": 10,
-        "output": 50,
-        "cache_create": 12.5,
-        "cache_hit": 1
-      },
-      "context_window": 1000000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "none", "display": "None" },
-          { "value": "minimal", "display": "Minimal" },
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" },
-          { "value": "xhigh", "display": "X-High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "anthropic/claude-opus-5",
       "name": "Claude Opus 5",
       "pricing": {
@@ -1706,7 +1681,7 @@
       "name": "GLM 5.3",
       "pricing": { "input": 1.4, "output": 4.4, "cache_hit": 0.14 },
       "context_window": 1000000,
-      "default_max_tokens": 1000000,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -3501,8 +3476,8 @@
       "id": "google/gemini-4-neon",
       "name": "Gemini 4 Neon",
       "pricing": { "input": 3, "output": 15, "cache_hit": 0.15 },
-      "context_window": 1000000,
-      "default_max_tokens": 1000000,
+      "context_window": 1048576,
+      "default_max_tokens": 1048576,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -3518,8 +3493,8 @@
       "id": "google/gemini-4-neon-fast",
       "name": "Gemini 4 Neon (Fast)",
       "pricing": { "input": 6, "output": 30, "cache_hit": 0.3 },
-      "context_window": 1000000,
-      "default_max_tokens": 1000000,
+      "context_window": 1048576,
+      "default_max_tokens": 1048576,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -4207,23 +4182,6 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "inception/mercury-3",
-      "name": "Mercury 3",
-      "pricing": { "input": 0.1, "output": 0.35, "cache_hit": 0.01 },
-      "context_window": 1000000,
-      "default_max_tokens": 131072,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "xiaomi/mimo-v2.6-flash",
@@ -5462,9 +5420,9 @@
     {
       "id": "tencent/hy4.1-flash",
       "name": "Tencent Hy4.1 Flash",
-      "pricing": { "input": 0.07, "output": 0.281, "cache_hit": 0.003 },
-      "context_window": 1024000,
-      "default_max_tokens": 64000,
+      "pricing": { "input": 0.056, "output": 0.2248, "cache_hit": 0.0024 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
