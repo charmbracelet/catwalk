@@ -4,18 +4,9 @@
   "api_key": "$ATLASCLOUD_API_KEY",
   "api_endpoint": "https://api.atlascloud.ai/v1",
   "type": "completions",
-  "default_large_model_id": "zai-org/glm-5.2",
-  "default_small_model_id": "deepseek-ai/deepseek-v4-flash",
+  "default_large_model_id": "zai-org/glm-5.3",
+  "default_small_model_id": "deepseek-ai/deepseek-v4.1-flash",
   "models": [
-    {
-      "id": "deepseek-ai/DeepSeek-V3.2-Exp",
-      "name": "DeepSeek V3.2 Exp",
-      "pricing": { "input": 0.26, "output": 0.38, "cache_hit": 0.13 },
-      "context_window": 163840,
-      "default_max_tokens": 16384,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
     {
       "id": "deepseek-ai/deepseek-v4-flash",
       "name": "DeepSeek V4 Flash",
@@ -107,15 +98,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "moonshotai/kimi-k2.6",
-      "name": "Kimi K2.6",
-      "pricing": { "input": 0.95, "output": 4, "cache_hit": 0.16 },
-      "context_window": 262144,
-      "default_max_tokens": 26214,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "meituan-longcat/longcat-2.0",
       "name": "LongCat 2.0",
       "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.006 },
@@ -137,15 +119,6 @@
       "id": "qwen/qwen3.5-27b",
       "name": "Qwen3.5 27B",
       "pricing": { "input": 0.27, "output": 2.16 },
-      "context_window": 262144,
-      "default_max_tokens": 32768,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "qwen/qwen3.5-35b-a3b",
-      "name": "Qwen3.5 35B A3B",
-      "pricing": { "input": 0.225, "output": 1.8 },
       "context_window": 262144,
       "default_max_tokens": 32768,
       "reasoning": { "thinking": "never" },

@@ -26,6 +26,9 @@ jobs:
       - name: Install
         run: task install
 
+      - name: Check generated assets
+        run: task web:logos:check
+
       - name: Test
         run: task test
 

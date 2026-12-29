@@ -1,4 +1,4 @@
-module Data.Provider exposing (Provider, decoder, logoFile)
+module Data.Provider exposing (Provider, decoder, logoSlug)
 
 import Data.Model as Model
 import Dict exposing (Dict)
@@ -45,15 +45,6 @@ decoder =
             )
 
 
-logoFile : String -> String
-logoFile id =
-    if id == "cortecs" then
-        "cortecs.ico"
-
-    else
-        logoSlug id ++ ".svg"
-
-
 logoSlug : String -> String
 logoSlug id =
     case id of
@@ -95,6 +86,21 @@ logoSlug id =
 
         "alibaba-us" ->
             "alibabacloud"
+
+        "qwencloud-token-plan" ->
+            "qwen"
+
+        "qwencloud-payg-singapore" ->
+            "qwen"
+
+        "qwencloud-payg-us" ->
+            "qwen"
+
+        "qianwen-token-plan" ->
+            "qwen"
+
+        "qianwen-payg-china" ->
+            "qwen"
 
         "minimax-china" ->
             "minimax"
