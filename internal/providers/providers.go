@@ -13,6 +13,9 @@ import (
 //go:embed configs/hyper.json
 var hyperConfig []byte
 
+//go:embed configs/llmhub.json
+var llmHubConfig []byte
+
 //go:embed configs/aihubmix.json
 var aiHubMixConfig []byte
 
@@ -210,6 +213,7 @@ var providerRegistry = []ProviderFunc{
 	groqProvider,
 	huggingFaceProvider,
 	ioNetProvider,
+	llmHubProvider,
 	mistralProvider,
 	nebiusProvider,
 	neuralwattProvider,
@@ -253,6 +257,10 @@ func loadProviderFromConfig(configData []byte) catwalk.Provider {
 
 func hyperProvider() catwalk.Provider {
 	return loadProviderFromConfig(hyperConfig)
+}
+
+func llmHubProvider() catwalk.Provider {
+	return loadProviderFromConfig(llmHubConfig)
 }
 
 func aiHubMixProvider() catwalk.Provider {
