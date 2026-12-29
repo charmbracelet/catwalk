@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -181,14 +182,12 @@ func fetchSyntheticModels(apiEndpoint string) (*ModelsResponse, error) {
 // This is used to generate the synthetic.json config file.
 func main() {
 	syntheticProvider := catwalk.Provider{
-		Name:                "Synthetic",
-		ID:                  "synthetic",
-		APIKey:              "$SYNTHETIC_API_KEY",
-		APIEndpoint:         "https://api.synthetic.new/openai/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "syn:large:text",
-		DefaultSmallModelID: "syn:small:text",
-		Models:              []catwalk.Model{},
+		Name:        "Synthetic",
+		ID:          "synthetic",
+		APIKey:      "$SYNTHETIC_API_KEY",
+		APIEndpoint: "https://api.synthetic.new/openai/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 	}
 
 	modelsResp, err := fetchSyntheticModels(syntheticProvider.APIEndpoint)
@@ -212,6 +211,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/synthetic.json
+	defaultsErr := gen.SetDefaults(&syntheticProvider, []string{"syn:large:text"}, []string{"syn:small:text"})
+
 	data, err := json.MarshalIndent(syntheticProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Synthetic provider:", err)
@@ -219,6 +220,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/synthetic.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Synthetic provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated synthetic.json with %d models\n", len(syntheticProvider.Models))
