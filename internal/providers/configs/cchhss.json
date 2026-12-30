@@ -5,7 +5,7 @@
   "api_endpoint": "https://cchhss.com/v1",
   "type": "completions",
   "default_large_model_id": "claude-opus-5-6",
-  "default_small_model_id": "gpt-6-luna",
+  "default_small_model_id": "claude-haiku-5-5",
   "models": [
     {
       "id": "claude-haiku-5-5",
@@ -180,31 +180,6 @@
           { "value": "max", "display": "Max" }
         ],
         "default_effort_level": "max"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "gpt-6-luna",
-      "type": "responses",
-      "name": "GPT 6 Luna",
-      "pricing": {
-        "input": 0.035,
-        "output": 0.175,
-        "cache_create": 0.04375,
-        "cache_hit": 0.0035
-      },
-      "context_window": 1050000,
-      "default_max_tokens": 128000,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" },
-          { "value": "xhigh", "display": "X-High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
     },
