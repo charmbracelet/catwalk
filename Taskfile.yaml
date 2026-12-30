@@ -100,6 +100,7 @@ tasks:
       - task: gen:opencode-go
       - task: gen:opencode-zen
       - task: gen:openrouter
+      - task: gen:qwencloud
       - task: gen:synthetic
       - task: gen:venice
       - task: gen:vercel
@@ -184,6 +185,11 @@ tasks:
     desc: Generate openrouter provider configurations
     cmds:
       - go run cmd/openrouter/main.go
+
+  gen:qwencloud:
+    desc: Generate QwenCloud and Qianwen provider configurations
+    cmds:
+      - go run cmd/qwencloud/main.go
 
   gen:synthetic:
     desc: Generate synthetic provider configurations
