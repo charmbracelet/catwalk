@@ -59,6 +59,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "broadnet/hy4.1-flash",
+      "name": "Hunyuan HY4.1-Flash",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "broadnet/nemotron-3.5-lightning",
       "name": "NVIDIA Nemotron 3.5 Lightning",
       "pricing": { "input": 0, "output": 0 },
