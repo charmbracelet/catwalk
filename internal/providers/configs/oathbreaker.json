@@ -11,7 +11,7 @@
       "id": "oathbreaker-deepseek-v4.1-flash-fast",
       "name": "DeepSeek V4.1 Flash 1017 Abliterated (Fast)",
       "pricing": { "input": 0.5, "output": 1.5, "cache_hit": 0.05 },
-      "context_window": 524288,
+      "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
         "thinking": "always",
@@ -28,7 +28,7 @@
       "id": "oathbreaker-deepseek-v4.1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214 Abliterated",
       "pricing": { "input": 0.4, "output": 1.2, "cache_hit": 0.05 },
-      "context_window": 524288,
+      "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
         "thinking": "always",
@@ -54,7 +54,7 @@
           { "value": "high", "display": "High" },
           { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": false, "audio": false }
     },
@@ -71,7 +71,7 @@
           { "value": "high", "display": "High" },
           { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -88,9 +88,18 @@
           { "value": "high", "display": "High" },
           { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "oathbreaker-hy4.1-flash",
+      "name": "Hy4.1 Flash Abliterated",
+      "pricing": { "input": 0.16, "output": 0.48, "cache_hit": 0.02 },
+      "context_window": 356882,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "oathbreaker-kimi-k3.1-pro",
@@ -105,7 +114,7 @@
           { "value": "high", "display": "High" },
           { "value": "max", "display": "Max" }
         ],
-        "default_effort_level": "low"
+        "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
     },

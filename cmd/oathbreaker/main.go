@@ -106,17 +106,17 @@ func pricing(m Model) (catwalk.Pricing, error) {
 }
 
 // reasoning returns the effort levels from https://oathbreaker.ai/docs. All
-// models always reason. GLM and Kimi default to low, which keeps agent turns
-// fast; the others default to high.
+// models always reason, at high effort unless a request asks for another
+// level. Hy4.1 Flash runs at high whatever the request says, so it has no
+// levels to choose from.
 func reasoning(id string) catwalk.Reasoning {
-	effort := "high"
-	if strings.Contains(id, "-glm-") || strings.Contains(id, "-kimi-") {
-		effort = "low"
+	if strings.HasPrefix(id, "oathbreaker-hy") {
+		return catwalk.Reasoning{Thinking: catwalk.ThinkingAlways}
 	}
 	return catwalk.Reasoning{
 		Thinking:           catwalk.ThinkingAlways,
 		EffortLevels:       catwalk.NewEffortLevels("low", "high", "max"),
-		DefaultEffortLevel: effort,
+		DefaultEffortLevel: "high",
 	}
 }
 
