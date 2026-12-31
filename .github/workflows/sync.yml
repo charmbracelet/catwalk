@@ -105,6 +105,10 @@ jobs:
         run: go run ./cmd/openrouter/main.go
         if: ${{ !cancelled() }}
 
+      - name: QwenCloud
+        run: go run ./cmd/qwencloud/main.go
+        if: ${{ !cancelled() }}
+
       - name: Synthetic
         run: go run ./cmd/synthetic/main.go
         if: ${{ !cancelled() }}
