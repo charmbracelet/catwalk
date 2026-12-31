@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -71,14 +72,12 @@ func main() {
 	}
 
 	avianProvider := catwalk.Provider{
-		Name:                "Avian",
-		ID:                  catwalk.InferenceProviderAvian,
-		APIKey:              "$AVIAN_API_KEY",
-		APIEndpoint:         "https://api.avian.io/v1",
-		Type:                catwalk.TypeCompletions,
-		DefaultLargeModelID: "moonshotai/kimi-k2.5",
-		DefaultSmallModelID: "deepseek/deepseek-v3.2",
-		Models:              []catwalk.Model{},
+		Name:        "Avian",
+		ID:          catwalk.InferenceProviderAvian,
+		APIKey:      "$AVIAN_API_KEY",
+		APIEndpoint: "https://api.avian.io/v1",
+		Type:        catwalk.TypeCompletions,
+		Models:      []catwalk.Model{},
 	}
 
 	for _, model := range modelsResp.Data {
@@ -116,6 +115,8 @@ func main() {
 	})
 
 	// Save the JSON in internal/providers/configs/avian.json
+	defaultsErr := gen.SetDefaults(&avianProvider, []string{"moonshotai/kimi-k3"}, []string{"deepseek/deepseek-v4.1-flash"})
+
 	data, err := json.MarshalIndent(avianProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling Avian provider:", err)
@@ -124,6 +125,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/avian.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Avian provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated avian.json with %d models\n", len(avianProvider.Models))

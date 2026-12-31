@@ -10,9 +10,11 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -145,16 +147,23 @@ func main() {
 		models = append(models, model)
 	}
 
+	slices.SortFunc(models, func(a, b catwalk.Model) int {
+		if a.Name == b.Name {
+			return strings.Compare(a.ID, b.ID)
+		}
+		return strings.Compare(a.Name, b.Name)
+	})
+
 	cortecsProvider := catwalk.Provider{
-		Name:                "Cortecs",
-		ID:                  "cortecs",
-		APIKey:              "$CORTECS_API_KEY",
-		APIEndpoint:         "https://api.cortecs.ai/v1",
-		Type:                catwalk.TypeResponses,
-		DefaultLargeModelID: "qwen3-coder-30b-a3b-instruct",
-		DefaultSmallModelID: "glm-4.7-flash",
-		Models:              models,
+		Name:        "Cortecs",
+		ID:          "cortecs",
+		APIKey:      "$CORTECS_API_KEY",
+		APIEndpoint: "https://api.cortecs.ai/v1",
+		Type:        catwalk.TypeResponses,
+		Models:      models,
 	}
+
+	defaultsErr := gen.SetDefaults(&cortecsProvider, []string{"kimi-k3.1-pro"}, []string{"qwen4-35b-a3b"})
 
 	data, err := json.MarshalIndent(cortecsProvider, "", "  ")
 	if err != nil {
@@ -164,6 +173,9 @@ func main() {
 
 	if err := os.WriteFile("./internal/providers/configs/cortecs.json", data, 0o600); err != nil {
 		log.Fatal("Error writing Cortecs provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Println("Cortecs provider configuration generated successfully!")

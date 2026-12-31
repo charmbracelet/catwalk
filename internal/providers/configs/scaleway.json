@@ -4,7 +4,7 @@
   "api_key": "$SCW_SECRET_KEY",
   "api_endpoint": "https://api.scaleway.ai/v1",
   "type": "completions",
-  "default_large_model_id": "qwen3.6-35b-a3b",
+  "default_large_model_id": "glm-5.3",
   "default_small_model_id": "gemma-4-26b-a4b-it",
   "models": [
     {
@@ -25,9 +25,9 @@
       "capabilities": { "vision": false }
     },
     {
-      "id": "deepseek-v4.1-flash-1017",
-      "name": "DeepSeek V4.1 Flash 1017",
-      "pricing": { "input": 0.672, "output": 2.016, "cache_hit": 0.134 },
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.672, "output": 2.016, "cache_hit": 0.1344 },
       "context_window": 256000,
       "default_max_tokens": 32768,
       "reasoning": {

@@ -1,6 +1,9 @@
 package providers
 
 import (
+	"encoding/json"
+	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"testing"
@@ -40,6 +43,33 @@ func TestKnownProvidersMatchesRegistry(t *testing.T) {
 		if !slices.Contains(registered, id) {
 			t.Errorf("Provider %q is in catwalk.KnownProviders() but is not registered", id)
 		}
+	}
+}
+
+func TestEveryConfigIsRegistered(t *testing.T) {
+	var registered []catwalk.InferenceProvider
+	for _, p := range GetAll() {
+		registered = append(registered, p.ID)
+	}
+
+	paths, err := filepath.Glob("configs/*.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range paths {
+		t.Run(filepath.Base(path), func(t *testing.T) {
+			data, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var p catwalk.Provider
+			if err := json.Unmarshal(data, &p); err != nil {
+				t.Fatalf("invalid config: %v", err)
+			}
+			if !slices.Contains(registered, p.ID) {
+				t.Errorf("Provider %q from %s is not embedded and registered in providers.go", p.ID, path)
+			}
+		})
 	}
 }
 
