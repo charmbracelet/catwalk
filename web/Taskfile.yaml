@@ -17,7 +17,7 @@ tasks:
 
   build:
     desc: Build the catalog UI into internal/web/dist
-    deps: [install]
+    deps: [install, logos]
     cmds:
       - bun run build
     sources:
@@ -27,7 +27,26 @@ tasks:
       - elm.json
       - index.html
       - public/**/*
+      - assets/**/*
+      - scripts/**/*
       - src/**/*
+
+  logos:
+    desc: Regenerate inline provider logos from SVG sources
+    deps: [install]
+    cmds:
+      - bun run logos
+    sources:
+      - assets/producer/*.svg
+      - scripts/generate-logos.ts
+    generates:
+      - src/ui/Ui/Logo.elm
+
+  logos:check:
+    desc: Check that generated provider logos are up to date
+    deps: [install]
+    cmds:
+      - bun run logos:check
 
   format:
     desc: Format Elm sources
