@@ -71,6 +71,7 @@ const (
 	InferenceProviderNeuralwatt             InferenceProvider = "neuralwatt"
 	InferenceProviderOpenCodeZen            InferenceProvider = "opencode-zen"
 	InferenceProviderOpenCodeGo             InferenceProvider = "opencode-go"
+	InferenceProviderOpenZoo                InferenceProvider = "openzoo"
 	InferenceProviderAlibabaSingapore       InferenceProvider = "alibaba-singapore"
 	InferenceProviderAlibabaUS              InferenceProvider = "alibaba-us"
 	InferenceProviderQwenCloudTokenPlan     InferenceProvider = "qwencloud-token-plan"
@@ -259,6 +260,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderNeuralwatt,
 		InferenceProviderOpenCodeZen,
 		InferenceProviderOpenCodeGo,
+		InferenceProviderOpenZoo,
 		InferenceProviderAlibabaSingapore,
 		InferenceProviderAlibabaUS,
 		InferenceProviderQwenCloudTokenPlan,
