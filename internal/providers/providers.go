@@ -85,6 +85,9 @@ var fastinoConfig []byte
 //go:embed configs/fireworks.json
 var fireworksConfig []byte
 
+//go:embed configs/flatkey.json
+var flatkeyConfig []byte
+
 //go:embed configs/gemini.json
 var geminiConfig []byte
 
@@ -207,6 +210,7 @@ var providerRegistry = []ProviderFunc{
 	deepSeekProvider,
 	fastinoProvider,
 	fireworksProvider,
+	flatkeyProvider,
 	groqProvider,
 	huggingFaceProvider,
 	ioNetProvider,
@@ -349,6 +353,10 @@ func fastinoProvider() catwalk.Provider {
 
 func fireworksProvider() catwalk.Provider {
 	return loadProviderFromConfig(fireworksConfig)
+}
+
+func flatkeyProvider() catwalk.Provider {
+	return loadProviderFromConfig(flatkeyConfig)
 }
 
 func geminiProvider() catwalk.Provider {

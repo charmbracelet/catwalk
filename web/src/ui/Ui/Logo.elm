@@ -75,6 +75,9 @@ view slug =
         "fireworks" ->
             fireworks
 
+        "flatkey" ->
+            flatkey
+
         "githubcopilot" ->
             githubcopilot
 
@@ -254,6 +257,11 @@ fastino =
 fireworks : Html msg
 fireworks =
     svg [ class "logo", viewBox "0 0 24 24", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ path [ fill "#5019c5", fillRule "evenodd", d "m14.8 5-2.801 6.795L9.195 5H7.397l3.072 7.428a1.64 1.64 0 0 0 3.038.002L16.598 5zm1.196 10.352 5.124-5.244-.699-1.669-5.596 5.739a1.66 1.66 0 0 0-.343 1.807 1.64 1.64 0 0 0 1.516 1.012L16 17l8-.02-.699-1.669-7.303.041zM2.88 10.104l.699-1.669 5.596 5.739a1.66 1.66 0 0 1 .343 1.807 1.64 1.64 0 0 1-1.516 1.012l-8-.018-.002.002.699-1.669 7.303.042z", clipRule "evenodd" ] [] ]
+
+
+flatkey : Html msg
+flatkey =
+    svg [ class "logo", viewBox "0 0 64 64", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ defs [] [ linearGradient [ id "logo-flatkey-fkg", x1 "0", y1 "0", x2 "1", y2 "1" ] [ stop [ offset "0", stopColor "#A855F7" ] [], stop [ offset "1", stopColor "#6D28D9" ] [] ] ], path [ d "M32 5.5 C39 8.5 46 10.3 52.5 11.2 C55 11.6 56.5 13.4 56.5 15.9 V29.5 C56.5 44 46 53.5 32 58.5 C18 53.5 7.5 44 7.5 29.5 V15.9 C7.5 13.4 9 11.6 11.5 11.2 C18 10.3 25 8.5 32 5.5 Z", fill "url(#logo-flatkey-fkg)" ] [], circle [ cx "32", cy "22.5", r "6.8", fill "#FFFFFF" ] [], circle [ cx "32", cy "22.5", r "2.7", fill "#6D28D9" ] [], rect [ x "29.6", y "26", width "4.8", height "20", rx "2.4", fill "#FFFFFF" ] [], rect [ x "33.2", y "36.5", width "7.6", height "3.6", rx "1.8", fill "#FFFFFF" ] [], rect [ x "33.2", y "42", width "5.8", height "3.6", rx "1.8", fill "#FFFFFF" ] [] ]
 
 
 githubcopilot : Html msg
