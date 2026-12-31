@@ -10,7 +10,7 @@
     {
       "id": "broadnet/deepseek-v4.1-flash",
       "name": "DeepSeek V4.1 Flash",
-      "pricing": { "input": 0.075, "output": 0.3, "cache_hit": 0.0015 },
+      "pricing": { "input": 0.06, "output": 0.24, "cache_hit": 0.0012 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -25,9 +25,26 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "broadnet/glm-5.4",
+      "name": "GLM 5.4",
+      "pricing": { "input": 0.42, "output": 1.32, "cache_hit": 0.078 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "max"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "broadnet/glm-5.3",
       "name": "GLM 5.3",
-      "pricing": { "input": 0.78, "output": 3.46, "cache_hit": 0.173 },
+      "pricing": { "input": 0.42, "output": 1.32, "cache_hit": 0.078 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
