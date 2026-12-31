@@ -31,7 +31,7 @@
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
-        "thinking": "toggleable",
+        "thinking": "always",
         "effort_levels": [
           { "value": "low", "display": "Low" },
           { "value": "high", "display": "High" },
@@ -57,6 +57,23 @@
         "default_effort_level": "high"
       },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "broadnet/glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "pricing": { "input": 0.06, "output": 0.2, "cache_hit": 0.012 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "broadnet/qwen3.8-27b",
