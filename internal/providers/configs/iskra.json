@@ -9,21 +9,27 @@
   "models": [
     {
       "id": "iskra-llm-fast",
-      "name": "Iskra Fast (MT)",
+      "name": "Iskra Fast (billed in MT)",
+      "pricing": { "input": 0, "output": 0 },
       "context_window": 32768,
-      "default_max_tokens": 4096
+      "default_max_tokens": 4096,
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "iskra-llm-balanced",
-      "name": "Iskra Balanced (MT)",
+      "name": "Iskra Balanced (billed in MT)",
+      "pricing": { "input": 0, "output": 0 },
       "context_window": 32768,
-      "default_max_tokens": 4096
+      "default_max_tokens": 4096,
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "iskra-llm-powerful",
-      "name": "Iskra Powerful (MT)",
+      "name": "Iskra Powerful (billed in MT)",
+      "pricing": { "input": 0, "output": 0 },
       "context_window": 32768,
-      "default_max_tokens": 4096
+      "default_max_tokens": 4096,
+      "capabilities": { "vision": false, "audio": false }
     }
   ]
 }
