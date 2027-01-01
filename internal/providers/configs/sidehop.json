@@ -10,7 +10,7 @@
     {
       "id": "deepseek-v4.1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214",
-      "pricing": { "input": 0.15, "output": 0.6 },
+      "pricing": { "input": 0.075, "output": 0.3 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": { "thinking": "always" },
@@ -26,9 +26,27 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "pricing": { "input": 0.29, "output": 1.16 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "deepseek-v4.1-flash",
       "name": "DeepSeek V4.1 Flash",
-      "pricing": { "input": 0.12, "output": 0.51 },
+      "pricing": { "input": 0.075, "output": 0.26 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-pro-0813",
+      "name": "DeepSeek V4 Pro 0813",
+      "pricing": { "input": 0.75, "output": 2.27 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": { "thinking": "always" },
@@ -49,6 +67,24 @@
       "pricing": { "input": 0.21, "output": 0.3 },
       "context_window": 163840,
       "default_max_tokens": 16384,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-flash-0731",
+      "name": "DeepSeek V4 Flash 0731",
+      "pricing": { "input": 0.1, "output": 0.19 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "pricing": { "input": 0.08, "output": 0.17 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
       "reasoning": { "thinking": "always" },
       "capabilities": { "vision": false, "audio": false }
     },
@@ -89,6 +125,24 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "pricing": { "input": 0.49, "output": 2.21 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "pricing": { "input": 0.29, "output": 1.12 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "minimax-m3.1-flash",
       "name": "MiniMax-M3.1-Flash",
       "pricing": { "input": 0.15, "output": 0.59 },
@@ -101,6 +155,15 @@
       "id": "muse-ember-1.1",
       "name": "Muse Ember 1.1",
       "pricing": { "input": 0.07, "output": 0.35 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "ergo-1.0",
+      "name": "Ergo 1.0",
+      "pricing": { "input": 0.6, "output": 1.8 },
       "context_window": 1048576,
       "default_max_tokens": 104857,
       "reasoning": { "thinking": "always" },
@@ -170,9 +233,18 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8 27B",
+      "pricing": { "input": 0.12, "output": 1.12 },
+      "context_window": 262144,
+      "default_max_tokens": 26214,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "gemma-4-31b",
       "name": "Gemma 4 31B IT",
-      "pricing": { "input": 0.07, "output": 0.21 },
+      "pricing": { "input": 0.1, "output": 0.3 },
       "context_window": 262144,
       "default_max_tokens": 26214,
       "reasoning": { "thinking": "always" },
@@ -188,13 +260,13 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "deepseek-v4.1-flash-uncensored",
-      "name": "DeepSeek V4.1 Flash Uncensored",
+      "id": "deepseek-v4.1-flash-1214-uncensored",
+      "name": "DeepSeek V4.1 Flash 1214 Uncensored",
       "pricing": { "input": 0.12, "output": 0.51 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
       "reasoning": { "thinking": "always" },
-      "capabilities": { "vision": false, "audio": false }
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "glm-5.3-flash-uncensored",
@@ -204,6 +276,24 @@
       "default_max_tokens": 26214,
       "reasoning": { "thinking": "always" },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-5.3-uncensored",
+      "name": "GLM-5.3 Uncensored",
+      "pricing": { "input": 0.82, "output": 2.1 },
+      "context_window": 500000,
+      "default_max_tokens": 50000,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-5.4-uncensored",
+      "name": "GLM-5.4 Uncensored",
+      "pricing": { "input": 1.08, "output": 3.58 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "abliterated-large-flash-v2",
@@ -239,7 +329,16 @@
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": { "thinking": "always" },
-      "capabilities": { "vision": false, "audio": false }
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen4-35b-a3b-uncensored",
+      "name": "Qwen4 35B A3B Uncensored",
+      "pricing": { "input": 0.06, "output": 0.22 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "kimi-k3.1-pro-abliterated",
@@ -249,6 +348,15 @@
       "default_max_tokens": 104857,
       "reasoning": { "thinking": "always" },
       "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "arlen-1",
+      "name": "Arlen-1",
+      "pricing": { "input": 2.75, "output": 9.15 },
+      "context_window": 1000000,
+      "default_max_tokens": 100000,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": true, "audio": false }
     }
   ]
 }
