@@ -60,7 +60,7 @@ are omitted from the configs.
   endpoint for listing the models, look for some sort of structured text format
   (usually in the docs). If none of that exist, refuse to create the command,
   and add it to the `MANUAL_UPDATES.md` file.
-- Add it to `.github/workflows/update.yml`
+- Add it to `.github/workflows/sync.yml`
 
 ## Updating providers manually
 
