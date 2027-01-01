@@ -1,8 +1,8 @@
 {
   "api_endpoint": "https://api.supertoken.id/v1",
   "api_key": "$SUPERTOKEN_API_KEY",
-  "default_large_model_id": "st/gpt-6-luna",
-  "default_small_model_id": "st/GLM-5.3-Flash",
+  "default_large_model_id": "supertoken/gpt-6-luna",
+  "default_small_model_id": "supertoken/glm-5.3-flash",
   "id": "supertoken",
   "models": [
     {
@@ -12,7 +12,7 @@
       },
       "context_window": 1000000,
       "default_max_tokens": 131072,
-      "id": "st/GLM-5.3-Flash",
+      "id": "supertoken/glm-5.3-flash",
       "name": "GLM-5.3-Flash",
       "pricing": {
         "input": 0,
@@ -44,8 +44,8 @@
       },
       "context_window": 1000000,
       "default_max_tokens": 384000,
-      "id": "st/deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash",
+      "id": "supertoken/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
       "pricing": {
         "input": 0,
         "output": 0
@@ -74,45 +74,28 @@
         "audio": false,
         "vision": false
       },
-      "context_window": 204800,
-      "default_max_tokens": 131072,
-      "id": "st/MiniMaxAI/MiniMax-M2.7",
-      "name": "MiniMax-M2.7",
-      "pricing": {
-        "input": 0,
-        "output": 0
-      },
-      "reasoning": {
-        "thinking": "always"
-      }
-    },
-    {
-      "capabilities": {
-        "audio": false,
-        "vision": false
-      },
       "context_window": 1000000,
-      "default_max_tokens": 131072,
-      "id": "st/qwen/qwen-3.8-27b",
-      "name": "Qwen3.8-27B",
+      "default_max_tokens": 384000,
+      "id": "supertoken/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
       "pricing": {
         "input": 0,
         "output": 0
       },
       "reasoning": {
-        "default_effort_level": "medium",
+        "default_effort_level": "high",
         "effort_levels": [
           {
             "display": "Low",
             "value": "low"
           },
           {
-            "display": "Medium",
-            "value": "medium"
+            "display": "High",
+            "value": "high"
           },
           {
-            "display": "XHigh",
-            "value": "xhigh"
+            "display": "Max",
+            "value": "max"
           }
         ],
         "thinking": "toggleable"
@@ -125,7 +108,7 @@
       },
       "context_window": 1050000,
       "default_max_tokens": 128000,
-      "id": "st/gpt-6-luna",
+      "id": "supertoken/gpt-6-luna",
       "name": "GPT-6 Luna",
       "pricing": {
         "input": 0,
