@@ -37,7 +37,7 @@ jobs:
           | curl -sS -X POST https://slack.com/api/chat.postMessage \
               -H "Authorization: Bearer $SLACK_TOKEN" \
               -H "Content-Type: application/json" -d @-
-      - uses: google-github-actions/auth@v3.0.0
+      - uses: google-github-actions/auth@v3.1.0
         name: gcp auth
         with:
           workload_identity_provider: ${{ secrets.GCP_PROD_WIF_PROVIDER }}

@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Mise
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.8.0
 
       - name: Cache Go
         uses: actions/setup-go@v7.1.0
@@ -43,7 +43,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: gcp auth
-        uses: google-github-actions/auth@v3.0.0
+        uses: google-github-actions/auth@v3.1.0
         with:
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_DEPLOYER_SA }}
@@ -86,7 +86,7 @@ jobs:
           | curl -sS -X POST https://slack.com/api/chat.postMessage \
               -H "Authorization: Bearer $SLACK_TOKEN" \
               -H "Content-Type: application/json" -d @-
-      - uses: google-github-actions/auth@v3.0.0
+      - uses: google-github-actions/auth@v3.1.0
         name: gcp auth
         with:
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
