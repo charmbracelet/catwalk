@@ -100,24 +100,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "glm-5.3-uncensored",
-      "name": "GLM-5.3 Uncensored",
-      "pricing": { "input": 2.1, "output": 4.1, "cache_hit": 0.31 },
-      "context_window": 1048576,
-      "default_max_tokens": 32768,
-      "reasoning": {
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" },
-          { "value": "xhigh", "display": "XHigh" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "glm-5.4-uncensored",
       "name": "GLM-5.4 Uncensored",
       "pricing": { "input": 2.45, "output": 4.5, "cache_hit": 0.33 },
