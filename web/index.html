@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catwalk · Crush-compatible models</title>
+    <meta name="description" content="The catalog of Crush-compatible inference providers and models: pricing, context windows, reasoning, vision, and audio." />
+    <meta name="keywords" content="catwalk, crush, hyper, model catalog, inference providers, pricing, context window, reasoning" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#141414" />
+    <link rel="preload" href="/v3/providers" as="fetch" type="application/json" crossorigin="anonymous" />
+    <link rel="canonical" href="%SITE_ORIGIN%/" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Catwalk" />
+    <meta property="og:title" content="Catwalk · Crush-compatible models" />
+    <meta property="og:description" content="The catalog of Crush-compatible inference providers and models: pricing, context windows, reasoning, vision, and audio." />
+    <meta property="og:url" content="%SITE_ORIGIN%/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="%SITE_ORIGIN%/og_image.png" />
+    <meta property="og:image:alt" content="Catwalk · Crush-compatible models" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2418" />
+    <meta property="og:image:height" content="1210" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Catwalk · Crush-compatible models" />
+    <meta name="twitter:description" content="The catalog of Crush-compatible inference providers and models: pricing, context windows, reasoning, vision, and audio." />
+    <meta name="twitter:site" content="@charmcli" />
+    <meta name="twitter:creator" content="@charmcli" />
+    <meta name="twitter:image" content="%SITE_ORIGIN%/og_image.png" />
+    <meta name="twitter:image:alt" content="Catwalk · Crush-compatible models" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Catwalk","description":"The catalog of Crush-compatible inference providers and models: pricing, context windows, reasoning, vision, and audio.","url":"%SITE_ORIGIN%/","inLanguage":"en-US","image":"%SITE_ORIGIN%/og_image.png","publisher":{"@type":"Organization","name":"Charmbracelet, Inc.","url":"%SITE_ORIGIN%/"}}</script>
+    <link rel="preconnect" href="https://stuff.charm.land" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://stuff.charm.land/fonts/charmform/charmform.css"
+    />
+    <script>
+      var osScheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      var pref = "system";
+      try {
+        pref = localStorage.getItem("catwalk.theme") || "system";
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        pref === "light" || pref === "dark" ? pref : osScheme;
+      document.documentElement.dataset.themePref =
+        pref === "light" || pref === "dark" ? pref : "system";
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

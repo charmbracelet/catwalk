@@ -1,0 +1,47 @@
+// Squircles.
+//
+// `border-radius` draws a circular arc at each corner; `corner-shape`
+// (CSS Borders 4) swaps that arc for a superellipse, the continuous
+// corner Apple's hardware uses. Only rounded surfaces opt in (not `*`),
+// so non-rounded elements never pay for it and circles/pills stay round.
+
+@use "tokens" as *;
+$squircle-scale: 2;
+
+@supports (corner-shape: squircle) {
+  .layout,
+  .shell,
+  .home-landing {
+    --squircle-scale: #{$squircle-scale};
+
+    .btn,
+    .skip-link,
+    .cap-check input,
+    .mark,
+    .model-card,
+    .cap-tip,
+    .catalog-table-head-wrap,
+    .catalog-table-body-wrap,
+    .table-wrap,
+    .search-box input,
+    .tabs,
+    .tabs .thumb,
+    .tabs button,
+    .dropdown > button,
+    .dropdown .menu,
+    .dropdown .option,
+    .dropdown .option-icon,
+    .dropdown .empty,
+    .dropdown .search .query,
+    .dropdown .action,
+    .banner,
+    .toast,
+    .modal,
+    .modal-dialog,
+    .field input,
+    .field textarea,
+    .field select {
+      corner-shape: squircle;
+    }
+  }
+}

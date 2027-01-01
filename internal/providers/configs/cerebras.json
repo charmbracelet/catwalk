@@ -1,18 +1,17 @@
 {
   "name": "Cerebras",
   "id": "cerebras",
-  "type": "completions",
   "api_key": "$CEREBRAS_API_KEY",
   "api_endpoint": "https://api.cerebras.ai/v1",
+  "type": "completions",
   "default_large_model_id": "gpt-oss-120b",
-  "default_small_model_id": "gemma-4-31b",
-  "default_headers": { "X-Cerebras-3rd-Party-Integration": "crush" },
+  "default_small_model_id": "qwen-3.8-27b",
   "models": [
     {
-      "id": "gemma-4-31b",
-      "name": "Gemma 4 31B",
-      "pricing": { "input": 0.99, "output": 1.49 },
-      "context_window": 131072,
+      "id": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "pricing": { "input": 0.19, "output": 1.5 },
+      "context_window": 262144,
       "default_max_tokens": 25000,
       "reasoning": {
         "thinking": "toggleable",
@@ -23,9 +22,7 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": true },
-      "temperature": 1,
-      "top_p": 0.95
+      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "gpt-oss-120b",
@@ -42,7 +39,7 @@
         ],
         "default_effort_level": "medium"
       },
-      "capabilities": { "vision": false }
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "qwen-3.8-27b",
@@ -60,9 +57,9 @@
         ],
         "default_effort_level": "high"
       },
-      "temperature": 1,
-      "top_p": 0.95,
-      "capabilities": { "vision": true }
+      "capabilities": { "vision": true, "audio": false },
+      "options": { "temperature": 1, "top_p": 0.95 }
     }
-  ]
+  ],
+  "default_headers": { "X-Cerebras-3rd-Party-Integration": "crush" }
 }

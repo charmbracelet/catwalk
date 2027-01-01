@@ -6,7 +6,7 @@
   "default_headers": { "X-Source": "crush" },
   "type": "completions",
   "default_large_model_id": "DeepSeek-V4.1-Flash",
-  "default_small_model_id": "DeepSeek-V4-Flash",
+  "default_small_model_id": "Qwen4-35B-A3B",
   "models": [
     {
       "id": "DeepSeek-V4.1-Flash",
@@ -92,6 +92,27 @@
           { "value": "xhigh", "display": "X-High" }
         ],
         "default_effort_level": "xhigh"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "Qwen4-35B-A3B",
+      "name": "Qwen4 35B A3B",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "minimal", "display": "Minimal" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
     }

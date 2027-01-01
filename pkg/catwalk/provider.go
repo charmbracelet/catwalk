@@ -36,50 +36,59 @@ type InferenceProvider string
 
 // All the inference providers supported by the system.
 const (
-	InferenceProviderOpenAI           InferenceProvider = "openai"
-	InferenceProviderAnthropic        InferenceProvider = "anthropic"
-	InferenceProviderSynthetic        InferenceProvider = "synthetic"
-	InferenceProviderGemini           InferenceProvider = "gemini"
-	InferenceProviderAzure            InferenceProvider = "azure"
-	InferenceProviderBedrock          InferenceProvider = "bedrock"
-	InferenceProviderBedrockEurope    InferenceProvider = "bedrock-europe"
-	InferenceProviderVertexAI         InferenceProvider = "vertexai"
-	InferenceProviderXAI              InferenceProvider = "xai"
-	InferenceProviderZAI              InferenceProvider = "zai"
-	InferenceProviderDeepSeek         InferenceProvider = "deepseek"
-	InferenceProviderZhipu            InferenceProvider = "zhipu"
-	InferenceProviderZhipuCoding      InferenceProvider = "zhipu-coding"
-	InferenceProviderGROQ             InferenceProvider = "groq"
-	InferenceProviderOpenRouter       InferenceProvider = "openrouter"
-	InferenceProviderCerebras         InferenceProvider = "cerebras"
-	InferenceProviderVenice           InferenceProvider = "venice"
-	InferenceProviderChutes           InferenceProvider = "chutes"
-	InferenceProviderHuggingFace      InferenceProvider = "huggingface"
-	InferenceAIHubMix                 InferenceProvider = "aihubmix"
-	InferenceKimiCoding               InferenceProvider = "kimi-coding"
-	InferenceProviderCopilot          InferenceProvider = "copilot"
-	InferenceProviderCortecs          InferenceProvider = "cortecs"
-	InferenceProviderVercel           InferenceProvider = "vercel"
-	InferenceProviderMiniMax          InferenceProvider = "minimax"
-	InferenceProviderMiniMaxChina     InferenceProvider = "minimax-china"
-	InferenceProviderIoNet            InferenceProvider = "ionet"
-	InferenceProviderIskra            InferenceProvider = "iskra"
-	InferenceProviderQiniuCloud       InferenceProvider = "qiniucloud"
-	InferenceProviderAvian            InferenceProvider = "avian"
-	InferenceProviderNebius           InferenceProvider = "nebius"
-	InferenceProviderNeuralwatt       InferenceProvider = "neuralwatt"
-	InferenceProviderOpenCodeZen      InferenceProvider = "opencode-zen"
-	InferenceProviderOpenCodeGo       InferenceProvider = "opencode-go"
-	InferenceProviderAlibabaSingapore InferenceProvider = "alibaba-singapore"
-	InferenceProviderAlibabaUS        InferenceProvider = "alibaba-us"
-	InferenceProviderFireworks        InferenceProvider = "fireworks"
-	InferenceProviderBaseten          InferenceProvider = "baseten"
-	InferenceProviderMoonshot         InferenceProvider = "moonshot"
-	InferenceProviderAtlasCloud       InferenceProvider = "atlascloud"
-	InferenceProviderCoralBricks      InferenceProvider = "coralbricks"
-	InferenceProviderScaleway         InferenceProvider = "scaleway"
-	InferenceProviderPareto           InferenceProvider = "pareto"
-	InferenceProviderAMDTokenLab      InferenceProvider = "amd-tokenlab"
+	InferenceProviderHyper                  InferenceProvider = "hyper"
+	InferenceProviderOpenAI                 InferenceProvider = "openai"
+	InferenceProviderAnthropic              InferenceProvider = "anthropic"
+	InferenceProviderSynthetic              InferenceProvider = "synthetic"
+	InferenceProviderGemini                 InferenceProvider = "gemini"
+	InferenceProviderAzure                  InferenceProvider = "azure"
+	InferenceProviderBedrock                InferenceProvider = "bedrock"
+	InferenceProviderBedrockEurope          InferenceProvider = "bedrock-europe"
+	InferenceProviderVertexAI               InferenceProvider = "vertexai"
+	InferenceProviderXAI                    InferenceProvider = "xai"
+	InferenceProviderXiaomiMimo             InferenceProvider = "xiaomi-mimo"
+	InferenceProviderZAI                    InferenceProvider = "zai"
+	InferenceProviderDeepSeek               InferenceProvider = "deepseek"
+	InferenceProviderZhipu                  InferenceProvider = "zhipu"
+	InferenceProviderZhipuCoding            InferenceProvider = "zhipu-coding"
+	InferenceProviderGROQ                   InferenceProvider = "groq"
+	InferenceProviderOpenRouter             InferenceProvider = "openrouter"
+	InferenceProviderCerebras               InferenceProvider = "cerebras"
+	InferenceProviderVenice                 InferenceProvider = "venice"
+	InferenceProviderChutes                 InferenceProvider = "chutes"
+	InferenceProviderHuggingFace            InferenceProvider = "huggingface"
+	InferenceAIHubMix                       InferenceProvider = "aihubmix"
+	InferenceKimiCoding                     InferenceProvider = "kimi-coding"
+	InferenceProviderCopilot                InferenceProvider = "copilot"
+	InferenceProviderCortecs                InferenceProvider = "cortecs"
+	InferenceProviderVercel                 InferenceProvider = "vercel"
+	InferenceProviderMiniMax                InferenceProvider = "minimax"
+	InferenceProviderMiniMaxChina           InferenceProvider = "minimax-china"
+	InferenceProviderIoNet                  InferenceProvider = "ionet"
+	InferenceProviderIskra                  InferenceProvider = "iskra"
+	InferenceProviderQiniuCloud             InferenceProvider = "qiniucloud"
+	InferenceProviderAvian                  InferenceProvider = "avian"
+	InferenceProviderNebius                 InferenceProvider = "nebius"
+	InferenceProviderNeuralwatt             InferenceProvider = "neuralwatt"
+	InferenceProviderOpenCodeZen            InferenceProvider = "opencode-zen"
+	InferenceProviderOpenCodeGo             InferenceProvider = "opencode-go"
+	InferenceProviderAlibabaSingapore       InferenceProvider = "alibaba-singapore"
+	InferenceProviderAlibabaUS              InferenceProvider = "alibaba-us"
+	InferenceProviderQwenCloudTokenPlan     InferenceProvider = "qwencloud-token-plan"
+	InferenceProviderQwenCloudPaygSingapore InferenceProvider = "qwencloud-payg-singapore"
+	InferenceProviderQwenCloudPaygUS        InferenceProvider = "qwencloud-payg-us"
+	InferenceProviderQianwenTokenPlan       InferenceProvider = "qianwen-token-plan"
+	InferenceProviderQianwenPaygChina       InferenceProvider = "qianwen-payg-china"
+	InferenceProviderFireworks              InferenceProvider = "fireworks"
+	InferenceProviderBaseten                InferenceProvider = "baseten"
+	InferenceProviderMoonshot               InferenceProvider = "moonshot"
+	InferenceProviderAtlasCloud             InferenceProvider = "atlascloud"
+	InferenceProviderCoralBricks            InferenceProvider = "coralbricks"
+	InferenceProviderScaleway               InferenceProvider = "scaleway"
+	InferenceProviderPareto                 InferenceProvider = "pareto"
+	InferenceProviderAMDTokenLab            InferenceProvider = "amd-tokenlab"
+	InferenceProviderMistral                InferenceProvider = "mistral"
+	InferenceProviderFastino                InferenceProvider = "fastino"
 )
 
 // Provider represents an AI provider configuration.
@@ -217,6 +226,7 @@ func (m Model) ReasoningEffortLevels() []string {
 // KnownProviders returns all the known inference providers.
 func KnownProviders() []InferenceProvider {
 	return []InferenceProvider{
+		InferenceProviderHyper,
 		InferenceProviderOpenAI,
 		InferenceProviderSynthetic,
 		InferenceProviderAnthropic,
@@ -253,6 +263,11 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderOpenCodeGo,
 		InferenceProviderAlibabaSingapore,
 		InferenceProviderAlibabaUS,
+		InferenceProviderQwenCloudTokenPlan,
+		InferenceProviderQwenCloudPaygSingapore,
+		InferenceProviderQwenCloudPaygUS,
+		InferenceProviderQianwenTokenPlan,
+		InferenceProviderQianwenPaygChina,
 		InferenceProviderFireworks,
 		InferenceProviderBaseten,
 		InferenceProviderMoonshot,
@@ -261,6 +276,9 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderScaleway,
 		InferenceProviderPareto,
 		InferenceProviderAMDTokenLab,
+		InferenceProviderXiaomiMimo,
+		InferenceProviderMistral,
+		InferenceProviderFastino,
 	}
 }
 

@@ -1,0 +1,15 @@
+@use "tokens" as *;
+@use "charmtone";
+@use "controls" as *;
+
+// The page's prev/next rail: two cards at the foot of a docs page,
+// each carrying the neighbour's title and a one-line hint of its
+// description (the line truncates; pass full copy and let the rail
+// keep it to a taste).
+
+// A lone next link sits at the start with the rest of the row; two
+// links split the row evenly.
+.page-nav-link.next:only-child {
+  margin-left: auto;
+}
+
