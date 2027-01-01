@@ -4,12 +4,13 @@ import Array exposing (Array)
 import Data.Catalog exposing (Entry)
 import Data.Provider as Provider
 import Format
-import Html exposing (Html, code, div, img, span, text)
+import Html exposing (Html, code, div, span, text)
 import Html.Attributes as Attr exposing (attribute, class)
 import Html.Keyed
 import Html.Lazy
 import Logic
 import Ui.CopyButton
+import Ui.Logo
 import View.Capabilities as Capabilities
 
 
@@ -148,7 +149,7 @@ rowView onCopy onHoverCap isCopied isHovered entry =
 providerMark : String -> Html msg
 providerMark providerId =
     div [ class "mark" ]
-        [ img [ Attr.src ("/producer/" ++ Provider.logoFile providerId), Attr.alt "" ] [] ]
+        [ Ui.Logo.view (Provider.logoSlug providerId) ]
 
 
 maybePrice : Maybe Float -> String

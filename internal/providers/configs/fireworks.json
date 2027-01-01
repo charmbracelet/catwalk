@@ -86,6 +86,24 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "accounts/fireworks/models/kimi-k3p2-flash",
+      "name": "Kimi K3.2 Flash",
+      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.006 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "accounts/fireworks/models/kimi-k3p1-pro",
       "name": "Kimi K3.1 Pro",
       "pricing": { "input": 2, "output": 10, "cache_hit": 0.2 },
