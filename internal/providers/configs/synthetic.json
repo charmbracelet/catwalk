@@ -27,25 +27,6 @@
       "capabilities": { "vision": false, "audio": false }
     },
     {
-      "id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "name": "DeepSeek V4.1 Flash 10/17",
-      "pricing": { "input": 0.6, "output": 1.2, "cache_hit": 0.03 },
-      "context_window": 524288,
-      "default_max_tokens": 65536,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "none", "display": "None" },
-          { "value": "low", "display": "Low" },
-          { "value": "high", "display": "High" },
-          { "value": "xhigh", "display": "X-High" },
-          { "value": "max", "display": "Max" }
-        ],
-        "default_effort_level": "high"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "name": "DeepSeek V4.1 Flash 12/14",
       "pricing": { "input": 0.6, "output": 1.2, "cache_hit": 0.03 },

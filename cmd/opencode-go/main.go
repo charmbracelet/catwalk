@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"charm.land/catwalk/v3/internal/gen"
 	"charm.land/catwalk/v3/pkg/catwalk"
 )
 
@@ -91,8 +92,6 @@ func main() {
 		APIEndpoint:           "https://opencode.ai/zen/go/v1",
 		Type:                  catwalk.TypeCompletions,
 		SessionAffinityHeader: "x-opencode-session",
-		DefaultLargeModelID:   "deepseek-v4.1-flash",
-		DefaultSmallModelID:   "deepseek-v4.1-flash",
 	}
 
 	for _, goModel := range goModels {
@@ -162,6 +161,8 @@ func main() {
 		return strings.Compare(a.Name, b.Name)
 	})
 
+	defaultsErr := gen.SetDefaults(&goProvider, []string{"deepseek-v4.1-flash"}, []string{"deepseek-v4.1-flash"})
+
 	data, err := json.MarshalIndent(goProvider, "", "  ")
 	if err != nil {
 		log.Fatal("Error marshaling provider:", err)
@@ -170,6 +171,9 @@ func main() {
 
 	if err := os.WriteFile("internal/providers/configs/opencode-go.json", data, 0o600); err != nil {
 		log.Fatal("Error writing provider config:", err)
+	}
+	if defaultsErr != nil {
+		log.Fatal(defaultsErr)
 	}
 
 	fmt.Printf("Generated opencode-go.json with %d models\n", len(goProvider.Models))
