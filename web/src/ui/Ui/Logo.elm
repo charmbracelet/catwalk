@@ -93,6 +93,9 @@ view slug =
         "kimi" ->
             kimi
 
+        "llmhub" ->
+            llmhub
+
         "meta" ->
             meta
 
@@ -284,6 +287,11 @@ ionet =
 kimi : Html msg
 kimi =
     svg [ class "logo", viewBox "0 0 24 24", fill "currentColor", fillRule "evenodd", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ path [ d "M21.846 0a1.923 1.923 0 1 1 0 3.846H20.15a.226.226 0 0 1-.227-.226V1.923C19.923.861 20.784 0 21.846 0M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.16.16 0 0 0-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23h-2.69c-.103 0-.186.103-.186.23v15.95c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25a.25.25 0 0 1 .069-.178l2.424-2.406a.16.16 0 0 1 .205-.023l6.484 4.772a7.7 7.7 0 0 0 3.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5 5 0 0 1-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381" ] [] ]
+
+
+llmhub : Html msg
+llmhub =
+    svg [ class "logo", viewBox "0 0 320 320", fill "currentColor", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ path [ fillRule "evenodd", d "M88 11Q94-4 108 2L309 88Q324 94 318 108L232 309Q226 324 212 318L11 232Q-4 226 2 212ZM57 253H84L105 202H184L205 253H232L154 66H135ZM115 179L145 106L175 179ZM223 88V113H247V88ZM223 126V226L247 170V126Z" ] [] ]
 
 
 meta : Html msg
