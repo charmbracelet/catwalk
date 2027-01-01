@@ -1,0 +1,65 @@
+{
+  "name": "Tensorwire",
+  "id": "tensorwire",
+  "api_key": "$TENSORWIRE_API_KEY",
+  "api_endpoint": "https://api.tensorwire.ai/v1",
+  "type": "completions",
+  "default_large_model_id": "auto",
+  "default_small_model_id": "auto",
+  "models": [
+    {
+      "id": "auto",
+      "name": "Auto",
+      "pricing": { "input": 0.021, "output": 0.121, "cache_hit": 0.0018 },
+      "context_window": 32768,
+      "default_max_tokens": 4096,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto:standard",
+      "name": "Auto (Standard)",
+      "pricing": { "input": 0.021, "output": 0.121, "cache_hit": 0.0018 },
+      "context_window": 32768,
+      "default_max_tokens": 4096,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto:capable",
+      "name": "Auto (Capable)",
+      "pricing": { "input": 0.047, "output": 0.305, "cache_hit": 0.004 },
+      "context_window": 32768,
+      "default_max_tokens": 4096,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto:highly-capable",
+      "name": "Auto (Highly capable)",
+      "pricing": { "input": 0.058, "output": 0.347, "cache_hit": 0.0049 },
+      "context_window": 32768,
+      "default_max_tokens": 4096,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto:flagship",
+      "name": "Auto (Flagship)",
+      "pricing": { "input": 0.016, "output": 0.42, "cache_hit": 0.0014 },
+      "context_window": 32768,
+      "default_max_tokens": 4096,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "auto:agentic",
+      "name": "Auto (Agentic)",
+      "pricing": { "input": 0.021, "output": 0.121, "cache_hit": 0.0018 },
+      "context_window": 32768,
+      "default_max_tokens": 4096,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    }
+  ]
+}
