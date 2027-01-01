@@ -118,6 +118,9 @@ var nebiusConfig []byte
 //go:embed configs/neuralwatt.json
 var neuralwattConfig []byte
 
+//go:embed configs/nexroute.json
+var nexrouteConfig []byte
+
 //go:embed configs/openai.json
 var openAIConfig []byte
 
@@ -213,6 +216,7 @@ var providerRegistry = []ProviderFunc{
 	mistralProvider,
 	nebiusProvider,
 	neuralwattProvider,
+	nexrouteProvider,
 	openCodeGoProvider,
 	openCodeZenProvider,
 	openRouterProvider,
@@ -393,6 +397,10 @@ func nebiusProvider() catwalk.Provider {
 
 func neuralwattProvider() catwalk.Provider {
 	return loadProviderFromConfig(neuralwattConfig)
+}
+
+func nexrouteProvider() catwalk.Provider {
+	return loadProviderFromConfig(nexrouteConfig)
 }
 
 func openAIProvider() catwalk.Provider {
