@@ -123,6 +123,9 @@ view slug =
         "pareto" ->
             pareto
 
+        "plixt" ->
+            plixt
+
         "poolside" ->
             poolside
 
@@ -334,6 +337,11 @@ openrouter =
 pareto : Html msg
 pareto =
     svg [ class "logo", viewBox "0 0 128 128", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ defs [] [ filter [ id "logo-pareto-grain", x "0", y "0", width "100%", height "100%", colorInterpolationFilters "sRGB" ] [ feTurbulence [ type_ "fractalNoise", baseFrequency "0.62", numOctaves "3", seed "17", stitchTiles "stitch" ] [], feColorMatrix [ type_ "saturate", values "0" ] [] ], clipPath [ id "logo-pareto-tile" ] [ rect [ width "128", height "128", rx "20" ] [] ] ], g [ SA.clipPath "url(#logo-pareto-tile)" ] [ rect [ width "128", height "128", fill "#11110f" ] [], rect [ width "128", height "128", fill "none", SA.filter "url(#logo-pareto-grain)", opacity "0.06" ] [] ], path [ fill "#f2f1ed", transform "translate(26.3125 107.4375) scale(0.125)", d "M133 -572V-123C133 -38 110 -20 20 -14V0H377V-14C273 -20 245 -38 245 -123V-305H316C473 -305 583 -378 583 -501C583 -623 473 -695 316 -695H20V-681C110 -675 133 -656 133 -572ZM245 -676H289C390 -676 462 -613 462 -500C462 -389 390 -324 289 -324H245Z" ] [] ]
+
+
+plixt : Html msg
+plixt =
+    svg [ class "logo", viewBox "0 0 24 24", fill "none", attribute "aria-hidden" "true", attribute "focusable" "false" ] [ g [ transform "translate(-1.19 -1.88) scale(0.2609)" ] [ path [ d "M42.25,26.80 L73.46,26.80 L87.35,9.20 L59.85,9.20 Z M43.14,79.60 L28.30,79.60 L21.35,97.20 Z M72.85,55.60 L37.77,55.60 L30.19,74.80 L49.08,74.80 Z M37.45,31.60 L18.25,50.80 L54.51,50.80 L69.67,31.60 Z", fill "#FFB224" ] [] ] ]
 
 
 poolside : Html msg
