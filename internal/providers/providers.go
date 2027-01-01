@@ -142,6 +142,9 @@ var scalewayConfig []byte
 //go:embed configs/synthetic.json
 var syntheticConfig []byte
 
+//go:embed configs/teapot-router.json
+var teapotRouterConfig []byte
+
 //go:embed configs/vercel.json
 var vercelConfig []byte
 
@@ -182,6 +185,7 @@ var providerRegistry = []ProviderFunc{
 	miniMaxChinaProvider,
 	moonshotProvider,
 	syntheticProvider,
+	teapotRouterProvider,
 
 	// The remaining will be in alphabetical order.
 	aiHubMixProvider,
@@ -425,6 +429,10 @@ func scalewayProvider() catwalk.Provider {
 
 func syntheticProvider() catwalk.Provider {
 	return loadProviderFromConfig(syntheticConfig)
+}
+
+func teapotRouterProvider() catwalk.Provider {
+	return loadProviderFromConfig(teapotRouterConfig)
 }
 
 func vercelProvider() catwalk.Provider {
