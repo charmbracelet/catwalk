@@ -538,6 +538,40 @@
         "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "agent-venus-35ba3b-57b",
+      "name": "Agent Venus 35BA3B",
+      "pricing": { "input": 0.02352, "output": 0.14112, "cache_hit": 0.002352 },
+      "context_window": 1048576,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "qwen3.6-40b-uncensor",
+      "name": "Qwen3.6 40B Uncensored Thinking",
+      "pricing": { "input": 0.196, "output": 2.94, "cache_hit": 0.0196 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
     }
   ]
 }
