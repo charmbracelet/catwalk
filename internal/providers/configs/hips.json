@@ -10,7 +10,7 @@
     {
       "id": "deepseek-v4.1-flash",
       "name": "DeepSeek V4.1 Flash",
-      "pricing": { "input": 0.14, "output": 0.56, "cache_hit": 0.0042 },
+      "pricing": { "input": 0.148149, "output": 0.56, "cache_hit": 0.004445 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -28,7 +28,7 @@
     {
       "id": "deepseek-v4.1-flash-1214",
       "name": "DeepSeek V4.1 Flash 1214",
-      "pricing": { "input": 0.1372, "output": 0.4116, "cache_hit": 0.004116 },
+      "pricing": { "input": 0.1372, "output": 0.423281, "cache_hit": 0.004116 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -46,7 +46,7 @@
     {
       "id": "deepseek-v4.1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
-      "pricing": { "input": 0.1372, "output": 0.4116, "cache_hit": 0.004116 },
+      "pricing": { "input": 0.1372, "output": 0.423281, "cache_hit": 0.004116 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -82,7 +82,7 @@
     {
       "id": "deepseek-v4-pro",
       "name": "DeepSeek V4 Pro",
-      "pricing": { "input": 1.3, "output": 2.8, "cache_hit": 0.100001 },
+      "pricing": { "input": 1.82, "output": 3.64, "cache_hit": 0.140002 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -100,7 +100,11 @@
     {
       "id": "kimi-k3.1-pro",
       "name": "Kimi K3.1 Pro",
-      "pricing": { "input": 2.1, "output": 10.5, "cache_hit": 0.21 },
+      "pricing": {
+        "input": 2.116403,
+        "output": 10.582011,
+        "cache_hit": 0.211641
+      },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -134,7 +138,7 @@
     {
       "id": "glm-5.3",
       "name": "GLM 5.3",
-      "pricing": { "input": 1.05, "output": 3.36, "cache_hit": 0.125 },
+      "pricing": { "input": 1.05, "output": 3.36, "cache_hit": 0.132276 },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -385,7 +389,12 @@
     {
       "id": "claude-opus-5-5",
       "name": "Claude Opus 5.5",
-      "pricing": { "input": 5.6, "output": 28.0, "cache_create": 7.0, "cache_hit": 0.28 },
+      "pricing": {
+        "input": 5.6,
+        "output": 28.0,
+        "cache_create": 7.0,
+        "cache_hit": 0.28
+      },
       "context_window": 1000000,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -423,7 +432,12 @@
     {
       "id": "deepseek-v4.1-flash-1214-uncensored",
       "name": "DeepSeek V4.1 Flash 1214 Uncensored",
-      "pricing": { "input": 0.315, "output": 1.26, "cache_create": 0.315, "cache_hit": 0.0315 },
+      "pricing": {
+        "input": 0.315,
+        "output": 1.26,
+        "cache_create": 0.315,
+        "cache_hit": 0.0315
+      },
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
@@ -445,9 +459,8 @@
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
-        "thinking": "toggleable",
+        "thinking": "always",
         "effort_levels": [
-          { "value": "none", "display": "None" },
           { "value": "low", "display": "Low" },
           { "value": "medium", "display": "Medium" },
           { "value": "high", "display": "High" }
@@ -480,7 +493,13 @@
       "context_window": 131072,
       "default_max_tokens": 32768,
       "reasoning": {
-        "thinking": "toggleable"
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "minimal", "display": "Minimal" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
     },
@@ -491,7 +510,14 @@
       "context_window": 1048576,
       "default_max_tokens": 32768,
       "reasoning": {
-        "thinking": "never"
+        "thinking": "always",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" }
+        ],
+        "default_effort_level": "medium"
       },
       "capabilities": { "vision": true, "audio": false }
     },
