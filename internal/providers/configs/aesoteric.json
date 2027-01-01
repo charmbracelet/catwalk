@@ -1,0 +1,31 @@
+{
+  "name": "Aesoteric",
+  "id": "aesoteric",
+  "api_key": "$AESOTERIC_API_KEY",
+  "api_endpoint": "https://api.aesoteric.ai/v1",
+  "type": "completions",
+  "default_large_model_id": "DeepSeek-V4.1-Flash-1214-aeso",
+  "default_small_model_id": "DeepSeek-V4.1-Flash-1214-aeso",
+  "models": [
+    {
+      "id": "DeepSeek-V4.1-Flash-1214-aeso",
+      "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+      "pricing": { "input": 0.32, "output": 1.31, "cache_hit": 0.008 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "none", "display": "None" },
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" },
+          { "value": "xhigh", "display": "X-High" },
+          { "value": "max", "display": "Max" }
+        ],
+        "default_effort_level": "high"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
