@@ -66,6 +66,7 @@ const (
 	InferenceProviderMiniMaxChina           InferenceProvider = "minimax-china"
 	InferenceProviderIoNet                  InferenceProvider = "ionet"
 	InferenceProviderQiniuCloud             InferenceProvider = "qiniucloud"
+	InferenceProviderAIMarketplace          InferenceProvider = "aimarketplace"
 	InferenceProviderAvian                  InferenceProvider = "avian"
 	InferenceProviderNebius                 InferenceProvider = "nebius"
 	InferenceProviderNeuralwatt             InferenceProvider = "neuralwatt"
@@ -254,6 +255,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderMiniMaxChina,
 		InferenceProviderIoNet,
 		InferenceProviderQiniuCloud,
+		InferenceProviderAIMarketplace,
 		InferenceProviderAvian,
 		InferenceProviderNebius,
 		InferenceProviderNeuralwatt,
