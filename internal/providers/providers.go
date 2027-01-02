@@ -133,6 +133,9 @@ var openRouterConfig []byte
 //go:embed configs/pareto.json
 var paretoConfig []byte
 
+//go:embed configs/plixt.json
+var plixtConfig []byte
+
 //go:embed configs/qiniucloud.json
 var qiniuCloudConfig []byte
 
@@ -217,6 +220,7 @@ var providerRegistry = []ProviderFunc{
 	openCodeZenProvider,
 	openRouterProvider,
 	paretoProvider,
+	plixtProvider,
 	qiniuCloudProvider,
 	scalewayProvider,
 	vercelProvider,
@@ -413,6 +417,10 @@ func openRouterProvider() catwalk.Provider {
 
 func paretoProvider() catwalk.Provider {
 	return loadProviderFromConfig(paretoConfig)
+}
+
+func plixtProvider() catwalk.Provider {
+	return loadProviderFromConfig(plixtConfig)
 }
 
 func qiniuCloudProvider() catwalk.Provider {
