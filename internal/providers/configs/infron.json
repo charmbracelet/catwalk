@@ -1,0 +1,29 @@
+{
+  "name": "Infron",
+  "id": "infron",
+  "api_key": "$INFRON_API_KEY",
+  "api_endpoint": "https://llm.onerouter.pro/v1",
+  "type": "completions",
+  "default_large_model_id": "openai/gpt-4.1",
+  "default_small_model_id": "openai/gpt-4o-mini",
+  "models": [
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1",
+      "pricing": { "input": 2, "output": 8, "cache_hit": 0.5 },
+      "context_window": 1047576,
+      "default_max_tokens": 16384,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "openai/gpt-4o-mini",
+      "name": "GPT-4o-mini",
+      "pricing": { "input": 0.15, "output": 0.6, "cache_hit": 0.075 },
+      "context_window": 128000,
+      "default_max_tokens": 8192,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}

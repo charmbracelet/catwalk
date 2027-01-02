@@ -57,6 +57,7 @@ const (
 	InferenceProviderVenice                 InferenceProvider = "venice"
 	InferenceProviderChutes                 InferenceProvider = "chutes"
 	InferenceProviderHuggingFace            InferenceProvider = "huggingface"
+	InferenceProviderInfron                 InferenceProvider = "infron"
 	InferenceAIHubMix                       InferenceProvider = "aihubmix"
 	InferenceKimiCoding                     InferenceProvider = "kimi-coding"
 	InferenceProviderCopilot                InferenceProvider = "copilot"
@@ -245,6 +246,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderVenice,
 		InferenceProviderChutes,
 		InferenceProviderHuggingFace,
+		InferenceProviderInfron,
 		InferenceAIHubMix,
 		InferenceKimiCoding,
 		InferenceProviderCopilot,
