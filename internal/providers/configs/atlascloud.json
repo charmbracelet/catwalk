@@ -8,15 +8,6 @@
   "default_small_model_id": "deepseek-ai/deepseek-v4.1-flash",
   "models": [
     {
-      "id": "deepseek-ai/deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash",
-      "pricing": { "input": 0.14, "output": 0.28, "cache_hit": 0.028 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "deepseek-ai/deepseek-v4-flash-0731",
       "name": "DeepSeek V4 Flash 0731",
       "pricing": { "input": 0.44, "output": 1.32, "cache_hit": 0.028 },
@@ -105,33 +96,6 @@
       "default_max_tokens": 131072,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "qwen/qwen3.5-122b-a10b",
-      "name": "Qwen3.5 122B A10B",
-      "pricing": { "input": 0.3, "output": 2.4 },
-      "context_window": 262144,
-      "default_max_tokens": 32768,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "qwen/qwen3.5-27b",
-      "name": "Qwen3.5 27B",
-      "pricing": { "input": 0.27, "output": 2.16 },
-      "context_window": 262144,
-      "default_max_tokens": 32768,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "qwen/qwen3.5-397b-a17b",
-      "name": "Qwen3.5 397BA17B",
-      "pricing": { "input": 0.55, "output": 3.5, "cache_hit": 0.55 },
-      "context_window": 262144,
-      "default_max_tokens": 32768,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": true, "audio": false }
     },
     {
       "id": "qwen/qwen3.6-35b-a3b",
