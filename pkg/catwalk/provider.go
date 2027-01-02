@@ -80,6 +80,8 @@ const (
 	InferenceProviderQianwenPaygChina       InferenceProvider = "qianwen-payg-china"
 	InferenceProviderFireworks              InferenceProvider = "fireworks"
 	InferenceProviderBaseten                InferenceProvider = "baseten"
+	InferenceProviderBroadNet               InferenceProvider = "broadnet"
+	InferenceProviderBroadNetPlan           InferenceProvider = "broadnet-plan"
 	InferenceProviderMoonshot               InferenceProvider = "moonshot"
 	InferenceProviderAtlasCloud             InferenceProvider = "atlascloud"
 	InferenceProviderCoralBricks            InferenceProvider = "coralbricks"
@@ -268,6 +270,8 @@ func KnownProviders() []InferenceProvider {
 		InferenceProviderQianwenPaygChina,
 		InferenceProviderFireworks,
 		InferenceProviderBaseten,
+		InferenceProviderBroadNet,
+		InferenceProviderBroadNetPlan,
 		InferenceProviderMoonshot,
 		InferenceProviderAtlasCloud,
 		InferenceProviderCoralBricks,
