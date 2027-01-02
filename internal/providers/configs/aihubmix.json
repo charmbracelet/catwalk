@@ -1136,23 +1136,6 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
-      "id": "coding-glm-5.4-free",
-      "name": "Coding GLM 5.4 (free)",
-      "pricing": { "input": 0, "output": 0 },
-      "context_window": 1048576,
-      "default_max_tokens": 104857,
-      "reasoning": {
-        "thinking": "toggleable",
-        "effort_levels": [
-          { "value": "low", "display": "Low" },
-          { "value": "medium", "display": "Medium" },
-          { "value": "high", "display": "High" }
-        ],
-        "default_effort_level": "medium"
-      },
-      "capabilities": { "vision": true, "audio": false }
-    },
-    {
       "id": "coding-kimi-k3",
       "name": "Coding Kimi K3",
       "pricing": { "input": 0.44, "output": 1.61333, "cache_hit": 0.066 },
@@ -1445,6 +1428,23 @@
       "pricing": { "input": 2.5, "output": 10 },
       "context_window": 128000,
       "default_max_tokens": 64000,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "coze-2-2-turbo",
+      "name": "Coze 2.2 Turbo",
+      "pricing": { "input": 0.4412, "output": 2.206, "cache_hit": 0.02206 },
+      "context_window": 1048576,
+      "default_max_tokens": 262144,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -2280,7 +2280,7 @@
     {
       "id": "gemini-3.6-flash",
       "name": "Gemini 3.6 Flash",
-      "pricing": { "input": 0.825, "output": 4.125, "cache_hit": 0.0825 },
+      "pricing": { "input": 1.65, "output": 8.25, "cache_hit": 0.165 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -2297,7 +2297,7 @@
     {
       "id": "gemini-3.7-flash",
       "name": "Gemini 3.7 Flash",
-      "pricing": { "input": 0.75, "output": 3.75, "cache_hit": 0.075 },
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -2314,7 +2314,7 @@
     {
       "id": "gemini-3.8-flash",
       "name": "Gemini 3.8 Flash",
-      "pricing": { "input": 0.75, "output": 3.75, "cache_hit": 0.075 },
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
       "context_window": 1048576,
       "default_max_tokens": 65536,
       "reasoning": {
@@ -2704,6 +2704,23 @@
       "default_max_tokens": 100000,
       "reasoning": { "thinking": "never" },
       "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "glm-5.3-free",
+      "name": "GLM 5.3 (free)",
+      "pricing": { "input": 0, "output": 0 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "glm-5.3-prime",
@@ -4056,6 +4073,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "pricing": { "input": 0.33, "output": 1.32, "cache_hit": 0.0066 },
+      "context_window": 1048576,
+      "default_max_tokens": 104857,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "laguna-s-2.1",
       "name": "Laguna S 2.1",
       "pricing": { "input": 0.1, "output": 0.2, "cache_hit": 0.01 },
@@ -4507,7 +4541,7 @@
     {
       "id": "oc-deepseek-v4-1-flash-economy",
       "name": "Oc Deepseek V4.1 Flash Economy",
-      "pricing": { "input": 0.0375, "output": 0.15, "cache_hit": 0.0008 },
+      "pricing": { "input": 0.0412, "output": 0.165, "cache_hit": 0.00088 },
       "context_window": 1000000,
       "default_max_tokens": 393216,
       "reasoning": {

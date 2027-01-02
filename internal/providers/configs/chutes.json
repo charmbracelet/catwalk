@@ -297,6 +297,23 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "zai-org/GLM-5.4-TEE",
+      "name": "GLM-5.4-TEE",
+      "pricing": { "input": 1.4, "output": 4.4, "cache_hit": 0.25998 },
+      "context_window": 262144,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "tencent/Hy4.1-Flash-TEE",
       "name": "Hy4.1-Flash-TEE",
       "pricing": { "input": 0.6, "output": 2.4, "cache_hit": 0.06 },

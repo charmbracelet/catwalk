@@ -8,24 +8,6 @@
   "default_small_model_id": "deepseek-v4.1-flash-value",
   "models": [
     {
-      "id": "amazon-ergo-1.0",
-      "name": "Amazon Ergo 1.0 Standard",
-      "pricing": { "input": 0.8, "output": 2.4, "cache_hit": 0.024 },
-      "context_window": 1048576,
-      "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
-      "id": "amazon-ergo-1.0-value",
-      "name": "Amazon Ergo 1.0 Value",
-      "pricing": { "input": 0.3, "output": 0.9, "cache_hit": 0.009 },
-      "context_window": 1048576,
-      "default_max_tokens": 131072,
-      "reasoning": { "thinking": "toggleable" },
-      "capabilities": { "vision": false, "audio": false }
-    },
-    {
       "id": "deepseek-v4.1-flash-abliterated",
       "name": "DeepSeek V4.1 Flash Abliterated",
       "pricing": { "input": 0.29, "output": 0.99, "cache_hit": 0.029 },
@@ -79,7 +61,7 @@
     {
       "id": "deepseek-v4.1-flash-fast",
       "name": "DeepSeek V4.1 Flash Fast",
-      "pricing": { "input": 0.325, "output": 1.3, "cache_hit": 0.0065 },
+      "pricing": { "input": 0.22, "output": 0.9, "cache_hit": 0.0045 },
       "context_window": 1048576,
       "default_max_tokens": 393216,
       "reasoning": {
@@ -96,7 +78,7 @@
     {
       "id": "deepseek-v4.1-flash",
       "name": "DeepSeek V4.1 Flash Standard",
-      "pricing": { "input": 0.19, "output": 0.6, "cache_hit": 0.008 },
+      "pricing": { "input": 0.1, "output": 0.4, "cache_hit": 0.002 },
       "context_window": 1048576,
       "default_max_tokens": 393216,
       "reasoning": {
@@ -113,7 +95,7 @@
     {
       "id": "deepseek-v4.1-flash-value",
       "name": "DeepSeek V4.1 Flash Value",
-      "pricing": { "input": 0.005, "output": 0.22, "cache_hit": 0.00225 },
+      "pricing": { "input": 0.0037, "output": 0.1615, "cache_hit": 0.00165 },
       "context_window": 1048576,
       "default_max_tokens": 393216,
       "reasoning": {

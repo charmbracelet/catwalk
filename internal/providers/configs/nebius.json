@@ -42,6 +42,40 @@
       "capabilities": { "vision": true, "audio": false }
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": { "input": 0.3, "output": 1.2 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214-fast",
+      "name": "DeepSeek V4.1 Flash 1214 fast",
+      "pricing": { "input": 0.6, "output": 2.4 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
       "name": "DeepSeek-V4-Pro-0813",
       "pricing": { "input": 1.32, "output": 3.96 },
@@ -147,6 +181,23 @@
       "id": "moonshotai/Kimi-K3.1-Pro",
       "name": "Kimi-K3.1-Pro",
       "pricing": { "input": 2, "output": 10 },
+      "context_window": 1048576,
+      "default_max_tokens": 131072,
+      "reasoning": {
+        "thinking": "toggleable",
+        "effort_levels": [
+          { "value": "low", "display": "Low" },
+          { "value": "medium", "display": "Medium" },
+          { "value": "high", "display": "High" }
+        ],
+        "default_effort_level": "medium"
+      },
+      "capabilities": { "vision": true, "audio": false }
+    },
+    {
+      "id": "moonshotai/Kimi-K3.2-Flash",
+      "name": "Kimi-K3.2-Flash",
+      "pricing": { "input": 0.3, "output": 1.2 },
       "context_window": 1048576,
       "default_max_tokens": 131072,
       "reasoning": {

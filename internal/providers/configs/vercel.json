@@ -3356,7 +3356,7 @@
     {
       "id": "google/gemini-3.6-flash",
       "name": "Gemini 3.6 Flash",
-      "pricing": { "input": 0.75, "output": 3.75, "cache_hit": 0.075 },
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
       "context_window": 1000000,
       "default_max_tokens": 64000,
       "reasoning": {
@@ -3373,7 +3373,7 @@
     {
       "id": "google/gemini-3.6-flash-batch",
       "name": "Gemini 3.6 Flash (Batch)",
-      "pricing": { "input": 0.375, "output": 1.875, "cache_hit": 0.0375 },
+      "pricing": { "input": 0.75, "output": 3.75, "cache_hit": 0.075 },
       "context_window": 1000000,
       "default_max_tokens": 64000,
       "reasoning": {
@@ -3390,7 +3390,7 @@
     {
       "id": "google/gemini-3.7-flash",
       "name": "Gemini 3.7 Flash",
-      "pricing": { "input": 0.75, "output": 3.75, "cache_hit": 0.075 },
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
       "context_window": 1000000,
       "default_max_tokens": 65535,
       "reasoning": {
@@ -3407,7 +3407,7 @@
     {
       "id": "google/gemini-3.8-flash",
       "name": "Gemini 3.8 Flash",
-      "pricing": { "input": 0.75, "output": 3.75, "cache_hit": 0.075 },
+      "pricing": { "input": 1.5, "output": 7.5, "cache_hit": 0.15 },
       "context_window": 1000000,
       "default_max_tokens": 65535,
       "reasoning": {
@@ -3983,14 +3983,9 @@
     {
       "id": "moonshotai/kimi-k3.2-flash",
       "name": "Kimi K3.2 Flash",
-      "pricing": {
-        "input": 0.3,
-        "output": 1.2,
-        "cache_create": 0.3,
-        "cache_hit": 0.006
-      },
+      "pricing": { "input": 0.3, "output": 1.2, "cache_hit": 0.006 },
       "context_window": 1048576,
-      "default_max_tokens": 1048576,
+      "default_max_tokens": 943718,
       "reasoning": {
         "thinking": "toggleable",
         "effort_levels": [
@@ -4377,15 +4372,6 @@
         "default_effort_level": "high"
       },
       "capabilities": { "vision": true, "audio": false }
-    },
-    {
-      "id": "mistral/codestral",
-      "name": "Mistral Codestral",
-      "pricing": { "input": 0.3, "output": 0.9, "cache_hit": 0.03 },
-      "context_window": 128000,
-      "default_max_tokens": 4000,
-      "reasoning": { "thinking": "never" },
-      "capabilities": { "vision": false, "audio": false }
     },
     {
       "id": "mistral/mistral-large-3",
@@ -5446,7 +5432,7 @@
     {
       "id": "scaledown/toolcall",
       "name": "Toolcall",
-      "pricing": { "input": 0, "output": 0 },
+      "pricing": { "input": 0.05, "output": 0 },
       "context_window": 1000000,
       "default_max_tokens": 100000,
       "reasoning": { "thinking": "never" },
