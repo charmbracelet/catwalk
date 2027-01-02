@@ -139,6 +139,9 @@ var qiniuCloudConfig []byte
 //go:embed configs/scaleway.json
 var scalewayConfig []byte
 
+//go:embed configs/supertoken.json
+var superTokenConfig []byte
+
 //go:embed configs/synthetic.json
 var syntheticConfig []byte
 
@@ -219,6 +222,7 @@ var providerRegistry = []ProviderFunc{
 	paretoProvider,
 	qiniuCloudProvider,
 	scalewayProvider,
+	superTokenProvider,
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
@@ -421,6 +425,10 @@ func qiniuCloudProvider() catwalk.Provider {
 
 func scalewayProvider() catwalk.Provider {
 	return loadProviderFromConfig(scalewayConfig)
+}
+
+func superTokenProvider() catwalk.Provider {
+	return loadProviderFromConfig(superTokenConfig)
 }
 
 func syntheticProvider() catwalk.Provider {

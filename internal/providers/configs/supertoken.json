@@ -1,0 +1,143 @@
+{
+  "api_endpoint": "https://api.supertoken.id/v1",
+  "api_key": "$SUPERTOKEN_API_KEY",
+  "default_large_model_id": "supertoken/gpt-6-luna",
+  "default_small_model_id": "supertoken/glm-5.3-flash",
+  "id": "supertoken",
+  "models": [
+    {
+      "capabilities": {
+        "audio": false,
+        "vision": false
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 131072,
+      "id": "supertoken/glm-5.3-flash",
+      "name": "GLM-5.3-Flash",
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "reasoning": {
+        "default_effort_level": "high",
+        "effort_levels": [
+          {
+            "display": "Low",
+            "value": "low"
+          },
+          {
+            "display": "High",
+            "value": "high"
+          },
+          {
+            "display": "Max",
+            "value": "max"
+          }
+        ],
+        "thinking": "toggleable"
+      }
+    },
+    {
+      "capabilities": {
+        "audio": false,
+        "vision": false
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 384000,
+      "id": "supertoken/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "reasoning": {
+        "default_effort_level": "high",
+        "effort_levels": [
+          {
+            "display": "Low",
+            "value": "low"
+          },
+          {
+            "display": "High",
+            "value": "high"
+          },
+          {
+            "display": "Max",
+            "value": "max"
+          }
+        ],
+        "thinking": "toggleable"
+      }
+    },
+    {
+      "capabilities": {
+        "audio": false,
+        "vision": false
+      },
+      "context_window": 1000000,
+      "default_max_tokens": 384000,
+      "id": "supertoken/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "reasoning": {
+        "default_effort_level": "high",
+        "effort_levels": [
+          {
+            "display": "Low",
+            "value": "low"
+          },
+          {
+            "display": "High",
+            "value": "high"
+          },
+          {
+            "display": "Max",
+            "value": "max"
+          }
+        ],
+        "thinking": "toggleable"
+      }
+    },
+    {
+      "capabilities": {
+        "audio": false,
+        "vision": false
+      },
+      "context_window": 1050000,
+      "default_max_tokens": 128000,
+      "id": "supertoken/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "pricing": {
+        "input": 0,
+        "output": 0
+      },
+      "reasoning": {
+        "default_effort_level": "medium",
+        "effort_levels": [
+          {
+            "display": "Low",
+            "value": "low"
+          },
+          {
+            "display": "Medium",
+            "value": "medium"
+          },
+          {
+            "display": "High",
+            "value": "high"
+          },
+          {
+            "display": "XHigh",
+            "value": "xhigh"
+          }
+        ],
+        "thinking": "toggleable"
+      }
+    }
+  ],
+  "name": "SuperToken",
+  "type": "completions"
+}
