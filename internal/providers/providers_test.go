@@ -28,6 +28,29 @@ func TestValidDefaultModels(t *testing.T) {
 	}
 }
 
+func TestGreenPTProvider(t *testing.T) {
+	providers := GetAll()
+	idx := slices.IndexFunc(providers, func(p catwalk.Provider) bool {
+		return p.ID == catwalk.InferenceProviderGreenPT
+	})
+	if idx == -1 {
+		t.Fatal("GreenPT provider is not registered")
+	}
+
+	provider := providers[idx]
+	if provider.APIKey != "$GREENPT_API_KEY" || provider.Type != catwalk.TypeCompletions {
+		t.Fatalf("unexpected GreenPT API key variable or endpoint type")
+	}
+	if provider.APIEndpoint != "https://api.greenpt.ai/v1" {
+		t.Errorf("unexpected GreenPT endpoint %q", provider.APIEndpoint)
+	}
+	for _, id := range []string{"glm-5.4", "deepseek-v4.1-flash-1214", "kimi-k3.1-pro"} {
+		if !slices.ContainsFunc(provider.Models, func(m catwalk.Model) bool { return m.ID == id }) {
+			t.Errorf("GreenPT model %q is not registered", id)
+		}
+	}
+}
+
 func TestKnownProvidersMatchesRegistry(t *testing.T) {
 	known := catwalk.KnownProviders()
 
