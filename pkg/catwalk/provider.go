@@ -61,6 +61,7 @@ const (
 	InferenceKimiCoding                     InferenceProvider = "kimi-coding"
 	InferenceProviderCopilot                InferenceProvider = "copilot"
 	InferenceProviderCortecs                InferenceProvider = "cortecs"
+	InferenceProviderNexroute               InferenceProvider = "nexroute"
 	InferenceProviderVercel                 InferenceProvider = "vercel"
 	InferenceProviderMiniMax                InferenceProvider = "minimax"
 	InferenceProviderMiniMaxChina           InferenceProvider = "minimax-china"
@@ -249,6 +250,7 @@ func KnownProviders() []InferenceProvider {
 		InferenceKimiCoding,
 		InferenceProviderCopilot,
 		InferenceProviderCortecs,
+		InferenceProviderNexroute,
 		InferenceProviderVercel,
 		InferenceProviderMiniMax,
 		InferenceProviderMiniMaxChina,

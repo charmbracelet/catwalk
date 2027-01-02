@@ -1,0 +1,110 @@
+{
+  "name": "NexRoute",
+  "id": "nexroute",
+  "api_key": "$NEXROUTE_API_KEY",
+  "api_endpoint": "https://nexroute.run/v1",
+  "type": "completions",
+  "default_large_model_id": "gpt-oss-120b",
+  "default_small_model_id": "glm-4.7-flash",
+  "models": [
+    {
+      "id": "gemma-sea-lion-v4-27b-it",
+      "name": "SEA-LION V4 27B",
+      "pricing": { "input": 0.0957273, "output": 0.1513635 },
+      "context_window": 128000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "granite-4.0-h-micro",
+      "name": "Granite 4.0 H Micro",
+      "pricing": { "input": 0.0046365, "output": 0.0305454 },
+      "context_window": 131072,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "llama-3.3-70b-instruct-fp8-fast",
+      "name": "Llama 3.3 70B FP8 Fast",
+      "pricing": { "input": 0.04, "output": 0.128 },
+      "context_window": 24000,
+      "default_max_tokens": 24000,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "phonellm-mini-alpha-2",
+      "name": "PhoneLLM Mini Alpha 2",
+      "pricing": { "input": 0.0163635, "output": 0.0654546 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gemma-4-26b-a4b-it",
+      "name": "Gemma 4 26B",
+      "pricing": { "input": 0.013151, "output": 0.048221 },
+      "context_window": 256000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "glm-4.7-flash",
+      "name": "GLM 4.7 Flash",
+      "pricing": { "input": 0.0165, "output": 0.1090908 },
+      "context_window": 131072,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "GPT-OSS 120B",
+      "pricing": { "input": 0.012, "output": 0.06 },
+      "context_window": 128000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "GPT-OSS 20B",
+      "pricing": { "input": 0.0068, "output": 0.034 },
+      "context_window": 128000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen2.5-coder-32b-instruct",
+      "name": "Qwen2.5 Coder 32B",
+      "pricing": { "input": 0.18, "output": 0.2727273 },
+      "context_window": 32768,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "qwen3.8-27b",
+      "name": "Qwen3.8 27B",
+      "pricing": { "input": 0.014, "output": 0.42 },
+      "context_window": 262144,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "always" },
+      "capabilities": { "vision": false, "audio": false }
+    },
+    {
+      "id": "llama-4-scout-17b-16e-instruct",
+      "name": "Llama 4 Scout 17B",
+      "pricing": { "input": 0.032, "output": 0.096 },
+      "context_window": 131000,
+      "default_max_tokens": 32768,
+      "reasoning": { "thinking": "never" },
+      "capabilities": { "vision": true, "audio": false }
+    }
+  ]
+}
