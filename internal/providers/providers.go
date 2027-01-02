@@ -100,6 +100,9 @@ var ioNetConfig []byte
 //go:embed configs/kimi.json
 var kimiCodingConfig []byte
 
+//go:embed configs/lebrel.json
+var lebrelConfig []byte
+
 //go:embed configs/minimax.json
 var miniMaxConfig []byte
 
@@ -210,6 +213,7 @@ var providerRegistry = []ProviderFunc{
 	groqProvider,
 	huggingFaceProvider,
 	ioNetProvider,
+	lebrelProvider,
 	mistralProvider,
 	nebiusProvider,
 	neuralwattProvider,
@@ -369,6 +373,10 @@ func ioNetProvider() catwalk.Provider {
 
 func kimiCodingProvider() catwalk.Provider {
 	return loadProviderFromConfig(kimiCodingConfig)
+}
+
+func lebrelProvider() catwalk.Provider {
+	return loadProviderFromConfig(lebrelConfig)
 }
 
 func miniMaxProvider() catwalk.Provider {
