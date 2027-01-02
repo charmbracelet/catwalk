@@ -151,6 +151,9 @@ var veniceConfig []byte
 //go:embed configs/vertexai.json
 var vertexAIConfig []byte
 
+//go:embed configs/wireseal.json
+var wiresealConfig []byte
+
 //go:embed configs/xai.json
 var xAIConfig []byte
 
@@ -222,6 +225,7 @@ var providerRegistry = []ProviderFunc{
 	vercelProvider,
 	veniceProvider,
 	vertexAIProvider,
+	wiresealProvider,
 	xiaomiMimoProvider,
 	zhipuProvider,
 	zhipuCodingProvider,
@@ -437,6 +441,10 @@ func veniceProvider() catwalk.Provider {
 
 func vertexAIProvider() catwalk.Provider {
 	return loadProviderFromConfig(vertexAIConfig)
+}
+
+func wiresealProvider() catwalk.Provider {
+	return loadProviderFromConfig(wiresealConfig)
 }
 
 func xAIProvider() catwalk.Provider {
